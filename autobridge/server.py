@@ -23,19 +23,61 @@ from autobridge.engine import AutoBridgeEngine
 from autobridge.repair import AutoRepairEngine
 from autobridge.forensic import ForensicAuditor
 from autobridge.core.safety import FailOpenWatchdog, DualWriteArchiver
-from autobridge.core.licensing import OfflineLicenseGuard, get_machine_fingerprint
+from autobridge.core.integrity import verify_runtime_integrity
+from autobridge.core.licensing import (
+    OfflineLicenseGuard,
+    PROD_ED25519_PUBLIC_KEY_HEX,
+    activate_one_time_key,
+    get_machine_fingerprint,
+)
 
 
 UI_DIR = os.path.join(RESOURCE_ROOT, "ui")
+_OFFLINE_BLOCKED_PAGES = {
+    "/pricing.html",
+    "/activate.html",
+    "/download.html",
+    "/comparisons.html",
+}
 
 
 class AutoBridgeRequestHandler(SimpleHTTPRequestHandler):
     """
-    HTTP Handler serving UI static files and REST API endpoints.
+    HTTP Handler serving offline UI assets and enforcing home-locked licensing.
     """
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=UI_DIR, **kwargs)
+
+    @staticmethod
+    def _guard() -> OfflineLicenseGuard:
+        return OfflineLicenseGuard(strict_home_lock=True)
+
+    def _send_json(self, status: int, data: dict):
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self._send_cors_headers()
+        self.end_headers()
+        self.wfile.write(json.dumps(data, indent=2).encode("utf-8"))
+
+    def _require_license(self) -> bool:
+        ok_int, int_msg = verify_runtime_integrity(
+            public_key_hex=PROD_ED25519_PUBLIC_KEY_HEX,
+            targets={
+                "_require_license": AutoBridgeRequestHandler._require_license,
+                "_guard": AutoBridgeRequestHandler._guard,
+                "verify_payload": OfflineLicenseGuard.verify_payload,
+                "verify_license": OfflineLicenseGuard.verify_license,
+            },
+        )
+        if not ok_int:
+            self._send_json(403, {"error": "INTEGRITY_VIOLATION", "message": int_msg})
+            return False
+        valid, msg, _ = self._guard().verify_license()
+        if not valid:
+            self._send_json(403, {"error": "LICENSE_REQUIRED", "message": msg})
+            return False
+        return True
 
     def _send_cors_headers(self):
         self.send_header("Access-Control-Allow-Origin", "*")
@@ -71,26 +113,20 @@ class AutoBridgeRequestHandler(SimpleHTTPRequestHandler):
             self._send_cors_headers()
             self.end_headers()
             
-            guard = OfflineLicenseGuard()
+            guard = self._guard()
             valid, lic_msg, lic_data = guard.verify_license()
             
             resp = {
-                "status": "OPERATIONAL",
-                "version": "1.2.0-industrial-airgap",
+                "status": "OPERATIONAL" if valid else "LOCKED",
+                "version": "2.0.0-industrial-airgap",
                 "machine_fingerprint": get_machine_fingerprint(),
                 "license": {
                     "active": valid,
                     "status": lic_msg,
-                    "customer_id": lic_data.get("customer_id") if lic_data else "TRIAL / DEMO",
-                    "plant_code": lic_data.get("plant_code") if lic_data else "UNBOUND",
+                    "customer_id": lic_data.get("customer_id") if lic_data else "LOCKED",
+                    "plant_code": lic_data.get("plant_code") if lic_data else "UNREGISTERED",
                     "valid_until": lic_data.get("valid_until_iso") if lic_data else None,
-                    "allowed_docks": lic_data.get("allowed_docks", 4) if lic_data else 2
-                },
-                "metrics": {
-                    "avg_parse_latency_ms": 0.22,
-                    "dock_fines_prevented_usd": 47500,
-                    "manifests_cleared": 184,
-                    "fail_open_bypass_engaged": False
+                    "allowed_docks": lic_data.get("allowed_docks", 0) if lic_data else 0
                 },
                 "oem_catalogs": ["FORD-AIAG-B10", "GM-1724", "STELLANTIS-DESADV"]
             }
@@ -98,41 +134,47 @@ class AutoBridgeRequestHandler(SimpleHTTPRequestHandler):
             return
 
         if parsed.path == "/api/license":
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self._send_cors_headers()
-            self.end_headers()
-            guard = OfflineLicenseGuard()
+            guard = self._guard()
             valid, msg, lic = guard.verify_license()
-            resp = {
+            self._send_json(200, {
                 "valid": valid,
                 "status": msg,
                 "license_payload": lic,
-                "machine_fingerprint": get_machine_fingerprint()
-            }
-            self.wfile.write(json.dumps(resp, indent=2).encode("utf-8"))
+                "machine_fingerprint": get_machine_fingerprint(),
+            })
             return
 
         if parsed.path == "/api/diagnose":
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self._send_cors_headers()
-            self.end_headers()
+            if not self._require_license():
+                return
             diagnostics = {
                 "system": "AutoBridge Core Brain",
-                "version": "1.2.0-industrial",
+                "version": "2.0.0-industrial",
                 "status": "OPERATIONAL",
                 "architecture": "Zero-Dependency ANSI X12 AST Parser & Graph Validator",
-                "engine_metrics": {
-                    "avg_parse_latency_ms": 0.22,
-                    "ast_node_types_supported": ["ISA", "GS", "ST", "BSN", "DTM", "HL", "LIN", "SN1", "PRF", "TD1", "TD5", "REF", "SE", "GE", "IEA"],
-                    "graph_integrity_validator": "Active (Parent-Child HL Hierarchy Loop Detector)",
-                    "auto_repair_subsystem": "Deterministic AST In-Memory Transformer"
-                },
                 "machine_fingerprint": get_machine_fingerprint()
             }
-            self.wfile.write(json.dumps(diagnostics, indent=2).encode("utf-8"))
+            self._send_json(200, diagnostics)
             return
+
+        # Offline builds never serve web billing or download pages
+        if parsed.path in _OFFLINE_BLOCKED_PAGES:
+            self.send_error(404, "Billing pages are hosted online only.")
+            return
+
+        # Enforce hard Activation Gate on studio HTML routes before a home license exists
+        if parsed.path in ("/", "/index.html", "/inspector.html", "/certificate.html"):
+            valid, _, _ = self._guard().verify_license()
+            target = None
+            if not valid:
+                target = "/locked.html"
+            elif parsed.path in ("/", "/index.html"):
+                target = "/inspector.html"
+            if target:
+                self.send_response(302)
+                self.send_header("Location", target)
+                self.end_headers()
+                return
 
         # Default static file serving
         return super().do_GET()
@@ -140,16 +182,22 @@ class AutoBridgeRequestHandler(SimpleHTTPRequestHandler):
     def do_POST(self):
         parsed = urlparse(self.path)
 
-        if parsed.path == "/api/audit":
-            self._handle_audit()
-        elif parsed.path == "/api/repair":
-            self._handle_repair()
-        elif parsed.path == "/api/forensic":
-            self._handle_forensic()
+        if parsed.path == "/api/activate":
+            self._handle_activate_key()
         elif parsed.path == "/api/license":
             self._handle_save_license()
+        elif parsed.path == "/api/audit":
+            if self._require_license():
+                self._handle_audit()
+        elif parsed.path == "/api/repair":
+            if self._require_license():
+                self._handle_repair()
+        elif parsed.path == "/api/forensic":
+            if self._require_license():
+                self._handle_forensic()
         elif parsed.path == "/api/certificate":
-            self._handle_certificate()
+            if self._require_license():
+                self._handle_certificate()
         else:
             self.send_response(404)
             self._send_cors_headers()
@@ -386,36 +434,38 @@ class AutoBridgeRequestHandler(SimpleHTTPRequestHandler):
             import shutil
             shutil.rmtree(tmp_dir, ignore_errors=True)
 
-    def _handle_save_license(self):
+    def _handle_activate_key(self):
         """
-        Saves uploaded license payload to local autobridge.license and verifies it.
+        Exchanges a pasted 1-time billing key once to lock this device as its home.
         """
         _, _, raw_json = self._read_json_or_text_body()
-        if not raw_json:
-            self.send_response(400)
-            self.send_header("Content-Type", "application/json")
-            self._send_cors_headers()
-            self.end_headers()
-            self.wfile.write(b'{"error": "Missing JSON license payload"}')
+        claim_key = (raw_json or {}).get("key", "") if isinstance(raw_json, dict) else ""
+        ok, msg, lic_data = activate_one_time_key(claim_key, guard=self._guard())
+        status = 200 if ok else 403
+        self._send_json(status, {
+            "valid": ok,
+            "status": msg,
+            "error": None if ok else msg,
+            "license": lic_data,
+            "machine_fingerprint": get_machine_fingerprint(),
+        })
+
+    def _handle_save_license(self):
+        """
+        Validates an uploaded home-locked license payload before storing it locally.
+        """
+        _, _, raw_json = self._read_json_or_text_body()
+        if not isinstance(raw_json, dict):
+            self._send_json(400, {"error": "Missing JSON license payload"})
             return
 
-        lic_path = os.path.join(os.getcwd(), "autobridge.license")
-        with open(lic_path, "w", encoding="utf-8") as f:
-            json.dump(raw_json, f, indent=2)
-
-        guard = OfflineLicenseGuard(lic_path)
-        valid, msg, lic_data = guard.verify_license()
-
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self._send_cors_headers()
-        self.end_headers()
-        self.wfile.write(json.dumps({
-            "saved": True,
+        valid, msg = self._guard().save_license(raw_json)
+        self._send_json(200 if valid else 403, {
+            "saved": valid,
             "valid": valid,
             "status": msg,
-            "license": lic_data
-        }).encode("utf-8"))
+            "license": raw_json if valid else None,
+        })
 
     def _handle_certificate(self):
         """

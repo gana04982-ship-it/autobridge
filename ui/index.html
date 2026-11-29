@@ -129,23 +129,22 @@
 
       <!-- Navigation Links -->
       <nav class="hidden md:flex items-center gap-6 text-[13px] text-muted">
-        <a href="#terminal" class="hover:text-white transition-colors">Specs</a>
-        <a href="comparisons.html" class="hover:text-white transition-colors">vs Cloud VANs</a>
-        <a href="pricing.html" class="hover:text-white transition-colors">Pricing & License</a>
-        <a href="download.html" class="hover:text-white transition-colors">Offline .EXE</a>
-        <a href="security.html" class="hover:text-white transition-colors">Security</a>
+        <a href="security.html" class="hover:text-white transition-colors">About</a>
+        <a href="pricing.html" class="hover:text-white transition-colors">Billing</a>
+        <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-white transition-colors">Terms & Conditions</a>
       </nav>
 
-      <!-- Crisp White Pill Button -->
+      <!-- Crisp Action Buttons -->
       <div class="flex items-center gap-3">
-        <a href="download.html"
-           class="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-mono text-sage border border-sage/30 bg-sage/10 hover:bg-sage/20 px-3 py-1.5 rounded-full transition-colors">
-          <span>Download .EXE</span>
+        <a href="inspector.html?mode=online"
+           class="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-mono text-ink border border-border bg-surface hover:bg-elevated px-3.5 py-1.5 rounded-full transition-colors">
+          <span>Try Online</span>
         </a>
-        <a href="inspector.html"
+        <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe"
            class="bg-white hover:bg-[#E5E5E5] text-black font-semibold text-[13px] px-4 py-1.5 rounded-full transition-colors inline-flex items-center gap-1.5">
-          <span>Open Inspector</span>
-          <span class="text-black/60 text-xs">→</span>
+          <span>Download .EXE</span>
+          <span class="text-black/60 text-xs">↓</span>
         </a>
       </div>
     </div>
@@ -178,21 +177,25 @@
         Pre-flight AST firewall for ANSI X12 856 shipments. Built for Tier-1 and Tier-2 suppliers shipping to Ford, General Motors, and Stellantis.
       </p>
 
-      <!-- Two Clean CTAs for First-time Users -->
+      <!-- Two Clean Primary CTAs -->
       <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="inspector.html"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-[#E5E5E5] text-black font-semibold text-sm px-6 py-3 rounded-lg transition-colors cursor-pointer">
+        <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-[#E5E5E5] text-black font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
           </svg>
-          <span>Inspect an ASN File</span>
-          <span class="text-xs">→</span>
+          <span>Download Offline App (AutoBridgeLabs.exe)</span>
         </a>
 
-        <a href="#terminal"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-black/80 hover:bg-elevated text-white border border-white/20 hover:border-white/40 font-medium text-sm px-6 py-3 rounded-lg backdrop-blur-md transition-colors">
-          <span>Try Interactive Sandbox ↓</span>
+        <a href="inspector.html?mode=online"
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-black/80 hover:bg-elevated text-white border border-white/25 hover:border-white/50 font-medium text-sm px-6 py-3.5 rounded-lg backdrop-blur-md transition-colors">
+          <span>Try Online (3 Files & 3 Certs / IP)</span>
+          <span class="text-xs">→</span>
         </a>
+      </div>
+      <div class="mt-3 text-xs font-mono text-muted">
+        After download, click <strong class="text-white">Open file</strong> to install offline.
+        <a href="download.html" class="underline hover:text-white ml-2">Install guide & SHA-256</a>
       </div>
 
       <!-- INTERACTIVE VERCEL-STYLE CODE / DIFF TERMINAL WINDOW -->
@@ -456,10 +459,11 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-6 text-xs text-muted">
-        <a href="pricing.html" class="hover:text-white transition-colors">Pricing & License</a>
-        <a href="security.html" class="hover:text-white transition-colors">Security & Air-Gap</a>
+        <a href="security.html" class="hover:text-white transition-colors">About & Security</a>
+        <a href="pricing.html" class="hover:text-white transition-colors">Billing & Pricing</a>
         <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
-        <a href="terms.html" class="hover:text-white transition-colors">Terms of Service</a>
+        <a href="terms.html" class="hover:text-white transition-colors">Terms & Conditions</a>
+        <a href="download.html" class="hover:text-white transition-colors">Offline .EXE</a>
         <a href="https://github.com/gana04982-ship-it/autobridge" target="_blank" class="hover:text-white transition-colors">GitHub Source</a>
       </div>
     </div>
@@ -776,26 +780,29 @@
       reader.onload = async (event) => {
         const text = event.target.result;
         document.getElementById('activeFileName').textContent = file.name;
-        
-        try {
-          const apiResp = await fetch('/api/audit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ edi: text, oem: 'FORD' })
-          });
-          if (apiResp.ok) {
-            const data = await apiResp.json();
-            document.getElementById('activeFileStats').textContent = `${(data.repaired_segments || []).length} SEGMENTS • AST PARSE ${data.parse_time_ms}ms`;
-            
-            if (data.total_violations > 0) {
-              const statusBadge = document.getElementById('terminalStatusBadge');
-              statusBadge.className = 'inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-md bg-void border border-border text-crimson tabular-nums';
-              statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-crimson"></span> ${data.total_violations} VIOLATIONS • $${data.fine_risk.toLocaleString()} EXPOSURE`;
+        const isLocalServer = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+
+        if (isLocalServer) {
+          try {
+            const apiResp = await fetch('/api/audit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ edi: text, oem: 'FORD' })
+            });
+            if (apiResp.ok) {
+              const data = await apiResp.json();
+              document.getElementById('activeFileStats').textContent = `${(data.repaired_segments || []).length} SEGMENTS • AST PARSE ${data.parse_time_ms}ms`;
+              
+              if (data.total_violations > 0) {
+                const statusBadge = document.getElementById('terminalStatusBadge');
+                statusBadge.className = 'inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-md bg-void border border-border text-crimson tabular-nums';
+                statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-crimson"></span> ${data.total_violations} VIOLATIONS • $${data.fine_risk.toLocaleString()} EXPOSURE`;
+              }
+              setTerminalMode('repaired');
+              return;
             }
-            setTerminalMode('repaired');
-            return;
-          }
-        } catch (_) {}
+          } catch (_) {}
+        }
 
         const rawSegments = text.split('~').map(s => s.trim()).filter(Boolean);
         document.getElementById('activeFileStats').textContent = `${rawSegments.length} SEGMENTS • AST PARSE 0.72ms`;

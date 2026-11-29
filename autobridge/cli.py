@@ -24,7 +24,12 @@ from autobridge.repair import AutoRepairEngine
 from autobridge.models.report import AuditReport
 from autobridge.forensic import ForensicAuditor
 from autobridge.watcher import FolderWatcherDaemon
-from autobridge.core.licensing import OfflineLicenseGuard, generate_license_payload, get_machine_fingerprint
+from autobridge.core.licensing import (
+    OfflineLicenseGuard,
+    activate_one_time_key,
+    generate_license_payload,
+    get_machine_fingerprint,
+)
 
 
 # ANSI Terminal Colors
@@ -210,9 +215,26 @@ def run_diag_export(out_path: str = "autobridge_diagnostic_bundle.zip"):
     return 0
 
 
+def _require_home_license() -> None:
+    guard = OfflineLicenseGuard(strict_home_lock=True)
+    valid, msg, _ = guard.verify_license()
+    if valid:
+        return
+    print(f"{BOLD}{RED}🛑 LICENSE REQUIRED:{RESET} {msg}", file=sys.stderr)
+    print(
+        f"{DIM}Complete billing to get your one-time key: https://autobridge.sarkaargroups.com/ui/pricing.html{RESET}",
+        file=sys.stderr,
+    )
+    print(
+        f"{CYAN}Activate this device once via:{RESET} AutoBridgeLabs.exe activate <YOUR_LICENSE_KEY>",
+        file=sys.stderr,
+    )
+    sys.exit(3)
+
+
 def run_license(args):
     if args.action == "verify":
-        guard = OfflineLicenseGuard()
+        guard = OfflineLicenseGuard(strict_home_lock=True)
         valid, msg, lic = guard.verify_license()
         if valid:
             print(f"{BOLD}{GREEN}✅ License ACTIVE & VALID:{RESET}")
@@ -226,12 +248,14 @@ def run_license(args):
         if not args.customer or not args.plant:
             print(f"{RED}Error: --customer and --plant are required for license generation.{RESET}")
             return 1
+        seed_hex = os.environ.get("AUTOBRIDGE_SIGNING_SEED")
         payload = generate_license_payload(
             customer_id=args.customer,
             plant_code=args.plant,
             valid_days=args.days or 365,
-            machine_fingerprint=args.fingerprint or "ANY_DEVICE",
-            allowed_docks=args.docks or 10
+            machine_fingerprint=args.fingerprint or get_machine_fingerprint(),
+            allowed_docks=args.docks or 10,
+            signing_seed_hex=seed_hex,
         )
         out_file = args.out or "autobridge.license"
         with open(out_file, "w", encoding="utf-8") as f:
@@ -252,15 +276,16 @@ def main():
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     args = sys.argv[1:]
     if not args or args[0] in ["-h", "--help"]:
-        print(f"""{BOLD}AutoBridge CLI{RESET} — Precision Pre-Flight EDI 856 Firewall & Offline Attack Engine
+        print(f"""{BOLD}AutoBridgeLabs CLI{RESET} — Air-Gapped Pre-Flight EDI 856 Firewall
 
 {BOLD}USAGE:{RESET}
-  python -m autobridge.cli audit <file> [--oem PROFILE] [--json]
-  python -m autobridge.cli repair <file> [--out OUTFILE] [--oem PROFILE]
-  python -m autobridge.cli watch --in <IN_DIR> --out <OUT_DIR> [--archive <DIR>] [--quarantine <DIR>]
-  python -m autobridge.cli forensic-audit <DIR_OR_FILE> [--out REPORT.md] [--company "Supplier Name"]
-  python -m autobridge.cli license verify | generate | fingerprint
-  python -m autobridge.cli diag [--export OUT.zip]
+  AutoBridgeLabs.exe activate <ONE_TIME_KEY>
+  AutoBridgeLabs.exe audit <file> [--oem PROFILE] [--json]
+  AutoBridgeLabs.exe repair <file> [--out OUTFILE] [--oem PROFILE]
+  AutoBridgeLabs.exe watch --in <IN_DIR> --out <OUT_DIR> [--archive <DIR>] [--quarantine <DIR>]
+  AutoBridgeLabs.exe forensic-audit <DIR_OR_FILE> [--out REPORT.md] [--company "Supplier Name"]
+  AutoBridgeLabs.exe license verify | fingerprint
+  AutoBridgeLabs.exe diag [--export OUT.zip]
 
 {BOLD}SUPPORTED OEM RULESETS:{RESET}
   FORD-AIAG-B10 (Default)
@@ -271,7 +296,21 @@ def main():
 
     cmd = args[0]
 
+    if cmd == "activate":
+        parser = argparse.ArgumentParser()
+        parser.add_argument("command", choices=["activate"])
+        parser.add_argument("key")
+        parser.add_argument("--endpoint", default=None)
+        parsed = parser.parse_args(args)
+        ok, msg, lic = activate_one_time_key(parsed.key, endpoint_base=parsed.endpoint)
+        if ok:
+            print(f"{BOLD}{GREEN}✅ HOME DEVICE ACTIVATED:{RESET} Bound permanently until {lic.get('valid_until_iso')}")
+            sys.exit(0)
+        print(f"{BOLD}{RED}❌ ACTIVATION FAILED:{RESET} {msg}", file=sys.stderr)
+        sys.exit(1)
+
     if cmd == "audit":
+        _require_home_license()
         parser = argparse.ArgumentParser()
         parser.add_argument("command", choices=["audit"])
         parser.add_argument("file")
@@ -281,6 +320,7 @@ def main():
         sys.exit(run_audit(parsed.file, parsed.oem, parsed.json))
 
     elif cmd == "repair":
+        _require_home_license()
         parser = argparse.ArgumentParser()
         parser.add_argument("command", choices=["repair"])
         parser.add_argument("file")
@@ -290,6 +330,7 @@ def main():
         sys.exit(run_repair(parsed.file, parsed.oem, parsed.out))
 
     elif cmd == "forensic-audit":
+        _require_home_license()
         parser = argparse.ArgumentParser()
         parser.add_argument("command", choices=["forensic-audit"])
         parser.add_argument("target")
@@ -300,6 +341,7 @@ def main():
         sys.exit(run_forensic_audit(parsed.target, parsed.oem, parsed.out, parsed.company))
 
     elif cmd == "watch":
+        _require_home_license()
         parser = argparse.ArgumentParser()
         parser.add_argument("command", choices=["watch"])
         parser.add_argument("--in", dest="in_dir", required=True)
@@ -318,7 +360,7 @@ def main():
         parser.add_argument("--plant", default=None)
         parser.add_argument("--days", type=int, default=365)
         parser.add_argument("--docks", type=int, default=10)
-        parser.add_argument("--fingerprint", default="ANY_DEVICE")
+        parser.add_argument("--fingerprint", default=None)
         parser.add_argument("--out", default="autobridge.license")
         parsed = parser.parse_args(args)
         sys.exit(run_license(parsed))
@@ -332,6 +374,7 @@ def main():
 
     else:
         # Fallback to audit
+        _require_home_license()
         parser = argparse.ArgumentParser()
         parser.add_argument("file")
         parser.add_argument("--oem", default="FORD-AIAG-B10")

@@ -101,30 +101,33 @@
         </div>
       </div>
 
-      <!-- Raw Signed JSON License Block -->
+      <!-- Raw Signed One-Time Private Key Block -->
       <div>
         <div class="flex items-center justify-between text-xs text-muted mb-2 font-mono">
-          <span>Cryptographic Manifest (autobridge.license)</span>
-          <button id="copyJsonBtn" type="button" class="text-white hover:text-sage transition-colors cursor-pointer">
-            Copy JSON
+          <span>One-Time Private Encrypted Key (Paste once inside AutoBridgeLabs.exe)</span>
+          <button id="copyJsonBtn" type="button" class="px-3 py-1 rounded bg-elevated border border-hairline text-white hover:border-sage hover:text-sage transition-colors cursor-pointer">
+            Copy Key
           </button>
         </div>
-        <pre id="licenseJsonPre" class="p-4 rounded-xl bg-black border border-hairline font-mono text-[11px] text-[#A1A1A1] overflow-x-auto leading-5 select-all"></pre>
+        <pre id="licenseJsonPre" class="p-4 rounded-xl bg-black border border-hairline font-mono text-sm text-sage overflow-x-auto leading-6 select-all font-bold tracking-wide">Verifying payment receipt...</pre>
+        <p class="text-[11px] text-muted mt-2 leading-relaxed">
+          Paid from a phone or tablet? Copy this key and paste it into <strong class="text-white">AutoBridgeLabs.exe</strong> on your Windows plant PC. It can be used <strong class="text-white">once</strong> to lock that PC permanently as its home until expiry.
+        </p>
       </div>
 
       <!-- Download Button -->
       <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
-        <button id="downloadLicenseBtn" type="button"
-                class="w-full sm:w-auto flex-1 py-3 px-6 rounded-xl bg-white hover:bg-[#E5E5E5] text-black font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg">
+        <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe"
+           class="w-full sm:w-auto flex-1 py-3 px-6 rounded-xl bg-white hover:bg-[#E5E5E5] text-black font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
           </svg>
-          <span>Download autobridge.license</span>
-        </button>
+          <span>Download AutoBridgeLabs.exe</span>
+        </a>
 
         <a href="download.html"
            class="w-full sm:w-auto py-3 px-6 rounded-xl bg-sage/15 hover:bg-sage/25 border border-sage/30 text-sage font-semibold text-xs transition-all text-center">
-          Download Offline .EXE
+          Install Guide &amp; Checksum
         </a>
         <a href="inspector.html"
            class="w-full sm:w-auto py-3 px-6 rounded-xl bg-surface hover:bg-elevated border border-hairline hover:border-white text-white font-medium text-xs transition-all text-center">
@@ -188,32 +191,19 @@
     </div>
   </footer>
 
-  <!-- LICENSE GENERATION & DOWNLOAD SCRIPT -->
+  <!-- VERIFIED ONE-TIME KEY RETRIEVAL SCRIPT -->
   <script>
-    // Embedded client HMAC-SHA256 signature simulator compatible with autobridge/core/licensing.py
-    async function hmacSha256Hex(keyStr, messageStr) {
-      const enc = new TextEncoder();
-      const keyData = enc.encode(keyStr);
-      const msgData = enc.encode(messageStr);
-      
-      const cryptoKey = await window.crypto.subtle.importKey(
-        "raw", keyData, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
-      );
-      const signature = await window.crypto.subtle.sign("HMAC", cryptoKey, msgData);
-      return Array.from(new Uint8Array(signature)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
+    const EDGE_API = "https://autobridge-edge.gana04982-ship-it.workers.dev";
 
     async function initLicense() {
       const params = new URLSearchParams(window.location.search);
-      const company = params.get("company") || "Acme Automotive Stamping Inc.";
-      const duns = params.get("duns") || "001234567";
-      const email = params.get("email") || "edi@acme-automotive.com";
+      const company = params.get("company") || "Verified Plant Account";
+      const duns = params.get("duns") || "ON-FILE";
       const tier = params.get("tier") || "pro";
-      const isAnnual = params.get("cycle") === "annual";
+      const paymentId = params.get("payment_id") || params.get("subscription_id") || "";
 
       document.getElementById("licenseCompany").textContent = company;
       document.getElementById("licenseDuns").textContent = duns;
-      
       const tierLabels = {
         starter: "Plant Pilot",
         pro: "Production Firewall",
@@ -221,56 +211,33 @@
       };
       document.getElementById("licenseTier").textContent = tierLabels[tier] || "Production Firewall";
 
-      const now = Math.floor(Date.now() / 1000);
-      const validDays = isAnnual ? 365 : 30;
-      const validUntil = now + (validDays * 86400);
-      const validIso = new Date(validUntil * 1000).toISOString();
+      const keyPre = document.getElementById("licenseJsonPre");
+      let activeKey = "";
 
-      document.getElementById("licenseValidUntil").textContent = `Valid until: ${validIso.split('T')[0]}`;
+      if (paymentId) {
+        try {
+          const resp = await fetch(`${EDGE_API}/api/billing/checkout-key?payment_id=${encodeURIComponent(paymentId)}`);
+          const data = await resp.json();
+          if (resp.ok && data.key) {
+            activeKey = data.key;
+            keyPre.textContent = activeKey;
+            document.getElementById("licenseValidUntil").textContent = `Duration: ${data.valid_days || 365} days from home activation`;
+          } else {
+            keyPre.textContent = data.error || "Payment verification pending. Check your email or contact support with receipt ID.";
+          }
+        } catch (err) {
+          keyPre.textContent = "Could not reach activation issuer. Please retry or check your confirmation email.";
+        }
+      } else {
+        keyPre.textContent = "Complete billing in Pricing first — your one-time private key will appear here after checkout.";
+      }
 
-      // Construct canonical license payload strictly following autobridge/core/licensing.py
-      const licensePayload = {
-        "allowed_docks": tier === "starter" ? 2 : (tier === "pro" ? 10 : 999),
-        "customer_id": `CUST-${company.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, 12) || "OEM-SUPPLIER"}`,
-        "issued_at_ts": now,
-        "machine_fingerprint": "ANY_DEVICE",
-        "plant_code": `DUNS-${duns}`,
-        "product": `AutoBridge ${tierLabels[tier] || "Enterprise"} Air-Gapped License`,
-        "valid_until_iso": validIso,
-        "valid_until_ts": validUntil
-      };
-
-      // Generate deterministic HMAC-SHA256 signature using the Master Key
-      const MASTER_KEY = "AUTOBRIDGE_MASTER_ED25519_VERIFY_KEY_SECRET_PROD_2026";
-      const canonicalStr = JSON.stringify(licensePayload, Object.keys(licensePayload).sort());
-      const sig = await hmacSha256Hex(MASTER_KEY, canonicalStr);
-      licensePayload["signature"] = sig;
-
-      const formattedJson = JSON.stringify(licensePayload, null, 2);
-      document.getElementById("licenseJsonPre").textContent = formattedJson;
-
-      // Cache locally for in-browser client unlocks
-      localStorage.setItem("autobridge_active_license", formattedJson);
-
-      // Download Handler
-      document.getElementById("downloadLicenseBtn").addEventListener("click", () => {
-        const blob = new Blob([formattedJson], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "autobridge.license";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      });
-
-      // Copy Handler
       document.getElementById("copyJsonBtn").addEventListener("click", () => {
-        navigator.clipboard.writeText(formattedJson);
+        if (!activeKey) return;
+        navigator.clipboard.writeText(activeKey);
         const btn = document.getElementById("copyJsonBtn");
-        btn.textContent = "Copied!";
-        setTimeout(() => btn.textContent = "Copy JSON", 2000);
+        btn.textContent = "Copied Key!";
+        setTimeout(() => btn.textContent = "Copy Key", 2200);
       });
     }
 

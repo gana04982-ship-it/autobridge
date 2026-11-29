@@ -317,6 +317,7 @@
     </div>
   </div>
 
+  <script src="edge_trial.js"></script>
   <script>
     // 0. Animated Floating & Falling White Drops Canvas Background
     (function initFallingDrops() {
@@ -446,7 +447,11 @@
       document.getElementById("topUploadBtnText").textContent = "Upload EDI";
     }
 
-    function showResultsState(content, filename) {
+    async function showResultsState(content, filename) {
+      if (window.consumeOnlineQuota) {
+        const allowed = await window.consumeOnlineQuota("file");
+        if (!allowed) return;
+      }
       rawEdi = content;
       activeFileName = filename;
       isFixed = false;
@@ -471,6 +476,10 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ edi: text, oem: oemKey })
           });
+          if (apiResp.status === 403) {
+            window.location.replace("/locked.html");
+            return null;
+          }
           if (apiResp.ok) {
             const data = await apiResp.json();
             const cleanLines = data.repaired_segments || rawLines;

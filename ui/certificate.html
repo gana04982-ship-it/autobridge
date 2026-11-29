@@ -140,7 +140,7 @@
           <span class="sm:hidden">JSON</span>
         </button>
 
-        <button onclick="window.print()" type="button"
+        <button id="printCertBtn" type="button"
                 class="inline-flex items-center gap-2 bg-white hover:bg-[#E5E5E5] text-black font-semibold text-xs px-4 py-2 rounded-full transition shadow-xs cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
@@ -430,6 +430,7 @@
     </div>
   </main>
 
+  <script src="edge_trial.js"></script>
   <script>
     const SAMPLE_CLEARED_MANIFEST = {
       bol: "BOL-948201-B",
@@ -478,23 +479,49 @@
       }
     } catch (_) {}
 
-    if (activeManifest && activeManifest.sha256) {
-      // Manifest exists from a real audit!
-      renderCertificate(activeManifest);
-    } else {
-      // First-time or direct visitor without an audit
-      document.getElementById("noManifestState").classList.remove("hidden");
-      document.getElementById("certificateSheet").classList.add("hidden");
-      document.getElementById("printTip").classList.add("hidden");
+    let certQuotaCharged = false;
+    async function ensureCertQuota() {
+      if (certQuotaCharged) return true;
+      if (window.consumeOnlineQuota) {
+        const ok = await window.consumeOnlineQuota("certificate");
+        if (!ok) return false;
+      }
+      certQuotaCharged = true;
+      return true;
     }
 
+    (async function initCertificate() {
+      if (activeManifest && activeManifest.sha256) {
+        if (await ensureCertQuota()) {
+          renderCertificate(activeManifest);
+        } else {
+          document.getElementById("noManifestState").classList.remove("hidden");
+          document.getElementById("certificateSheet").classList.add("hidden");
+          document.getElementById("printTip").classList.add("hidden");
+        }
+      } else {
+        // First-time or direct visitor without an audit
+        document.getElementById("noManifestState").classList.remove("hidden");
+        document.getElementById("certificateSheet").classList.add("hidden");
+        document.getElementById("printTip").classList.add("hidden");
+      }
+    })();
+
     // Demo Preview button handler
-    document.getElementById("viewDemoCertBtn")?.addEventListener("click", () => {
+    document.getElementById("viewDemoCertBtn")?.addEventListener("click", async () => {
+      if (!(await ensureCertQuota())) return;
       renderCertificate(SAMPLE_CLEARED_MANIFEST);
     });
 
+    // Print button handler
+    document.getElementById("printCertBtn")?.addEventListener("click", async () => {
+      if (!(await ensureCertQuota())) return;
+      window.print();
+    });
+
     // Download JSON Audit Manifest
-    document.getElementById("downloadManifestBtn").addEventListener("click", () => {
+    document.getElementById("downloadManifestBtn").addEventListener("click", async () => {
+      if (!(await ensureCertQuota())) return;
       const m = activeManifest || SAMPLE_CLEARED_MANIFEST;
       const payload = {
         certificate_id: document.getElementById("certRefId").textContent,

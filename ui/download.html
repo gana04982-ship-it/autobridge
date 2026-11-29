@@ -83,23 +83,23 @@
         <div class="space-y-2">
           <div class="flex items-center gap-2.5">
             <span class="font-mono text-xs px-2 py-0.5 rounded bg-elevated border border-border text-white">Windows 10 / 11 / Server x64</span>
-            <span class="font-mono text-xs px-2 py-0.5 rounded bg-sage/15 border border-sage/30 text-sage">Standalone Single File</span>
+            <span class="font-mono text-xs px-2 py-0.5 rounded bg-sage/15 border border-sage/30 text-sage">Self-Installing Offline App</span>
           </div>
-          <h2 class="text-xl font-bold text-white font-mono">AutoBridge-Windows-x64.exe</h2>
+          <h2 class="text-xl font-bold text-white font-mono">AutoBridgeLabs.exe</h2>
           <p class="text-xs text-muted">
-            Double-click to launch your local Studio in Chrome/Edge, or invoke CLI / folder-watcher flags directly from PowerShell or your ERP job scheduler.
+            Click Download, then click <strong class="text-white">Open file</strong> in your browser to install cleanly to <code class="text-white">%LocalAppData%\AutoBridgeLabs</code> and launch the Activation Gate (paste your 1-time license key once to lock your home PC).
           </p>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-          <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridge-Windows-x64.exe"
+          <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe"
              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-[#E5E5E5] text-black font-bold text-sm transition-colors shadow-lg">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
             </svg>
-            <span>Download .EXE</span>
+            <span>Download AutoBridgeLabs.exe</span>
           </a>
-          <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridge-Windows-x64.exe.sha256"
+          <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe.sha256"
              class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-elevated hover:bg-[#191919] border border-hairline text-xs font-mono text-[#D4D4D4] transition-colors">
             <span>SHA-256 Checksum</span>
           </a>
@@ -109,31 +109,34 @@
       <!-- TWO LAUNCH MODES -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div class="bg-black border border-border rounded-xl p-5 space-y-2.5">
-          <div class="font-mono text-xs text-sage uppercase tracking-wider">Mode 1: Double-Click Desktop Studio</div>
+          <div class="font-mono text-xs text-sage uppercase tracking-wider">Mode 1: Open File -> Install -> Home Lock</div>
           <p class="text-xs text-muted leading-relaxed">
-            Double-clicking <code class="text-white">AutoBridge-Windows-x64.exe</code> starts a private local server strictly on <code class="text-white">127.0.0.1:8085</code> and opens the Studio inside your browser—zero internet connection required.
+            Opening <code class="text-white">AutoBridgeLabs.exe</code> installs it locally with Desktop &amp; Start Menu shortcuts, prompts once for your 1-time license key (locking permanently to this PC's hardware), and runs <code class="text-white">127.0.0.1:8085</code> strictly offline with zero billing pages.
           </p>
         </div>
         <div class="bg-black border border-border rounded-xl p-5 space-y-2.5">
           <div class="font-mono text-xs text-white uppercase tracking-wider">Mode 2: Headless ERP Watcher / CLI</div>
           <p class="text-xs text-muted leading-relaxed">
-            Drop straight in front of your AS2 / Plex / QAD / SAP outbound spool directory to quarantine bad 856 ASNs before transmission.
+            Once activated, drop straight in front of your AS2 / Plex / QAD / SAP outbound spool directory to quarantine bad 856 ASNs before transmission.
           </p>
         </div>
       </div>
 
       <!-- COMMAND EXAMPLES -->
       <div class="space-y-2">
-        <div class="text-xs font-mono text-muted">Offline PowerShell / CMD Quickstart (verify hash + audit + start watcher):</div>
+        <div class="text-xs font-mono text-muted">Offline PowerShell / CMD Quickstart (verify hash + activate + audit + start watcher):</div>
         <pre class="p-4 rounded-xl bg-black border border-hairline font-mono text-xs text-[#D4D4D4] overflow-x-auto leading-6"># 1. Verify binary integrity (IT Security check)
-Get-FileHash .\AutoBridge-Windows-x64.exe -Algorithm SHA256
+Get-FileHash .\AutoBridgeLabs.exe -Algorithm SHA256
 
-# 2. Audit & auto-repair a single EDI 856 file (0.2ms, zero network calls)
-.\AutoBridge-Windows-x64.exe audit .\shipment_856.edi --oem FORD-AIAG-B10
-.\AutoBridge-Windows-x64.exe repair .\shipment_856.edi --out .\certified_856.edi
+# 2. One-time activation from CLI (or just double-click to paste in UI)
+.\AutoBridgeLabs.exe activate ABL1-XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX
 
-# 3. Run continuous ERP folder firewall daemon
-.\AutoBridge-Windows-x64.exe watch --in C:\ERP\outbound --out C:\AS2\send</pre>
+# 3. Audit & auto-repair a single EDI 856 file (0.2ms, zero network calls)
+.\AutoBridgeLabs.exe audit .\shipment_856.edi --oem FORD-AIAG-B10
+.\AutoBridgeLabs.exe repair .\shipment_856.edi --out .\certified_856.edi
+
+# 4. Run continuous ERP folder firewall daemon
+.\AutoBridgeLabs.exe watch --in C:\ERP\outbound --out C:\AS2\send</pre>
       </div>
     </section>
 

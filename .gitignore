@@ -3,4 +3,14 @@ __pycache__/
 .pytest_cache/
 .autobridge_state/
 *.edi
+.edge_secrets*
+.dev.vars
+*.local.json
+autobridge.license
+build/
+build_shielded/
+dist/
+*.spec
+node_modules/
+.wrangler/
 
