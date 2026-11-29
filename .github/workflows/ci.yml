@@ -55,6 +55,8 @@ jobs:
         pre = AutoBridgeEngine("FORD-AIAG-B10").audit(raw)
         assert not pre.is_compliant, "Trap sample should report violations before repair"
         res = AutoRepairEngine("FORD-AIAG-B10").repair(raw)
-        assert res["post_repair_compliant"] and res["critical_violations_remaining"] == 0
+        assert res["total_fixes"] > 0 and res["repaired_edi"]
+        post = AutoBridgeEngine("FORD-AIAG-B10").audit(res["repaired_edi"])
+        assert post.is_compliant and post.critical_errors == 0
         print("Sample EDI audit & deterministic auto-repair verified!")
         EOF
