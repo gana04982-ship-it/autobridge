@@ -37,7 +37,7 @@ jobs:
         shell: pwsh
         run: |
           Push-Location build_shielded
-          pyinstaller --onefile --clean `
+          pyinstaller --onefile --windowed --clean `
             --name AutoBridgeLabs `
             --icon ui/autobridge.ico `
             --collect-all webview `
@@ -54,10 +54,10 @@ jobs:
         shell: pwsh
         run: |
           $env:AUTOBRIDGE_SKIP_INSTALL = "1"
-          ./dist/AutoBridgeLabs.exe audit samples/ford_clean_shipment.edi
-          if ($LASTEXITCODE -eq 0) { throw "Unlicensed audit unexpectedly succeeded" }
-          ./dist/AutoBridgeLabs.exe license fingerprint
-          if ($LASTEXITCODE -ne 0) { throw "Fingerprint check failed" }
+          $p1 = Start-Process -FilePath ./dist/AutoBridgeLabs.exe -ArgumentList "audit","samples/ford_clean_shipment.edi" -NoNewWindow -Wait -PassThru
+          if ($p1.ExitCode -eq 0) { throw "Unlicensed audit unexpectedly succeeded" }
+          $p2 = Start-Process -FilePath ./dist/AutoBridgeLabs.exe -ArgumentList "license","fingerprint" -NoNewWindow -Wait -PassThru
+          if ($p2.ExitCode -ne 0) { throw "Fingerprint check failed with $($p2.ExitCode)" }
           $hash = (Get-FileHash ./dist/AutoBridgeLabs.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  AutoBridgeLabs.exe" | Set-Content ./dist/AutoBridgeLabs.exe.sha256 -Encoding ascii
           Get-Content ./dist/AutoBridgeLabs.exe.sha256

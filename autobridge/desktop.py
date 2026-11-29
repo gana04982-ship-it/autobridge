@@ -1,12 +1,14 @@
 """
 AutoBridgeLabs Standalone Offline Desktop Installer, Native App Window & CLI Launcher.
-- When opened from Downloads (or outside %LocalAppData%\AutoBridgeLabs), installs itself
-  cleanly into %LocalAppData%\AutoBridgeLabs\AutoBridgeLabs.exe with Start Menu & Desktop
-  ("Home screen") app shortcuts using the AutoBridge icon (zero UAC prompt) and launches it.
-- Opens as a true standalone desktop application window (via Windows WebView2 / Edge App Mode)
-  with no browser tabs or address bar — NOT an extra webpage tab.
-- With CLI arguments (`activate`, `audit`, `repair`, `watch`, `forensic-audit`, `license`, `diag`),
-  delegates directly to the strict offline CLI.
+- Built as a pure Windows GUI application (--windowed / --noconsole) so opening the app
+  NEVER launches a terminal window or Windows Terminal tab.
+- Self-installs cleanly into %LocalAppData%\AutoBridgeLabs\AutoBridgeLabs.exe with Desktop
+  ("Home screen", including OneDrive-redirected Desktop) & Start Menu shortcuts using the
+  custom AutoBridge icon (zero UAC prompt).
+- Enforces single-instance GUI execution: clicking the icon again brings the existing
+  AutoBridge Labs window to the front instead of opening duplicate windows or tabs.
+- Opens as a true standalone WebView2 desktop application window (with Edge/Chrome --app
+  chromeless fallback) with zero browser tabs or URL address bar.
 """
 
 import ctypes
@@ -16,6 +18,7 @@ import subprocess
 import sys
 import threading
 import webbrowser
+from typing import List
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if BASE_DIR not in sys.path:
@@ -25,23 +28,72 @@ from autobridge import cli
 from autobridge.core.licensing import default_app_dir
 from autobridge.server import RESOURCE_ROOT, bind_server
 
+APP_WINDOW_TITLE = "AutoBridge Labs — Offline Pre-Flight EDI Firewall"
+_MUTEX_HANDLE = None
 
-def _hide_own_console_if_gui() -> None:
-    """Hides the Windows console box ONLY if AutoBridge owns it exclusively (double-click launch)."""
+
+def _attach_parent_console_if_cli() -> None:
+    """When packaged with --windowed, attach to parent terminal if invoked with CLI flags."""
     if sys.platform != "win32":
         return
     try:
-        kernel32 = ctypes.windll.kernel32
-        user32 = ctypes.windll.user32
-        hwnd = kernel32.GetConsoleWindow()
-        if not hwnd:
-            return
-        pids = (ctypes.c_uint * 4)()
-        count = kernel32.GetConsoleProcessList(pids, 4)
-        if count <= 1:
-            user32.ShowWindow(hwnd, 0)  # SW_HIDE
+        if sys.stdout is None or sys.stderr is None:
+            ctypes.windll.kernel32.AttachConsole(-1)  # ATTACH_PARENT_PROCESS
+            if sys.stdout is None:
+                sys.stdout = open("CONOUT$", "w", encoding="utf-8", errors="replace", buffering=1)
+            if sys.stderr is None:
+                sys.stderr = open("CONOUT$", "w", encoding="utf-8", errors="replace", buffering=1)
     except Exception:
         pass
+
+
+def _real_desktop_dirs() -> List[str]:
+    """Resolves the user's active Windows Desktop folder (including OneDrive Desktop) cleanly."""
+    dirs: List[str] = []
+    if sys.platform == "win32":
+        try:
+            import winreg
+
+            with winreg.OpenKey(
+                winreg.HKEY_CURRENT_USER,
+                r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders",
+            ) as key:
+                raw_val, _ = winreg.QueryValueEx(key, "Desktop")
+                expanded = os.path.abspath(os.path.expandvars(str(raw_val)))
+                if os.path.isdir(expanded):
+                    dirs.append(expanded)
+        except Exception:
+            pass
+    fallback = os.path.abspath(os.path.join(os.path.expanduser("~"), "Desktop"))
+    if os.path.isdir(fallback) and os.path.normcase(fallback) not in {os.path.normcase(d) for d in dirs}:
+        dirs.append(fallback)
+    return dirs
+
+
+def _acquire_single_instance_or_focus() -> bool:
+    """
+    Ensures only one AutoBridge Labs desktop window runs at a time on Windows.
+    If another instance is already open, brings its window to front and returns False.
+    """
+    global _MUTEX_HANDLE
+    if sys.platform != "win32":
+        return True
+    try:
+        kernel32 = ctypes.windll.kernel32
+        user32 = ctypes.windll.user32
+        handle = kernel32.CreateMutexW(None, False, "Local\\AutoBridgeLabsDesktopGUI")
+        last_err = kernel32.GetLastError()
+        if handle and last_err == 183:  # ERROR_ALREADY_EXISTS
+            kernel32.CloseHandle(handle)
+            hwnd = user32.FindWindowW(None, APP_WINDOW_TITLE)
+            if hwnd:
+                user32.ShowWindow(hwnd, 9)  # SW_RESTORE
+                user32.SetForegroundWindow(hwnd)
+            return False
+        _MUTEX_HANDLE = handle
+    except Exception:
+        pass
+    return True
 
 
 def _create_windows_shortcut(
@@ -63,8 +115,7 @@ def _create_windows_shortcut(
         + work_dir.replace('"', '`"')
         + '";$s.IconLocation="'
         + icon_loc.replace('"', '`"')
-        + '";$s.WindowStyle=7'
-        + ';$s.Description="AutoBridge Labs Offline Pre-Flight EDI Firewall";$s.Save()'
+        + '";$s.Description="AutoBridge Labs Offline Pre-Flight EDI Firewall";$s.Save()'
     )
     creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     subprocess.run(
@@ -106,8 +157,7 @@ def _install_and_relaunch_if_needed() -> bool:
             shutil.copy2(ico_src, ico_dst)
         shortcut_icon = ico_dst if os.path.isfile(ico_dst) else f"{installed_exe},0"
 
-        desktop_dir = os.path.join(os.path.expanduser("~"), "Desktop")
-        if os.path.isdir(desktop_dir):
+        for desktop_dir in _real_desktop_dirs():
             _create_windows_shortcut(
                 os.path.join(desktop_dir, "AutoBridge Labs.lnk"),
                 installed_exe,
@@ -168,7 +218,8 @@ def _launch_app_mode_browser(entry_url: str) -> bool:
 
 def launch_offline_studio(port: int = 8085) -> None:
     """Start local loopback engine and open a dedicated standalone desktop application window."""
-    _hide_own_console_if_gui()
+    if not _acquire_single_instance_or_focus():
+        return
 
     server = bind_server(port=port, host="127.0.0.1")
     actual_port = server.server_address[1]
@@ -188,7 +239,7 @@ def launch_offline_studio(port: int = 8085) -> None:
             webview.settings["ALLOW_DOWNLOADS"] = True
             webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True
             webview.create_window(
-                "AutoBridge Labs — Offline Pre-Flight EDI Firewall",
+                APP_WINDOW_TITLE,
                 entry_url,
                 width=1320,
                 height=860,
@@ -197,26 +248,31 @@ def launch_offline_studio(port: int = 8085) -> None:
             )
             webview.start(icon=icon_path)
             return
-        except Exception:
-            pass
+        except Exception as exc:
+            try:
+                log_dir = os.path.join(default_app_dir(), "logs")
+                os.makedirs(log_dir, exist_ok=True)
+                with open(os.path.join(log_dir, "desktop.log"), "a", encoding="utf-8") as fh:
+                    fh.write(f"WebView fallback triggered: {exc!r}\n")
+            except Exception:
+                pass
 
         if _launch_app_mode_browser(entry_url):
             return
 
-        print(f"AutoBridge Labs running locally at: {entry_url}")
         threading.Timer(0.4, lambda: webbrowser.open(entry_url)).start()
         server_thread.join()
     except KeyboardInterrupt:
-        print("\nShutting down AutoBridge Labs.")
+        pass
     finally:
         server.shutdown()
         server.server_close()
 
 
 def main() -> None:
-    if hasattr(sys.stdout, "reconfigure"):
+    if hasattr(sys.stdout, "reconfigure") and sys.stdout is not None:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    if hasattr(sys.stderr, "reconfigure"):
+    if hasattr(sys.stderr, "reconfigure") and sys.stderr is not None:
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
     args = sys.argv[1:]
@@ -233,6 +289,7 @@ def main() -> None:
         launch_offline_studio(port=port)
         return
 
+    _attach_parent_console_if_cli()
     cli.main()
 
 
