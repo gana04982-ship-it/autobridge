@@ -1,248 +1,159 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>License Activation & Delivery — AutoBridge Labs</title>
-  <link rel="icon" type="image/png" href="logo_icon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            void: '#000000',
-            surface: '#0A0A0A',
-            elevated: '#111111',
-            border: '#1F1F1F',
-            hairline: '#262626',
-            sage: '#30A46C',
-            crimson: '#E5484D',
-            muted: '#888888',
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body { background-color: #000000; color: #EDEDED; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0A0A0A; }
-    ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One-Time Activation Key — AutoBridge Labs</title>
+  <link rel="icon" type="image/png" href="logo_icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="min-h-screen bg-void text-[#EDEDED] antialiased selection:bg-white selection:text-black flex flex-col justify-between">
+<body>
 
-  <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-50 h-16 bg-black/85 backdrop-blur-md border-b border-border">
-    <div class="max-w-5xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" class="h-8 w-auto group-hover:opacity-90 transition-opacity" />
-        <span class="font-mono text-[11px] text-muted border border-border bg-surface px-1.5 py-0.5 rounded">License Authority</span>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
+        <span class="badge">Activation</span>
       </a>
-
-      <div class="flex items-center gap-4 text-xs">
-        <a href="pricing.html" class="text-muted hover:text-white transition-colors">Pricing Plans</a>
-        <a href="inspector.html" class="bg-white hover:bg-[#E5E5E5] text-black font-semibold px-3 py-1.5 rounded-full transition-colors inline-flex items-center gap-1.5">
-          <span>Open Inspector</span>
-          <span class="text-xs">→</span>
-        </a>
-      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="download.html">Download .EXE</a>
+        <a href="pricing.html">Billing</a>
+      </nav>
     </div>
   </header>
 
-  <!-- MAIN ACTIVATION CONTAINER -->
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex-1 w-full">
-    
-    <!-- Hero Status Banner -->
-    <div class="text-center mb-10">
-      <div class="w-14 h-14 rounded-full bg-sage/15 border border-sage/30 text-sage flex items-center justify-center mx-auto mb-4">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-        </svg>
-      </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
-        Air-Gapped License Generated & Signed
-      </h1>
-      <p class="text-sm text-muted max-w-lg mx-auto">
-        Your cryptographically sealed license key is active. It operates 100% offline with zero cloud phone-homes or plant telemetry.
-      </p>
-    </div>
-
-    <!-- License Payload Card -->
-    <div class="bg-surface border border-hairline rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl">
-      
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
-        <div>
-          <span class="font-mono text-[11px] uppercase tracking-wider text-sage block mb-1">Authenticated Entity</span>
-          <h2 class="text-lg font-bold text-white" id="licenseCompany">Acme Automotive Stamping Inc.</h2>
-          <div class="flex items-center gap-3 mt-1 text-xs text-muted font-mono">
-            <span>DUNS: <strong class="text-white" id="licenseDuns">001234567</strong></span>
-            <span>•</span>
-            <span id="licenseTier">Production Firewall</span>
-          </div>
-        </div>
-
-        <div class="sm:text-right font-mono text-xs text-muted">
-          <span>Status:</span>
-          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-sage/20 border border-sage/30 text-sage font-bold">
-            <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-            ACTIVE
-          </span>
-          <div class="mt-1 text-[11px]" id="licenseValidUntil">Valid until: Nov 24, 2027</div>
-        </div>
+  <main class="wrap-sm" style="padding-top: 48px; padding-bottom: 64px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+    <section class="card card-pad stack-md">
+      <div class="row-between divider-b" style="padding-bottom: 14px;">
+        <span class="badge badge-sage" id="statusBadge">VERIFIED KEY READY</span>
+        <span class="mono muted" style="font-size: 11px;">1-TIME HOME BIND</span>
       </div>
 
-      <!-- Raw Signed One-Time Private Key Block -->
-      <div>
-        <div class="flex items-center justify-between text-xs text-muted mb-2 font-mono">
-          <span>One-Time Private Encrypted Key (Paste once inside AutoBridgeLabs.exe)</span>
-          <button id="copyJsonBtn" type="button" class="px-3 py-1 rounded bg-elevated border border-hairline text-white hover:border-sage hover:text-sage transition-colors cursor-pointer">
-            Copy Key
-          </button>
-        </div>
-        <pre id="licenseJsonPre" class="p-4 rounded-xl bg-black border border-hairline font-mono text-sm text-sage overflow-x-auto leading-6 select-all font-bold tracking-wide">Verifying payment receipt...</pre>
-        <p class="text-[11px] text-muted mt-2 leading-relaxed">
-          Paid from a phone or tablet? Copy this key and paste it into <strong class="text-white">AutoBridgeLabs.exe</strong> on your Windows plant PC. It can be used <strong class="text-white">once</strong> to lock that PC permanently as its home until expiry.
+      <div class="stack-xs">
+        <h1 style="margin: 0; font-size: 22px; color: #ffffff;" id="pageTitle">Your Private One-Time License Key</h1>
+        <p class="muted" style="margin: 0; font-size: 13px;" id="pageDesc">
+          Copy this key and paste it into AutoBridgeLabs.exe on the Windows computer where it will run permanently. Once activated, it cannot be used on another device.
         </p>
       </div>
 
-      <!-- Download Button -->
-      <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
+      <div id="keyBox" class="card-inset stack-sm" style="padding: 16px;">
+        <div class="row-between">
+          <span class="mono muted" style="font-size: 11px;">ONE-TIME ENCRYPTED KEY</span>
+          <button id="copyKeyBtn" type="button" class="btn btn-primary btn-sm mono" disabled>
+            Copy Key
+          </button>
+        </div>
+        <div id="oneTimeKeyText" class="mono text-white" style="font-size: 15px; font-weight: 700; word-break: break-all;">
+          Waiting for verified payment session...
+        </div>
+        <div class="row-between mono muted" style="font-size: 11px;">
+          <span>Plan: <strong class="text-white" id="planLabel">—</strong></span>
+          <span>Term: <strong class="text-white" id="termLabel">365 days</strong></span>
+        </div>
+      </div>
+
+      <div id="manualLookupBox" class="hidden stack-sm">
+        <label class="field-label" for="paymentIdInput">Payment / Checkout Session ID</label>
+        <div class="row">
+          <input id="paymentIdInput" type="text" placeholder="pay_..." class="input mono" style="flex: 1;" />
+          <button id="fetchKeyBtn" type="button" class="btn btn-primary btn-sm">Retrieve Key</button>
+        </div>
+      </div>
+
+      <div id="errorBox" class="hidden card-inset mono text-crimson" style="padding: 12px; font-size: 12px; border-color: var(--crimson-border);"></div>
+
+      <div class="card-inset stack-xs" style="padding: 14px; font-size: 12px;">
+        <div class="mono text-white">Paid on mobile or another device?</div>
+        <div class="muted">
+          1. Tap <strong class="text-white">Copy Key</strong> and send the key to your plant PC.<br />
+          2. Open <strong class="text-white">AutoBridge Labs</strong> on that Windows PC and paste it once.<br />
+          3. Your home device stays locked offline until expiration.
+        </div>
+      </div>
+
+      <div class="row">
         <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe"
-           class="w-full sm:w-auto flex-1 py-3 px-6 rounded-xl bg-white hover:bg-[#E5E5E5] text-black font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
-          <span>Download AutoBridgeLabs.exe</span>
+           class="btn btn-primary" style="flex: 1;">
+          Download AutoBridgeLabs.exe
         </a>
-
-        <a href="download.html"
-           class="w-full sm:w-auto py-3 px-6 rounded-xl bg-sage/15 hover:bg-sage/25 border border-sage/30 text-sage font-semibold text-xs transition-all text-center">
-          Install Guide &amp; Checksum
-        </a>
-        <a href="inspector.html"
-           class="w-full sm:w-auto py-3 px-6 rounded-xl bg-surface hover:bg-elevated border border-hairline hover:border-white text-white font-medium text-xs transition-all text-center">
-          Open Web Inspector →
-        </a>
+        <a href="pricing.html" class="btn btn-ghost">Billing</a>
       </div>
-
-    </div>
-
-    <!-- Deployment & Installation Guide -->
-    <div class="mt-12 space-y-6">
-      <h3 class="text-lg font-bold text-white">How to Install Your License in Plant Systems</h3>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        
-        <div class="p-5 rounded-xl bg-surface border border-border space-y-2">
-          <div class="font-mono text-sage font-semibold uppercase text-[11px]">Option A: Plant Sidecar & CLI</div>
-          <p class="text-muted leading-relaxed">
-            Drop the downloaded <code class="text-white font-mono">autobridge.license</code> into your plant runtime directory:
-          </p>
-          <div class="p-2.5 rounded bg-black font-mono text-[10px] text-white/90 border border-hairline space-y-1">
-            <p>cp autobridge.license /opt/autobridge/</p>
-            <p class="text-muted"># Verify license integrity offline:</p>
-            <p>python autobridge/cli.py verify-license</p>
-          </div>
-        </div>
-
-        <div class="p-5 rounded-xl bg-surface border border-border space-y-2">
-          <div class="font-mono text-sage font-semibold uppercase text-[11px]">Option B: Web Pre-Flight Inspector</div>
-          <p class="text-muted leading-relaxed">
-            Your license is cached locally in this browser's <code class="text-white font-mono">localStorage</code>. All web audits, dock certificates, and auto-repairs are unlocked automatically.
-          </p>
-          <div class="p-2.5 rounded bg-black font-mono text-[10px] text-white/90 border border-hairline">
-            <p class="text-sage">✓ Browser Storage Initialized</p>
-            <p class="text-muted">No configuration required.</p>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="p-4 rounded-xl bg-surface border border-hairline flex items-center justify-between text-xs text-muted">
-        <span>Need assistance with ERP integration (SAP, Plex, Epicor, IQMS)?</span>
-        <a href="mailto:ganesh@sarkaargroups.com" class="text-white underline hover:text-sage font-medium">Contact Engineering Support</a>
-      </div>
-    </div>
-
+    </section>
   </main>
 
-  <!-- LEGAL FOOTER -->
-  <footer class="border-t border-border bg-black py-8 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
-      <div>
-        &copy; 2026 AutoBridge Labs. An autonomous industrial systems unit of <span class="text-white">Sarkaar Groups</span>.
-      </div>
-      <div class="flex items-center gap-6">
-        <a href="security.html" class="hover:text-white transition-colors">Security</a>
-        <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
-        <a href="terms.html" class="hover:text-white transition-colors">Terms of Service</a>
-        <a href="pricing.html" class="hover:text-white transition-colors">Pricing</a>
+  <footer class="footer">
+    <div class="wrap row-between">
+      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
+      <div class="footer-links">
+        <a href="security.html">About &amp; Security</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
       </div>
     </div>
   </footer>
 
-  <!-- VERIFIED ONE-TIME KEY RETRIEVAL SCRIPT -->
   <script>
     const EDGE_API = "https://autobridge-edge.gana04982-ship-it.workers.dev";
+    let currentKey = "";
 
-    async function initLicense() {
-      const params = new URLSearchParams(window.location.search);
-      const company = params.get("company") || "Verified Plant Account";
-      const duns = params.get("duns") || "ON-FILE";
-      const tier = params.get("tier") || "pro";
-      const paymentId = params.get("payment_id") || params.get("subscription_id") || "";
-
-      document.getElementById("licenseCompany").textContent = company;
-      document.getElementById("licenseDuns").textContent = duns;
-      const tierLabels = {
-        starter: "Plant Pilot",
-        pro: "Production Firewall",
-        enterprise: "Enterprise Fleet"
-      };
-      document.getElementById("licenseTier").textContent = tierLabels[tier] || "Production Firewall";
-
-      const keyPre = document.getElementById("licenseJsonPre");
-      let activeKey = "";
-
-      if (paymentId) {
-        try {
-          const resp = await fetch(`${EDGE_API}/api/billing/checkout-key?payment_id=${encodeURIComponent(paymentId)}`);
-          const data = await resp.json();
-          if (resp.ok && data.key) {
-            activeKey = data.key;
-            keyPre.textContent = activeKey;
-            document.getElementById("licenseValidUntil").textContent = `Duration: ${data.valid_days || 365} days from home activation`;
-          } else {
-            keyPre.textContent = data.error || "Payment verification pending. Check your email or contact support with receipt ID.";
-          }
-        } catch (err) {
-          keyPre.textContent = "Could not reach activation issuer. Please retry or check your confirmation email.";
-        }
-      } else {
-        keyPre.textContent = "Complete billing in Pricing first — your one-time private key will appear here after checkout.";
-      }
-
-      document.getElementById("copyJsonBtn").addEventListener("click", () => {
-        if (!activeKey) return;
-        navigator.clipboard.writeText(activeKey);
-        const btn = document.getElementById("copyJsonBtn");
-        btn.textContent = "Copied Key!";
-        setTimeout(() => btn.textContent = "Copy Key", 2200);
-      });
+    function showError(msg) {
+      const box = document.getElementById("errorBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
     }
 
-    initLicense();
-  </script>
+    async function loadCheckoutKey(paymentId) {
+      document.getElementById("errorBox").classList.add("hidden");
+      document.getElementById("oneTimeKeyText").textContent = "Verifying Dodo payment receipt...";
+      try {
+        const resp = await fetch(`${EDGE_API}/api/billing/checkout-key?payment_id=${encodeURIComponent(paymentId)}`);
+        const data = await resp.json();
+        if (!resp.ok || !data.key) {
+          document.getElementById("oneTimeKeyText").textContent = "Key not issued yet.";
+          document.getElementById("statusBadge").textContent = "PENDING";
+          document.getElementById("statusBadge").className = "badge badge-crimson";
+          showError(data.error || "Payment could not be verified yet.");
+          return;
+        }
+        currentKey = data.key;
+        document.getElementById("oneTimeKeyText").textContent = currentKey;
+        document.getElementById("planLabel").textContent = data.plan || "Production Firewall";
+        document.getElementById("termLabel").textContent = `${data.valid_days || 365} days`;
+        document.getElementById("statusBadge").textContent = "VERIFIED 1-TIME KEY";
+        document.getElementById("statusBadge").className = "badge badge-sage";
+        document.getElementById("copyKeyBtn").disabled = false;
+      } catch (err) {
+        document.getElementById("oneTimeKeyText").textContent = "Edge verification unreachable.";
+        showError("Could not reach the key server. Check your internet connection and retry.");
+      }
+    }
 
+    document.getElementById("copyKeyBtn").addEventListener("click", async () => {
+      if (!currentKey) return;
+      try {
+        await navigator.clipboard.writeText(currentKey);
+        const btn = document.getElementById("copyKeyBtn");
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = "Copy Key"; }, 2000);
+      } catch (_) {}
+    });
+
+    document.getElementById("fetchKeyBtn").addEventListener("click", () => {
+      const pid = document.getElementById("paymentIdInput").value.trim();
+      if (pid) loadCheckoutKey(pid);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const pid = params.get("payment_id") || params.get("checkout_id") || params.get("session_id");
+    if (pid) {
+      loadCheckoutKey(pid);
+    } else {
+      document.getElementById("statusBadge").textContent = "CHECKOUT REQUIRED";
+      document.getElementById("statusBadge").className = "badge";
+      document.getElementById("oneTimeKeyText").textContent = "Complete billing or enter your payment receipt ID below.";
+      document.getElementById("manualLookupBox").classList.remove("hidden");
+    }
+  </script>
 </body>
 </html>

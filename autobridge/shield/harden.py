@@ -39,6 +39,7 @@ _SEALED_REL_PATHS = (
     "autobridge/cli.py",
     "ui/edge_trial.js",
     "ui/locked.html",
+    "ui/styles.css",
 )
 
 

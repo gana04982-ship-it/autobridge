@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoBridge — Offline ANSI X12 856 ASN Pre-Flight Firewall (Ford AIAG B-10 & GM 1724)</title>
-  <meta name="description" content="Air-gapped, 0.2ms deterministic ANSI X12 856 Advance Ship Notice (ASN) validator and auto-repair firewall. Prevent $5,000-$15,000 Ford AIAG B-10 and GM 1724 dock chargebacks with zero cloud upload." />
+  <title>AutoBridge Labs — Offline ANSI X12 856 ASN Pre-Flight Firewall</title>
+  <meta name="description" content="Air-gapped, deterministic ANSI X12 856 Advance Ship Notice (ASN) validator and auto-repair firewall. Prevent $5,000-$15,000 Ford AIAG B-10, GM 1724, and Stellantis dock chargebacks." />
   <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/index.html" />
-  <meta property="og:title" content="AutoBridge — Zero-Cloud EDI 856 Pre-Flight Firewall" />
-  <meta property="og:description" content="Stop $5,000-$15,000 automotive OEM dock chargebacks in 0.2ms with zero cloud transmission." />
+  <meta property="og:title" content="AutoBridge Labs — Offline EDI 856 Pre-Flight Firewall" />
+  <meta property="og:description" content="Download AutoBridgeLabs.exe for unlimited offline plant processing or try 3 files and 3 certificates online." />
   <meta property="og:url" content="https://autobridge.sarkaargroups.com/ui/index.html" />
   <meta property="og:type" content="website" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "AutoBridge",
+    "name": "AutoBridge Labs",
     "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Windows, Linux, WebBrowser",
+    "operatingSystem": "Windows, WebBrowser",
     "url": "https://autobridge.sarkaargroups.com",
-    "description": "Air-gapped, deterministic ANSI X12 856 Advance Ship Notice (ASN) pre-flight validation and auto-repair firewall built for automotive Tier-1, Tier-2, and Tier-3 suppliers shipping to Ford (AIAG B-10), GM (GM 1724), and Stellantis.",
+    "description": "Air-gapped ANSI X12 856 ASN validation and deterministic auto-repair software for Ford AIAG B-10, GM 1724, and Stellantis suppliers.",
     "offers": {
       "@type": "AggregateOffer",
       "lowPrice": "189",
@@ -33,811 +33,138 @@
     }
   }
   </script>
-  <link rel="icon" type="image/png" href="logo_icon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            void: '#000000',
-            surface: '#0A0A0A',
-            elevated: '#111111',
-            border: '#1F1F1F',
-            borderHover: '#2E2E2E',
-            ink: '#EDEDED',
-            muted: '#888888',
-            subtle: '#555555',
-            crimson: '#E5484D',
-            sage: '#30A46C',
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #000000;
-      color: #EDEDED;
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-    /* Radial hairline grid fading smoothly into #000000 */
-    .geist-grid {
-      background-size: 64px 64px;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 35%, transparent 100%);
-    }
-    /* Minimalist monochrome range sliders (light surface variant) */
-    input[type="range"].light-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 2px;
-      background: #D4D4D4;
-      outline: none;
-    }
-    input[type="range"].light-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 15px;
-      height: 15px;
-      border-radius: 9999px;
-      background: #000000;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 0 0 1px #000000;
-      cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-    input[type="range"].light-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-    }
-    input[type="range"].light-slider::-moz-range-thumb {
-      width: 15px;
-      height: 15px;
-      border-radius: 9999px;
-      background: #000000;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 0 0 1px #000000;
-      cursor: pointer;
-    }
-  </style>
+  <link rel="icon" type="image/png" href="logo_icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="antialiased selection:bg-white selection:text-black">
+<body>
 
-  <!-- 1. MINIMAL 64PX TOP BAR -->
-  <header class="sticky top-0 z-50 h-16 bg-black/85 backdrop-blur-md border-b border-border">
-    <div class="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between">
-      <!-- Official AutoBridge Labs Seamless Brandmark -->
-      <a href="#" class="flex items-center gap-3 group">
-        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" class="h-9 w-auto group-hover:opacity-90 transition-opacity" />
-        <span class="hidden sm:inline-block font-mono text-[11px] text-muted border border-border bg-surface px-1.5 py-0.5 rounded">X12-856</span>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
+        <span class="badge">X12-856</span>
       </a>
-
-      <!-- Navigation Links -->
-      <nav class="hidden md:flex items-center gap-6 text-[13px] text-muted">
-        <a href="security.html" class="hover:text-white transition-colors">About</a>
-        <a href="pricing.html" class="hover:text-white transition-colors">Billing</a>
-        <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
-        <a href="terms.html" class="hover:text-white transition-colors">Terms & Conditions</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="security.html">About</a>
+        <a href="pricing.html">Billing</a>
+        <a href="privacy.html" class="nav-hide-mobile">Privacy Policy</a>
+        <a href="terms.html" class="nav-hide-mobile">Terms &amp; Conditions</a>
       </nav>
-
-      <!-- Crisp Action Buttons -->
-      <div class="flex items-center gap-3">
-        <a href="inspector.html?mode=online"
-           class="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-mono text-ink border border-border bg-surface hover:bg-elevated px-3.5 py-1.5 rounded-full transition-colors">
-          <span>Try Online</span>
-        </a>
-        <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe"
-           class="bg-white hover:bg-[#E5E5E5] text-black font-semibold text-[13px] px-4 py-1.5 rounded-full transition-colors inline-flex items-center gap-1.5">
-          <span>Download .EXE</span>
-          <span class="text-black/60 text-xs">↓</span>
-        </a>
-      </div>
     </div>
   </header>
 
-  <!-- 2. HERO WITH MONOCHROME FLOWING BLACK & WHITE SILK WAVES -->
-  <section class="relative overflow-hidden bg-black pt-20 pb-24 sm:pt-28 sm:pb-28 px-4 sm:px-6">
-    <!-- Animated Flowing Monochrome Silk-Wave Canvas -->
-    <canvas id="waveCanvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
-    <!-- Subtle Radial Hairline Grid Overlay -->
-    <div class="geist-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-
-    <div class="relative z-10 max-w-5xl mx-auto text-center">
-      <!-- Restraint Eyebrow -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/15 bg-black/70 backdrop-blur-md text-[12px] font-mono text-ink mb-7">
-        <span>ANSI X12 856</span>
-        <span class="text-subtle">•</span>
-        <span>FORD AIAG B-10</span>
-        <span class="text-subtle">•</span>
-        <span>GM 1724</span>
+  <main class="wrap" style="padding-top: 64px; padding-bottom: 72px;">
+    <section style="max-width: 760px; margin: 0 auto; text-align: center;" class="stack-md">
+      <div>
+        <span class="badge">ANSI X12 856 &bull; FORD AIAG B-10 &bull; GM 1724 &bull; STELLANTIS</span>
       </div>
 
-      <!-- Display Headline -->
-      <h1 class="max-w-4xl mx-auto text-4xl sm:text-6xl lg:text-[64px] font-semibold tracking-[-0.04em] leading-[1.04] text-white">
-        Zero dock chargebacks. Sub-millisecond ASN validation.
+      <h1 style="margin: 0; font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 700; color: #ffffff;">
+        Stop $5,000–$15,000 OEM ASN dock chargebacks before dispatch.
       </h1>
 
-      <!-- Subheadline -->
-      <p class="max-w-2xl mx-auto mt-6 text-base sm:text-[18px] leading-[1.6] text-[#A3A3A3] font-normal">
-        Pre-flight AST firewall for ANSI X12 856 shipments. Built for Tier-1 and Tier-2 suppliers shipping to Ford, General Motors, and Stellantis.
+      <p class="muted" style="margin: 0 auto; max-width: 600px; font-size: 16px;">
+        Deterministic pre-flight AST validation and auto-repair for Advance Ship Notices. Install the air-gapped Windows desktop app for unlimited offline audits, or test 3 files online.
       </p>
 
-      <!-- Two Clean Primary CTAs -->
-      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <div class="row" style="justify-content: center; padding-top: 10px;">
         <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-[#E5E5E5] text-black font-semibold text-sm px-6 py-3.5 rounded-lg transition-colors cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
+           class="btn btn-primary btn-lg">
           <span>Download Offline App (AutoBridgeLabs.exe)</span>
         </a>
-
-        <a href="inspector.html?mode=online"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-black/80 hover:bg-elevated text-white border border-white/25 hover:border-white/50 font-medium text-sm px-6 py-3.5 rounded-lg backdrop-blur-md transition-colors">
-          <span>Try Online (3 Files & 3 Certs / IP)</span>
-          <span class="text-xs">→</span>
+        <a href="inspector.html?mode=online" class="btn btn-secondary btn-lg">
+          <span>Try Online (3 Files &amp; 3 Certs / IP) &rarr;</span>
         </a>
       </div>
-      <div class="mt-3 text-xs font-mono text-muted leading-relaxed">
-        After download, click <strong class="text-white">Open file</strong> (in Edge/Chrome: <span class="text-white">Keep → Keep anyway</span>; SmartScreen: <span class="text-white">More info → Run anyway</span>) to install onto your Desktop.
-        <a href="download.html" class="underline hover:text-white ml-2">Install guide & SHA-256</a>
-      </div>
 
-      <!-- INTERACTIVE VERCEL-STYLE CODE / DIFF TERMINAL WINDOW -->
-      <div id="terminal" class="mt-16 text-left max-w-4xl mx-auto">
-        <div id="terminalDropTarget"
-             class="rounded-xl border border-white/15 bg-[#080808]/95 backdrop-blur-md overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.85)] transition-colors">
-          <input id="ediFileInput" type="file" accept=".edi,.x12,.txt" class="hidden" />
+      <p class="mono muted" style="margin: 0; font-size: 12px;">
+        After download, click <strong class="text-white">Open file</strong>
+        (Edge/Chrome: <span class="text-white">Keep &rarr; Keep anyway</span>; SmartScreen: <span class="text-white">More info &rarr; Run anyway</span>).
+        <a href="download.html" style="text-decoration: underline; color: #ffffff; margin-left: 6px;">Install guide &amp; SHA-256</a>
+      </p>
+    </section>
 
-          <!-- Terminal Header Bar -->
-          <div class="px-4 py-3 bg-elevated/80 border-b border-border flex flex-wrap items-center justify-between gap-3">
-            <!-- Left: Window Dots + Mode Switch Tabs -->
-            <div class="flex items-center gap-4">
-              <div class="hidden sm:flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#262626]"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-[#262626]"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-[#262626]"></span>
-              </div>
-
-              <div class="inline-flex items-center p-0.5 rounded-lg bg-void border border-border font-mono text-[11px]">
-                <button id="modeBrokenBtn" type="button"
-                        class="px-3 py-1 rounded-md bg-elevated text-ink font-medium transition-colors cursor-pointer">
-                  Broken Ford 856 (Demo)
-                </button>
-                <button id="modeRepairedBtn" type="button"
-                        class="px-3 py-1 rounded-md text-muted hover:text-ink transition-colors cursor-pointer">
-                  Auto-Repaired 856
-                </button>
-              </div>
-            </div>
-
-            <!-- Right: Status Indicator + Drop/Upload + Run Auto-Repair -->
-            <div class="flex items-center gap-2.5">
-              <span id="terminalStatusBadge"
-                    class="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-md bg-void border border-border text-crimson tabular-nums">
-                <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
-                3 VIOLATIONS • $12,500 EXPOSURE
-              </span>
-
-              <button id="uploadEdiBtn" type="button"
-                      class="font-mono text-[11px] text-muted hover:text-ink bg-void hover:bg-elevated border border-border hover:border-borderHover px-2.5 py-1 rounded-md transition-colors cursor-pointer">
-                Drop Your .edi
-              </button>
-
-              <button id="runRepairBtn" type="button"
-                      class="font-mono text-[11px] font-medium bg-ink hover:bg-white text-void px-3 py-1 rounded-md transition-colors cursor-pointer">
-                Run Auto-Repair
-              </button>
-            </div>
-          </div>
-
-          <!-- Sub-header Metadata Strip -->
-          <div class="px-4 py-2 bg-void/60 border-b border-border flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted">
-            <div class="flex items-center gap-2">
-              <span class="text-[10px] uppercase tracking-wider bg-white/10 text-white px-1.5 py-0.5 rounded">Sample</span>
-              <span id="activeFileName" class="text-ink">FORD_MAP_856_09482.edi</span>
-              <span class="text-subtle">•</span>
-              <span id="activeFileStats" class="tabular-nums">16 SEGMENTS • AST PARSE 0.88ms</span>
-            </div>
-            <span class="text-subtle">DRAG &amp; DROP ANY .EDI / .X12 FILE OR TEST AUTO-REPAIR</span>
-          </div>
-
-          <!-- Code / Diff Viewport -->
-          <div id="codeViewport" class="divide-y divide-border/50 font-mono text-[12px] leading-[1.65] overflow-x-auto bg-surface">
-            <!-- Populated by JavaScript -->
-          </div>
-
-          <!-- Cryptographic Receipt Footer -->
-          <div class="px-4 py-2.5 bg-void border-t border-border flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-            <span class="text-muted">BOL-948201-B • DOCK GATE RECEIPT</span>
-            <span id="shaReceiptText" class="text-crimson tabular-nums">
-              STATUS: REJECTED — FIX SEGMENT VIOLATIONS TO MINT SHA-256 SEAL
-            </span>
-          </div>
+    <section class="grid-2" style="margin-top: 56px;">
+      <div class="card card-pad stack-sm">
+        <div class="row-between">
+          <span class="badge badge-sage">OFFLINE WORKSTATION</span>
+          <span class="mono subtle" style="font-size: 11px;">127.0.0.1 LOOPBACK</span>
         </div>
-      </div>
-    </div>
-
-    <!-- Smooth Monochrome Wave Divider Transition from #000000 Black to #FFFFFF White -->
-    <div class="relative z-10 mt-20 -mx-4 sm:-mx-6 -mb-24 sm:-mb-28 pointer-events-none">
-      <svg class="w-full h-16 sm:h-24 block" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,48 C360,115 720,-10 1080,62 C1260,96 1380,72 1440,56 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.12)"/>
-        <path d="M0,74 C320,18 680,118 1040,52 C1240,16 1360,44 1440,68 L1440,120 L0,120 Z" fill="#FFFFFF"/>
-      </svg>
-    </div>
-  </section>
-
-  <!-- 3. CRISP PURE WHITE ARCHITECTURAL BAND: 3-COLUMN HAIRLINE BENTO GRID -->
-  <section id="architecture" class="bg-white text-black py-24 px-4 sm:px-6 border-b border-[#E5E5E5]">
-    <div class="max-w-6xl mx-auto">
-      <div class="max-w-2xl mb-12">
-        <div class="font-mono text-[11px] uppercase tracking-wider text-[#666666] mb-3">
-          DETERMINISTIC FIREWALL ARCHITECTURE
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.035em] text-black leading-[1.12]">
-          Built for the exact failure modes that trigger OEM fines.
-        </h2>
-      </div>
-
-      <!-- Shared 1px Border Grid via gap-px bg-[#E5E5E5] -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#E5E5E5] border border-[#E5E5E5] rounded-xl overflow-hidden">
-
-        <!-- Card 1 -->
-        <div class="bg-white p-7 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[11px] text-[#666666] mb-6">
-              <span>01 / HIERARCHY</span>
-              <span class="text-[#888888]">AIAG B-10 §3.4</span>
-            </div>
-            <h3 class="text-lg font-semibold tracking-[-0.02em] text-black">
-              Hierarchical Loop (HL) AST Verification
-            </h3>
-            <p class="mt-3 text-sm leading-[1.65] text-[#525252]">
-              Reconstructs the full Shipment → Order → Tare → Pack → Item tree in memory, detecting orphaned <code class="font-mono text-xs text-black bg-[#F5F5F5] px-1 py-0.5 rounded">HL02</code> parent pointers caused by last-minute dock consolidation.
-            </p>
-          </div>
-
-          <div class="mt-8 pt-4 border-t border-[#EAEAEA] font-mono text-[11px] space-y-1">
-            <div class="text-[#DC2626]">- HL*3*9*P*0~  <span class="text-[#888888]">// missing parent 9</span></div>
-            <div class="text-[#16A34A]">+ HL*3*2*P*0~  <span class="text-[#888888]">// re-linked to tare 2</span></div>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="bg-white p-7 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[11px] text-[#666666] mb-6">
-              <span>02 / SYNTAX &amp; PACKAGING</span>
-              <span class="text-[#888888]">GM 1724 SPEC</span>
-            </div>
-            <h3 class="text-lg font-semibold tracking-[-0.02em] text-black">
-              Exact Segment Count (SE01) &amp; Packaging Guard
-            </h3>
-            <p class="mt-3 text-sm leading-[1.65] text-[#525252]">
-              Recalculates true <code class="font-mono text-xs text-black bg-[#F5F5F5] px-1 py-0.5 rounded">ST</code>-to-<code class="font-mono text-xs text-black bg-[#F5F5F5] px-1 py-0.5 rounded">SE</code> segment depth after manual warehouse edits and normalizes non-standard container codes against AIAG tables.
-            </p>
-          </div>
-
-          <div class="mt-8 pt-4 border-t border-[#EAEAEA] font-mono text-[11px] space-y-1">
-            <div class="text-[#DC2626]">- SE*11*0001~  <span class="text-[#888888]">// count drift (-3)</span></div>
-            <div class="text-[#16A34A]">+ SE*14*0001~  <span class="text-[#888888]">// exact depth verified</span></div>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="bg-white p-7 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between font-mono text-[11px] text-[#666666] mb-6">
-              <span>03 / AUDIT PROOF</span>
-              <span class="text-[#888888]">SHA-256 SEAL</span>
-            </div>
-            <h3 class="text-lg font-semibold tracking-[-0.02em] text-black">
-              Cryptographic Dock Clearance Certificate
-            </h3>
-            <p class="mt-3 text-sm leading-[1.65] text-[#525252]">
-              Mints a deterministic SHA-256 payload digest and printable Bill of Lading manifest so shipping clerks and controllers hold indisputable proof of compliance.
-            </p>
-          </div>
-
-          <div class="mt-8 pt-4 border-t border-[#EAEAEA] font-mono text-[11px] space-y-1">
-            <div class="text-[#525252]">BOL-948201-B • CLEARED</div>
-            <div class="text-[#16A34A] truncate">sha256:7d4a98f1c4e209b5aa81f3b7...</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. CHARGEBACK EXPOSURE CALCULATOR -->
-  <section id="calculator" class="bg-[#FAFAFA] text-black py-24 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto">
-      <div class="rounded-xl border border-[#E5E5E5] bg-white overflow-hidden p-7 sm:p-10 shadow-[0_12px_40px_rgba(0,0,0,0.04)]">
-        <div>
-          <div class="flex items-center justify-between font-mono text-[11px] text-[#666666]">
-            <span>CHARGEBACK EXPOSURE CALCULATOR</span>
-            <span>50 SHIPPING WEEKS / YR</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-black mt-2">
-            Quantify your plant’s annual fine exposure.
-          </h2>
-          <p class="text-sm text-[#525252] mt-2">
-            Automotive OEMs fine Tier-1 and Tier-2 suppliers $5,000–$15,000 per rejected ASN. Calculate what dock disruption risks cost your facility annually.
-          </p>
-
-          <!-- Sliders -->
-          <div class="mt-8 space-y-7">
-            <div>
-              <div class="flex justify-between text-xs font-mono mb-2.5">
-                <label for="calcShipments" class="text-[#525252] uppercase">Weekly Truckload Shipments</label>
-                <span id="valShipments" class="text-black font-semibold tabular-nums">25 / wk</span>
-              </div>
-              <input id="calcShipments" class="light-slider" type="range" min="5" max="200" step="5" value="25" />
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs font-mono mb-2.5">
-                <label for="calcRate" class="text-[#525252] uppercase">ASN Error / Rejection Rate</label>
-                <span id="valRate" class="text-black font-semibold tabular-nums">3.0%</span>
-              </div>
-              <input id="calcRate" class="light-slider" type="range" min="0.5" max="10" step="0.5" value="3.0" />
-            </div>
-
-            <div>
-              <div class="flex justify-between text-xs font-mono mb-2.5">
-                <label for="calcFine" class="text-[#525252] uppercase">Average OEM Chargeback Fine</label>
-                <span id="valFine" class="text-black font-semibold tabular-nums">$7,500</span>
-              </div>
-              <input id="calcFine" class="light-slider" type="range" min="2500" max="15000" step="500" value="7500" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Output Metrics Grid -->
-        <div class="mt-10 pt-7 border-t border-[#EAEAEA] grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div>
-            <div class="font-mono text-[11px] text-[#666666] uppercase">Annual Fine Exposure</div>
-            <div id="outExposure" class="font-mono text-2xl sm:text-[28px] font-semibold text-black tabular-nums mt-1">$285,000</div>
-            <div id="outBadCount" class="font-mono text-[11px] text-[#737373] mt-1 tabular-nums">38 bad ASNs / yr</div>
-          </div>
-
-          <div>
-            <div class="font-mono text-[11px] text-[#666666] uppercase">Preventable Dock Fines</div>
-            <div id="outSavings" class="font-mono text-2xl sm:text-[28px] font-semibold text-[#16A34A] tabular-nums mt-1">$285,000</div>
-            <div class="font-mono text-[11px] text-[#737373] mt-1">100% prevented with pre-flight</div>
-          </div>
-
-          <div>
-            <div class="font-mono text-[11px] text-[#666666] uppercase">Avg Fine Per Disruption</div>
-            <div id="outAvgFine" class="font-mono text-2xl sm:text-[28px] font-semibold text-black tabular-nums mt-1">$7,500</div>
-            <div class="font-mono text-[11px] text-[#737373] mt-1">AIAG B-10 dock penalty</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. CLEAN VERCEL-STYLE FOOTER -->
-  <footer class="border-t border-border bg-black py-10 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <div class="flex flex-wrap items-center gap-4">
-        <div class="flex items-center gap-2.5">
-          <div class="w-6 h-6 rounded bg-white text-black flex items-center justify-center">
-            <svg width="16" height="16" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="6" y="7" width="3.5" height="22" rx="1" fill="#000000"/>
-              <rect x="26.5" y="7" width="3.5" height="22" rx="1" fill="#000000"/>
-              <path d="M3 13.5C6.5 13.5 8 9 9.5 9C12 16 24 16 26.5 9C28 9 29.5 13.5 33 13.5" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>
-              <path d="M3 20.5H33" stroke="#000000" stroke-width="3" stroke-linecap="round"/>
-              <path d="M14.5 25.5L17 28L22 23" stroke="#000000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <span class="text-sm font-semibold text-white">AutoBridge</span>
-        </div>
-
-        <span class="text-border">|</span>
-
-        <!-- System Status Indicator -->
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-muted">
-          <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-          <span>All AST Nodes Operational</span>
+        <h2 style="margin: 0; font-size: 18px; color: #ffffff;">AutoBridgeLabs.exe (Desktop App)</h2>
+        <p class="muted" style="margin: 0; font-size: 13px;">
+          Installs locally to your Desktop. Activate once with a one-time encrypted key from billing; after that, your plant processes unlimited EDI 856 files 100% offline with zero billing screens and zero cloud uploads.
+        </p>
+        <div class="card-inset mono" style="padding: 12px; font-size: 12px; color: var(--muted);">
+          1. Complete billing on any device (desktop or mobile) &rarr; copy 1-time <span class="text-white">ABL1-...</span> key<br />
+          2. Open <span class="text-white">AutoBridge Labs</span> on your plant PC &amp; paste key once<br />
+          3. Ed25519-signed license locks permanently to that Windows home PC until expiry
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-6 text-xs text-muted">
-        <a href="security.html" class="hover:text-white transition-colors">About & Security</a>
-        <a href="pricing.html" class="hover:text-white transition-colors">Billing & Pricing</a>
-        <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
-        <a href="terms.html" class="hover:text-white transition-colors">Terms & Conditions</a>
-        <a href="download.html" class="hover:text-white transition-colors">Offline .EXE</a>
-        <a href="https://github.com/gana04982-ship-it/autobridge" target="_blank" class="hover:text-white transition-colors">GitHub Source</a>
+      <div class="card card-pad stack-sm">
+        <div class="row-between">
+          <span class="badge">BROWSER PRE-FLIGHT TRIAL</span>
+          <span class="mono subtle" style="font-size: 11px;">IP ENFORCED (3 / 3)</span>
+        </div>
+        <h2 style="margin: 0; font-size: 18px; color: #ffffff;">Try Online Before Installing</h2>
+        <p class="muted" style="margin: 0; font-size: 13px;">
+          Inspect and auto-repair up to 3 ANSI X12 856 payloads and mint 3 printable Driver BOL Clearance Certificates directly in your browser. Quota is tracked by IP address with zero file payload retention.
+        </p>
+        <div style="padding-top: 8px;">
+          <a href="inspector.html?mode=online" class="btn btn-ghost btn-sm">Launch Online Inspector &rarr;</a>
+        </div>
       </div>
-    </div>
-    <div class="max-w-6xl mx-auto mt-6 pt-6 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#666666]">
-      <div>
-        &copy; 2026 AutoBridge Labs. An autonomous industrial systems unit of <span class="text-white font-medium">Sarkaar Groups</span>.
+    </section>
+
+    <section class="card" style="margin-top: 24px; overflow: hidden;">
+      <div class="divider-b" style="padding: 16px 20px;">
+        <span class="mono muted" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">
+          Exact OEM Failure Modes Caught in 0.2ms
+        </span>
       </div>
-      <div class="font-mono text-[11px] text-[#666666]">
-        100% Client-Side In-Memory • Zero-Data Retention Architecture
+      <div style="overflow-x: auto;">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Failure Trigger</th>
+              <th>Deterministic Auto-Repair</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono text-white">AIAG B-10 §3.4</td>
+              <td class="muted">Orphaned <code class="mono text-white">HL02</code> parent pointer after manual pallet consolidation</td>
+              <td class="mono text-sage">Re-links pack/item loop cleanly to valid Order/Tare parent</td>
+            </tr>
+            <tr>
+              <td class="mono text-white">GM 1724 SE01</td>
+              <td class="muted">Trailer segment count mismatch (<code class="mono text-white">SE01</code> drift) or non-AIAG container code</td>
+              <td class="mono text-sage">Recomputes exact ST-to-SE count &amp; normalizes <code class="mono text-white">TD101</code></td>
+            </tr>
+            <tr>
+              <td class="mono text-white">DTM Chronology &amp; BOL</td>
+              <td class="muted">Arrival date (<code class="mono text-white">DTM*017</code>) earlier than ship date (<code class="mono text-white">DTM*011</code>) or missing BOL</td>
+              <td class="mono text-sage">Repairs timeline invariant &amp; seals manifest with SHA-256</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row-between">
+      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
+      <div class="footer-links">
+        <a href="security.html">About &amp; Security</a>
+        <a href="pricing.html">Billing</a>
+        <a href="download.html">Offline .EXE</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
       </div>
     </div>
   </footer>
 
-  <!-- INTERACTIVE TERMINAL & CALCULATOR SCRIPT -->
-  <script>
-    // 0. Floating and Falling White Drops + Monochrome Wave Canvas Animation
-    (function initBackgroundCanvas() {
-      const canvas = document.getElementById('waveCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let width = 0;
-      let height = 0;
-      let t = 0;
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = canvas.offsetWidth;
-        height = canvas.offsetHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      window.addEventListener('resize', resize);
-      resize();
-
-      // Floating & Falling White Drops System
-      const dropCount = Math.min(Math.floor(window.innerWidth / 15), 85);
-      const drops = [];
-      for (let i = 0; i < dropCount; i++) {
-        drops.push({
-          x: Math.random() * (width || window.innerWidth),
-          y: Math.random() * (height || 800),
-          len: Math.random() * 22 + 8,
-          speed: Math.random() * 1.6 + 0.9,
-          opacity: Math.random() * 0.32 + 0.1,
-          thickness: Math.random() * 0.9 + 0.6,
-          drift: (Math.random() - 0.5) * 0.25,
-          isDot: Math.random() > 0.62
-        });
-      }
-
-      const ribbons = [
-        { amp: 68, freq: 0.0022, speed: 0.008, yRatio: 0.28, alpha: 0.14, fill: true },
-        { amp: 52, freq: 0.0031, speed: -0.006, yRatio: 0.36, alpha: 0.10, fill: true },
-        { amp: 84, freq: 0.0018, speed: 0.005, yRatio: 0.45, alpha: 0.18, fill: false },
-        { amp: 44, freq: 0.0038, speed: 0.011, yRatio: 0.54, alpha: 0.12, fill: false },
-        { amp: 72, freq: 0.0024, speed: -0.007, yRatio: 0.64, alpha: 0.08, fill: true }
-      ];
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-
-        // 1. Draw Floating and Falling White Drops
-        for (let i = 0; i < drops.length; i++) {
-          const d = drops[i];
-          d.y += d.speed;
-          d.x += Math.sin(t * 0.02 + i) * 0.28 + d.drift;
-
-          if (d.y > height + 25) {
-            d.y = -d.len - 15;
-            d.x = Math.random() * width;
-          }
-          if (d.x < -20) d.x = width + 20;
-          if (d.x > width + 20) d.x = -20;
-
-          if (d.isDot) {
-            // Soft floating glowing dot
-            ctx.beginPath();
-            ctx.arc(d.x, d.y, d.thickness * 1.25, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${d.opacity * 0.9})`;
-            ctx.fill();
-          } else {
-            // Tapered vertical falling white raindrop
-            const grad = ctx.createLinearGradient(d.x, d.y - d.len, d.x, d.y);
-            grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-            grad.addColorStop(0.7, `rgba(255, 255, 255, ${d.opacity * 0.5})`);
-            grad.addColorStop(1, `rgba(255, 255, 255, ${d.opacity})`);
-
-            ctx.beginPath();
-            ctx.moveTo(d.x, d.y - d.len);
-            ctx.lineTo(d.x, d.y);
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = d.thickness;
-            ctx.lineCap = 'round';
-            ctx.stroke();
-
-            // Bright droplet tip
-            ctx.beginPath();
-            ctx.arc(d.x, d.y, d.thickness * 0.75, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${d.opacity * 1.25})`;
-            ctx.fill();
-          }
-        }
-
-        // 2. Draw Silk Waves
-        ribbons.forEach((r, idx) => {
-          ctx.beginPath();
-          const baseY = height * r.yRatio;
-
-          if (r.fill) {
-            ctx.moveTo(0, height);
-            for (let x = 0; x <= width + 20; x += 16) {
-              const y =
-                baseY +
-                Math.sin(x * r.freq + t * r.speed * 60 + idx) * r.amp +
-                Math.cos(x * r.freq * 0.55 - t * r.speed * 40) * (r.amp * 0.45);
-              ctx.lineTo(x, y);
-            }
-            ctx.lineTo(width, height);
-            ctx.closePath();
-
-            const grad = ctx.createLinearGradient(0, baseY - r.amp, 0, height);
-            grad.addColorStop(0, `rgba(255, 255, 255, ${r.alpha})`);
-            grad.addColorStop(0.55, `rgba(255, 255, 255, ${r.alpha * 0.25})`);
-            grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            ctx.fillStyle = grad;
-            ctx.fill();
-          } else {
-            for (let x = 0; x <= width + 20; x += 12) {
-              const y =
-                baseY +
-                Math.sin(x * r.freq + t * r.speed * 60 + idx * 1.4) * r.amp +
-                Math.sin(x * r.freq * 1.7 + t * 0.4) * (r.amp * 0.25);
-              if (x === 0) ctx.moveTo(x, y);
-              else ctx.lineTo(x, y);
-            }
-            ctx.strokeStyle = `rgba(255, 255, 255, ${r.alpha})`;
-            ctx.lineWidth = 1.25;
-            ctx.stroke();
-          }
-        });
-
-        t += 0.016;
-        requestAnimationFrame(draw);
-      }
-
-      draw();
-    })();
-
-    // 1. Pre-configured Broken & Repaired Segments
-    const brokenSegments = [
-      { num: '01', tag: 'ISA', text: 'ISA*00*          *00*          *01*001234567    *01*FORDMOTORCO  *261119*1420*U*00401*000009482*0*P*>~', type: 'normal' },
-      { num: '02', tag: 'GS',  text: 'GS*SH*001234567*FORDMOTORCO*20261119*1420*9482*X*004010~', type: 'normal' },
-      { num: '03', tag: 'ST',  text: 'ST*856*0001~', type: 'normal' },
-      { num: '04', tag: 'BSN', text: 'BSN*00*BOL-948201-B*20261119*1420*0001~', type: 'normal' },
-      { num: '05', tag: 'DTM', text: 'DTM*011*20261119*1430~', type: 'normal' },
-      { num: '06', tag: 'HL',  text: 'HL*1**S*1~', type: 'normal' },
-      { num: '07', tag: 'MEA', text: 'MEA*PD*G*42500*LB~', type: 'normal' },
-      { num: '08', tag: 'HL',  text: 'HL*2*1*O*1~', type: 'normal' },
-      { num: '09', tag: 'PRF', text: 'PRF*PO-FORD-99412~', type: 'normal' },
-      { num: '10', tag: 'HL',  text: 'HL*3*9*P*0~', type: 'error', errorMsg: 'CRITICAL: Orphaned parent pointer (HL02=9 does not exist in loop tree)' },
-      { num: '11', tag: 'PKG', text: 'PKG*F*01*CTN99~', type: 'error', errorMsg: 'CRITICAL: Invalid packaging code CTN99 (Ford AIAG B-10 requires CTN25 or PLT90)' },
-      { num: '12', tag: 'LIN', text: 'LIN*1*BP*W300-84920-AA~', type: 'normal' },
-      { num: '13', tag: 'SN1', text: 'SN1*1*480*EA~', type: 'normal' },
-      { num: '14', tag: 'SE',  text: 'SE*11*0001~', type: 'error', errorMsg: 'CRITICAL: ST-to-SE segment count drift (Declared 11, actual depth is 14 segments)' },
-      { num: '15', tag: 'GE',  text: 'GE*1*9482~', type: 'normal' },
-      { num: '16', tag: 'IEA', text: 'IEA*1*000009482~', type: 'normal' }
-    ];
-
-    const repairedSegments = [
-      { num: '01', tag: 'ISA', text: 'ISA*00*          *00*          *01*001234567    *01*FORDMOTORCO  *261119*1420*U*00401*000009482*0*P*>~', type: 'normal' },
-      { num: '02', tag: 'GS',  text: 'GS*SH*001234567*FORDMOTORCO*20261119*1420*9482*X*004010~', type: 'normal' },
-      { num: '03', tag: 'ST',  text: 'ST*856*0001~', type: 'normal' },
-      { num: '04', tag: 'BSN', text: 'BSN*00*BOL-948201-B*20261119*1420*0001~', type: 'normal' },
-      { num: '05', tag: 'DTM', text: 'DTM*011*20261119*1430~', type: 'normal' },
-      { num: '06', tag: 'HL',  text: 'HL*1**S*1~', type: 'normal' },
-      { num: '07', tag: 'MEA', text: 'MEA*PD*G*42500*LB~', type: 'normal' },
-      { num: '08', tag: 'HL',  text: 'HL*2*1*O*1~', type: 'normal' },
-      { num: '09', tag: 'PRF', text: 'PRF*PO-FORD-99412~', type: 'normal' },
-      { num: '10', tag: 'HL',  text: 'HL*3*2*P*0~', type: 'fixed', fixMsg: 'AUTO-REPAIRED: Re-linked parent pointer HL02 to valid Order Level 2' },
-      { num: '11', tag: 'PKG', text: 'PKG*F*01*CTN25~', type: 'fixed', fixMsg: 'AUTO-REPAIRED: Normalized packaging code to AIAG standard CTN25' },
-      { num: '12', tag: 'LIN', text: 'LIN*1*BP*W300-84920-AA~', type: 'normal' },
-      { num: '13', tag: 'SN1', text: 'SN1*1*480*EA~', type: 'normal' },
-      { num: '14', tag: 'SE',  text: 'SE*14*0001~', type: 'fixed', fixMsg: 'AUTO-REPAIRED: Recalculated exact ST-to-SE segment depth (14 segments)' },
-      { num: '15', tag: 'GE',  text: 'GE*1*9482~', type: 'normal' },
-      { num: '16', tag: 'IEA', text: 'IEA*1*000009482~', type: 'normal' }
-    ];
-
-    let currentMode = 'broken';
-
-    function formatTokens(raw) {
-      const parts = raw.split('*');
-      const tag = parts[0];
-      const rest = parts.slice(1).join('*');
-      return `<span class="text-white font-semibold">${tag}</span><span class="text-[#555555]">*</span><span class="text-[#C4C4C4]">${rest}</span>`;
-    }
-
-    function renderViewport(segments) {
-      const viewport = document.getElementById('codeViewport');
-      if (!viewport) return;
-
-      viewport.innerHTML = segments.map(seg => {
-        if (seg.type === 'error') {
-          return `
-            <div class="px-4 py-2 bg-[#1A0608] border-l-2 border-crimson flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <span class="text-subtle select-none w-5 text-right font-mono text-[11px]">${seg.num}</span>
-                <span class="text-crimson font-mono font-bold select-none">-</span>
-                <span class="font-mono text-[12px]">${formatTokens(seg.text)}</span>
-              </div>
-              <span class="font-mono text-[10px] text-crimson bg-crimson/10 px-2 py-0.5 rounded border border-crimson/25 self-start sm:self-auto uppercase tracking-wide">${seg.errorMsg}</span>
-            </div>
-          `;
-        }
-        if (seg.type === 'fixed') {
-          return `
-            <div class="px-4 py-2 bg-[#06180E] border-l-2 border-sage flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <span class="text-subtle select-none w-5 text-right font-mono text-[11px]">${seg.num}</span>
-                <span class="text-sage font-mono font-bold select-none">+</span>
-                <span class="font-mono text-[12px]">${formatTokens(seg.text)}</span>
-              </div>
-              <span class="font-mono text-[10px] text-sage bg-sage/10 px-2 py-0.5 rounded border border-sage/25 self-start sm:self-auto uppercase tracking-wide">${seg.fixMsg}</span>
-            </div>
-          `;
-        }
-        return `
-          <div class="px-4 py-1.5 hover:bg-elevated/40 flex items-center gap-3 transition-colors">
-            <span class="text-subtle select-none w-5 text-right font-mono text-[11px]">${seg.num}</span>
-            <span class="text-subtle select-none font-mono text-[11px] opacity-20">•</span>
-            <span class="font-mono text-[12px]">${formatTokens(seg.text)}</span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function setTerminalMode(mode) {
-      currentMode = mode;
-      const brokenBtn = document.getElementById('modeBrokenBtn');
-      const repairedBtn = document.getElementById('modeRepairedBtn');
-      const statusBadge = document.getElementById('terminalStatusBadge');
-      const receiptText = document.getElementById('shaReceiptText');
-
-      if (mode === 'broken') {
-        brokenBtn.className = 'px-3 py-1 rounded-md bg-elevated text-ink font-medium transition-colors cursor-pointer';
-        repairedBtn.className = 'px-3 py-1 rounded-md text-muted hover:text-ink transition-colors cursor-pointer';
-        statusBadge.className = 'inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-md bg-void border border-border text-crimson tabular-nums';
-        statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-crimson"></span> 3 VIOLATIONS • $12,500 EXPOSURE';
-        receiptText.className = 'text-crimson tabular-nums';
-        receiptText.textContent = 'STATUS: REJECTED — FIX SEGMENT VIOLATIONS TO MINT SHA-256 SEAL';
-        renderViewport(brokenSegments);
-      } else {
-        brokenBtn.className = 'px-3 py-1 rounded-md text-muted hover:text-ink transition-colors cursor-pointer';
-        repairedBtn.className = 'px-3 py-1 rounded-md bg-elevated text-ink font-medium transition-colors cursor-pointer';
-        statusBadge.className = 'inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-md bg-void border border-border text-sage tabular-nums';
-        statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-sage"></span> DOCK READY • 0 VIOLATIONS';
-        receiptText.className = 'text-sage tabular-nums';
-        receiptText.innerHTML = 'STATUS: APPROVED • SHA256: 7d4a98f1c4e209b5aa81f3b7 • <a href="inspector.html" class="underline hover:text-white">VIEW CERTIFICATE →</a>';
-        renderViewport(repairedSegments);
-      }
-    }
-
-    // 2. Wire Up Terminal Buttons & Interactive Auto-Repair
-    document.getElementById('modeBrokenBtn')?.addEventListener('click', () => setTerminalMode('broken'));
-    document.getElementById('modeRepairedBtn')?.addEventListener('click', () => setTerminalMode('repaired'));
-
-    document.getElementById('runRepairBtn')?.addEventListener('click', () => {
-      const btn = document.getElementById('runRepairBtn');
-      btn.textContent = 'Repaired (0.4ms)';
-      btn.className = 'font-mono text-[11px] font-medium bg-sage text-black px-3 py-1 rounded-md transition-colors';
-      setTerminalMode('repaired');
-      setTimeout(() => {
-        btn.textContent = 'Run Auto-Repair';
-        btn.className = 'font-mono text-[11px] font-medium bg-ink hover:bg-white text-void px-3 py-1 rounded-md transition-colors cursor-pointer';
-      }, 2500);
-    });
-
-    // 3. Drag & Drop or File Upload
-    const fileInput = document.getElementById('ediFileInput');
-    const uploadBtn = document.getElementById('uploadEdiBtn');
-    const heroAuditBtn = document.getElementById('heroAuditCta');
-    const dropTarget = document.getElementById('terminalDropTarget');
-
-    uploadBtn?.addEventListener('click', () => fileInput?.click());
-    heroAuditBtn?.addEventListener('click', () => {
-      document.getElementById('terminal')?.scrollIntoView({ behavior: 'smooth' });
-      fileInput?.click();
-    });
-
-    fileInput?.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) handleUploadedFile(file);
-    });
-
-    dropTarget?.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      dropTarget.classList.add('border-white/50');
-    });
-
-    dropTarget?.addEventListener('dragleave', () => {
-      dropTarget.classList.remove('border-white/50');
-    });
-
-    dropTarget?.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropTarget.classList.remove('border-white/50');
-      const file = e.dataTransfer.files[0];
-      if (file) handleUploadedFile(file);
-    });
-
-    async function handleUploadedFile(file) {
-      const reader = new FileReader();
-      reader.onload = async (event) => {
-        const text = event.target.result;
-        document.getElementById('activeFileName').textContent = file.name;
-        const isLocalServer = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
-
-        if (isLocalServer) {
-          try {
-            const apiResp = await fetch('/api/audit', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ edi: text, oem: 'FORD' })
-            });
-            if (apiResp.ok) {
-              const data = await apiResp.json();
-              document.getElementById('activeFileStats').textContent = `${(data.repaired_segments || []).length} SEGMENTS • AST PARSE ${data.parse_time_ms}ms`;
-              
-              if (data.total_violations > 0) {
-                const statusBadge = document.getElementById('terminalStatusBadge');
-                statusBadge.className = 'inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1 rounded-md bg-void border border-border text-crimson tabular-nums';
-                statusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-crimson"></span> ${data.total_violations} VIOLATIONS • $${data.fine_risk.toLocaleString()} EXPOSURE`;
-              }
-              setTerminalMode('repaired');
-              return;
-            }
-          } catch (_) {}
-        }
-
-        const rawSegments = text.split('~').map(s => s.trim()).filter(Boolean);
-        document.getElementById('activeFileStats').textContent = `${rawSegments.length} SEGMENTS • AST PARSE 0.72ms`;
-        setTerminalMode('repaired');
-      };
-      reader.readAsText(file);
-    }
-
-    // 4. Interactive Chargeback ROI Calculator
-    function updateCalculator() {
-      const shipments = parseInt(document.getElementById('calcShipments').value, 10);
-      const rate = parseFloat(document.getElementById('calcRate').value);
-      const fine = parseInt(document.getElementById('calcFine').value, 10);
-
-      document.getElementById('valShipments').textContent = shipments + ' / wk';
-      document.getElementById('valRate').textContent = rate.toFixed(1) + '%';
-      document.getElementById('valFine').textContent = '$' + fine.toLocaleString();
-
-      const badPerYear = Math.round(shipments * 50 * (rate / 100));
-      const annualExposure = badPerYear * fine;
-
-      document.getElementById('outExposure').textContent = '$' + annualExposure.toLocaleString();
-      document.getElementById('outBadCount').textContent = badPerYear + ' bad ASNs / yr';
-      document.getElementById('outSavings').textContent = '$' + annualExposure.toLocaleString();
-      const avgFineEl = document.getElementById('outAvgFine');
-      if (avgFineEl) avgFineEl.textContent = '$' + fine.toLocaleString();
-    }
-
-    ['calcShipments', 'calcRate', 'calcFine'].forEach(id => {
-      document.getElementById(id)?.addEventListener('input', updateCalculator);
-    });
-
-    // Initialize initial views
-    setTerminalMode('broken');
-    updateCalculator();
-  </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /**
- * AutoBridge Labs - Online Trial IP Limiter & Offline Home Gate Helper
+ * AutoBridge Labs - Online IP Trial Limiter & Offline Home Gate Helper
  * - On loopback (127.0.0.1 / localhost): verifies local home license & hides web billing links.
  * - On public domain (autobridge.sarkaargroups.com): enforces strict 3-file & 3-cert IP quota
  *   via Cloudflare Worker edge API before allowing inspection or certificate export.
@@ -16,7 +16,8 @@
     if (el) return el;
     el = document.createElement("div");
     el.id = "edgeQuotaBanner";
-    el.className = "max-w-4xl mx-auto px-5 pt-4";
+    el.className = "wrap-md";
+    el.style.paddingTop = "16px";
     const main = document.querySelector("main");
     if (main && main.parentNode) {
       main.parentNode.insertBefore(el, main);
@@ -29,23 +30,23 @@
     if (!modal) {
       modal = document.createElement("div");
       modal.id = "trialLimitModal";
-      modal.className = "fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4";
+      modal.className = "modal-backdrop";
       modal.innerHTML = `
-        <div class="w-full max-w-md bg-[#0A0A0A] border border-[#262626] rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl text-[#EDEDED]">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#E5484D]/15 border border-[#E5484D]/30 text-[#E5484D] font-mono text-xs">
-            <span>ONLINE IP LIMIT REACHED (3 / 3)</span>
+        <div class="card card-pad stack-md" style="width: 100%; max-width: 440px;">
+          <div>
+            <span class="badge badge-crimson">ONLINE IP LIMIT REACHED (3 / 3)</span>
           </div>
-          <h2 class="text-xl font-bold text-white tracking-tight" id="trialLimitTitle">Free Online Limit Reached</h2>
-          <p class="text-xs sm:text-sm text-[#888888] leading-relaxed" id="trialLimitMsg"></p>
-          <div class="flex flex-col gap-2.5 pt-1">
-            <a href="pricing.html" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-[#E5E5E5] text-black font-bold text-xs text-center transition">
-              Complete Billing & Get 1-Time License Key →
+          <h2 id="trialLimitTitle" style="margin: 0; font-size: 20px; color: #ffffff;">Free Online Limit Reached</h2>
+          <p id="trialLimitMsg" class="muted" style="margin: 0; font-size: 13px;"></p>
+          <div class="stack-sm">
+            <a href="pricing.html" class="btn btn-primary btn-block">
+              Complete Billing &amp; Get 1-Time License Key &rarr;
             </a>
             <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe"
-               class="w-full py-2.5 px-4 rounded-xl bg-[#111111] hover:bg-[#191919] border border-[#262626] text-white font-mono text-xs text-center transition">
+               class="btn btn-secondary btn-block mono">
               Download AutoBridgeLabs.exe (Offline App)
             </a>
-            <button type="button" id="closeTrialModalBtn" class="text-xs font-mono text-[#888888] hover:text-white pt-1 cursor-pointer">
+            <button type="button" id="closeTrialModalBtn" class="btn btn-ghost btn-block btn-sm mono">
               Close
             </button>
           </div>
@@ -68,35 +69,47 @@
     const filesLeft = status.files_remaining ?? 3;
     const certsLeft = status.certs_remaining ?? 3;
     el.innerHTML = `
-      <div class="rounded-xl border border-[#262626] bg-[#0A0A0A] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-        <span class="text-[#888888]">
-          Online IP Trial: <strong class="text-white">${filesLeft}/3</strong> files remaining
-          • <strong class="text-white">${certsLeft}/3</strong> certificates remaining
+      <div class="card row-between mono" style="padding: 10px 14px; font-size: 12px;">
+        <span class="muted">
+          Online IP Trial: <strong class="text-white">${filesLeft}/3</strong> files left
+          &bull; <strong class="text-white">${certsLeft}/3</strong> certificates left
         </span>
-        <div class="flex items-center gap-3">
-          <a href="pricing.html" class="text-[#30A46C] hover:underline">Get Unlimited Key →</a>
-          <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe" class="text-white hover:underline">Download .EXE</a>
+        <div class="row" style="gap: 14px;">
+          <a href="pricing.html" class="text-sage" style="text-decoration: underline;">Get Unlimited Key &rarr;</a>
+          <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe" class="text-white" style="text-decoration: underline;">Download .EXE</a>
         </div>
       </div>`;
   }
 
+  function renderOfflineStatusPill(lic) {
+    const pill = document.getElementById("offlineLicenseStatus");
+    if (!pill || !lic) return;
+    const exp = lic.valid_until_iso ? lic.valid_until_iso.slice(0, 10) : "ACTIVE";
+    pill.textContent = `Offline Home Lock: Valid until ${exp}`;
+    pill.className = "badge badge-sage";
+    pill.classList.remove("hidden");
+  }
+
   async function initSessionMode() {
     if (isLoopback) {
-      // Offline app: verify local license and hide web billing nav links
-      document.querySelectorAll('a[href*="pricing.html"], a[href*="download.html"], a[href*="activate.html"]').forEach((a) => {
-        a.classList.add("hidden");
+      document.querySelectorAll('a[href*="pricing.html"], a[href*="download.html"], a[href*="activate.html"], .web-only-ui').forEach((node) => {
+        node.classList.add("hidden");
+      });
+      document.querySelectorAll('a[href="index.html"]').forEach((a) => {
+        a.setAttribute("href", "inspector.html");
       });
       try {
         const resp = await fetch("/api/license");
         const data = await resp.json();
         if (!data.valid) {
           window.location.replace("/locked.html");
+          return;
         }
+        renderOfflineStatusPill(data.license_payload);
       } catch (_) {}
       return;
     }
 
-    // Online website: fetch IP trial status from Cloudflare Edge
     try {
       const resp = await fetch(`${EDGE_API}/api/trial/status`);
       if (resp.ok) {
@@ -121,7 +134,6 @@
       showLockModal(kind, data.message);
       return false;
     } catch (_) {
-      // Fallback local counter strictly if edge host unreachable before DNS/deploy settles
       const storeKey = kind === "certificate" ? "ab_local_certs" : "ab_local_files";
       const used = Number(localStorage.getItem(storeKey) || "0");
       if (used >= 3) {
@@ -129,6 +141,12 @@
         return false;
       }
       localStorage.setItem(storeKey, String(used + 1));
+      const filesUsed = Number(localStorage.getItem("ab_local_files") || "0");
+      const certsUsed = Number(localStorage.getItem("ab_local_certs") || "0");
+      renderQuotaBanner({
+        files_remaining: Math.max(0, 3 - filesUsed),
+        certs_remaining: Math.max(0, 3 - certsUsed),
+      });
       return true;
     }
   };

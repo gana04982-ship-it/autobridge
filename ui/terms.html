@@ -1,79 +1,39 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terms of Service — AutoBridge Labs</title>
-  <link rel="icon" type="image/png" href="logo_icon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            void: '#000000',
-            surface: '#0A0A0A',
-            elevated: '#111111',
-            border: '#1F1F1F',
-            hairline: '#262626',
-            sage: '#30A46C',
-            crimson: '#E5484D',
-            muted: '#888888',
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body { background-color: #000000; color: #EDEDED; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0A0A0A; }
-    ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms &amp; Conditions — AutoBridge Labs</title>
+  <link rel="icon" type="image/png" href="logo_icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="min-h-screen bg-void text-[#EDEDED] antialiased selection:bg-white selection:text-black flex flex-col justify-between">
+<body>
 
-  <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-50 h-16 bg-black/85 backdrop-blur-md border-b border-border">
-    <div class="max-w-5xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" class="h-8 w-auto group-hover:opacity-90 transition-opacity" />
-        <span class="font-mono text-[11px] text-muted border border-border bg-surface px-1.5 py-0.5 rounded">Terms of Service</span>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
+        <span class="badge">Terms</span>
       </a>
-
-      <div class="flex items-center gap-4 text-xs">
-        <a href="index.html" class="text-muted hover:text-white transition-colors">Home</a>
-        <a href="pricing.html" class="text-muted hover:text-white transition-colors">Pricing</a>
-        <a href="inspector.html" class="bg-white hover:bg-[#E5E5E5] text-black font-semibold px-3 py-1.5 rounded-full transition-colors inline-flex items-center gap-1.5">
-          <span>Open Inspector</span>
-          <span class="text-xs">→</span>
-        </a>
-      </div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Billing</a>
+        <a href="security.html">About</a>
+        <a href="inspector.html">Studio</a>
+      </nav>
     </div>
   </header>
 
-  <!-- MAIN TERMS CONTENT -->
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-    
-    <div class="mb-10 border-b border-border pb-8">
-      <span class="font-mono text-xs uppercase tracking-wider text-muted block mb-2">Effective Date: November 24, 2026</span>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-        Enterprise Terms of Service
-      </h1>
-      <p class="text-muted text-base leading-relaxed">
-        These Terms of Service (&ldquo;Terms&rdquo;) govern access to and use of the pre-flight verification engines, Web Inspector, and documentation provided by <strong class="text-white">AutoBridge Labs</strong>, an industrial engineering unit of <strong class="text-white">Sarkaar Groups</strong>.
+  <main class="legal-body">
+    <div class="divider-b" style="padding-bottom: 20px; margin-bottom: 24px;">
+      <span class="badge">EFFECTIVE NOVEMBER 24, 2026</span>
+      <h1 style="margin-top: 10px;">Enterprise Terms of Service</h1>
+      <p>
+        These Terms of Service (&ldquo;Terms&rdquo;) govern access to and use of the pre-flight verification engines, Studio, and desktop binary provided by <strong class="text-white">AutoBridge Labs</strong>, an industrial engineering unit of <strong class="text-white">Sarkaar Groups</strong>.
       </p>
     </div>
 
-    <div class="space-y-8 text-sm text-muted leading-relaxed">
+    <div>
       
       <div>
         <h2 class="text-lg font-bold text-white mb-3">1. Scope of Service & Pre-Flight Validation</h2>
@@ -127,10 +87,10 @@
         <p>
           For enterprise agreements, customized OEM profile rulesets, or legal notices:
         </p>
-        <div class="p-4 rounded-lg bg-surface border border-hairline mt-2 space-y-1 font-mono text-xs text-white/90">
-          <p><span class="text-muted">Entity:</span> AutoBridge Labs (Sarkaar Groups)</p>
-          <p><span class="text-muted">Executive Contact:</span> Ganesh Sarkaar</p>
-          <p><span class="text-muted">Email:</span> <a href="mailto:ganesh@sarkaargroups.com" class="text-sage underline">ganesh@sarkaargroups.com</a></p>
+        <div class="legal-card">
+          <p><span class="muted">Entity:</span> AutoBridge Labs (Sarkaar Groups)</p>
+          <p><span class="muted">Executive Contact:</span> Ganesh Sarkaar</p>
+          <p><span class="muted">Email:</span> <a href="mailto:ganesh@sarkaargroups.com" class="text-sage" style="text-decoration: underline;">ganesh@sarkaargroups.com</a></p>
         </div>
       </div>
 
@@ -138,21 +98,19 @@
 
   </main>
 
-  <!-- LEGAL FOOTER -->
-  <footer class="border-t border-border bg-black py-8 px-4 sm:px-6 mt-16">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
-      <div>
-        &copy; 2026 AutoBridge Labs. An autonomous industrial systems unit of <span class="text-white">Sarkaar Groups</span>.
-      </div>
-      <div class="flex items-center gap-6">
-        <a href="pricing.html" class="hover:text-white transition-colors">Pricing</a>
-        <a href="security.html" class="hover:text-white transition-colors">Security</a>
-        <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
-        <a href="terms.html" class="text-white font-medium hover:text-sage transition-colors">Terms of Service</a>
-        <a href="inspector.html" class="hover:text-white transition-colors">Web Inspector</a>
+  <footer class="footer">
+    <div class="wrap row-between">
+      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
+      <div class="footer-links">
+        <a href="pricing.html">Billing</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html" class="text-white">Terms &amp; Conditions</a>
+        <a href="inspector.html">Studio</a>
       </div>
     </div>
   </footer>
 
+  <script src="edge_trial.js"></script>
 </body>
 </html>

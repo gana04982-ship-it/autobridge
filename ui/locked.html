@@ -1,104 +1,68 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Activate Home Device — AutoBridge Labs</title>
-  <link rel="icon" type="image/png" href="logo_icon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            void: '#000000',
-            surface: '#0A0A0A',
-            elevated: '#111111',
-            border: '#1F1F1F',
-            hairline: '#262626',
-            sage: '#30A46C',
-            crimson: '#E5484D',
-            muted: '#888888',
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body { background-color: #000000; color: #EDEDED; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
-  </style>
+  <link rel="icon" type="image/png" href="logo_icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="min-h-screen bg-void text-[#EDEDED] antialiased flex flex-col items-center justify-center px-4 py-10">
+<body style="justify-content: center; align-items: center; padding: 24px 16px;">
 
-  <div class="w-full max-w-lg bg-surface border border-hairline rounded-2xl p-7 sm:p-9 shadow-2xl space-y-6">
-    <div class="flex items-center justify-between border-b border-border pb-5">
-      <div class="flex items-center gap-3">
-        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" class="h-8 w-auto" />
-        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-elevated border border-border text-muted">Offline Engine</span>
-      </div>
-      <span class="inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-0.5 rounded bg-crimson/15 border border-crimson/30 text-crimson">
-        <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
-        LOCKED
-      </span>
-    </div>
-
-    <div class="space-y-2">
-      <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-        Enter One-Time License Key
-      </h1>
-      <p class="text-xs sm:text-sm text-muted leading-relaxed">
-        AutoBridge Labs requires a one-time license key to lock onto this computer as its home device. Once activated, all audits, auto-repairs, folder watching, and certificates run 100% offline until your subscription expiry date.
-      </p>
-    </div>
-
-    <div class="bg-black border border-border rounded-xl px-4 py-3 flex items-center justify-between text-xs font-mono">
-      <span class="text-muted">Home Device ID:</span>
-      <span id="deviceFp" class="text-white font-semibold tracking-wider">Loading...</span>
-    </div>
-
-    <form id="activateForm" class="space-y-3">
-      <div>
-        <label for="licenseKeyInput" class="block text-xs font-mono text-muted mb-1.5">
-          Private License Key
-        </label>
-        <input id="licenseKeyInput"
-               type="text"
-               autocomplete="off"
-               spellcheck="false"
-               placeholder="ABL1-XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"
-               class="w-full bg-black border border-hairline focus:border-white rounded-xl px-4 py-3 font-mono text-sm text-white placeholder-[#444444] focus:outline-none transition" />
+  <main class="wrap-sm" style="padding: 0;">
+    <section class="card card-pad stack-md">
+      <div class="row-between divider-b" style="padding-bottom: 14px;">
+        <div class="brand">
+          <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
+          <span class="badge">Offline Engine</span>
+        </div>
+        <span class="badge badge-crimson"><span class="dot"></span>LOCKED</span>
       </div>
 
-      <button id="activateBtn" type="submit"
-              class="w-full py-3 px-5 rounded-xl bg-white hover:bg-[#E5E5E5] text-black font-bold text-sm transition cursor-pointer">
-        Activate Home Device →
-      </button>
+      <div class="stack-xs">
+        <h1 style="margin: 0; font-size: 22px; color: #ffffff;">Enter One-Time License Key</h1>
+        <p class="muted" style="margin: 0; font-size: 13px;">
+          Paste your activation key once to lock AutoBridge Labs to this home workstation. After activation, all audits, repairs, and certificates run 100% offline until your expiry date.
+        </p>
+      </div>
 
-      <!-- Small billing link directly underneath the key column -->
-      <p class="text-[11px] text-muted text-center pt-1 leading-relaxed">
-        No key yet? Complete the billing to get your one-time key in our web billing portal:
-        <a href="https://autobridge.sarkaargroups.com/ui/pricing.html" target="_blank" rel="noopener noreferrer"
-           class="text-sage hover:underline font-mono">
-          https://autobridge.sarkaargroups.com/ui/pricing.html
-        </a>
-      </p>
-    </form>
+      <div class="card-inset row-between mono" style="padding: 12px 14px; font-size: 12px;">
+        <span class="muted">Home Device ID:</span>
+        <span id="deviceFp" class="text-white" style="font-weight: 600;">Loading...</span>
+      </div>
 
-    <div id="statusBox" class="hidden rounded-xl px-4 py-3 text-xs font-mono leading-relaxed"></div>
+      <form id="activateForm" class="stack-sm">
+        <div>
+          <label for="licenseKeyInput" class="field-label">Private One-Time Key</label>
+          <input id="licenseKeyInput"
+                 type="text"
+                 autocomplete="off"
+                 spellcheck="false"
+                 placeholder="ABL1-XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"
+                 class="input mono" />
+        </div>
 
-    <div class="pt-3 border-t border-border flex items-center justify-between text-[11px] font-mono text-muted">
-      <span>Zero cloud EDI uploads</span>
-      <span>1 key = 1 permanent home PC</span>
-    </div>
-  </div>
+        <button id="activateBtn" type="submit" class="btn btn-primary btn-block">
+          Activate Home Device &rarr;
+        </button>
+
+        <p class="muted" style="margin: 0; font-size: 11px; text-align: center; padding-top: 4px;">
+          No key yet? Complete the billing to get your key on our web portal:
+          <a href="https://autobridge.sarkaargroups.com/ui/pricing.html" target="_blank" rel="noopener noreferrer"
+             class="mono text-sage" style="text-decoration: underline;">
+            https://autobridge.sarkaargroups.com/ui/pricing.html
+          </a>
+        </p>
+      </form>
+
+      <div id="statusBox" class="hidden card-inset mono" style="padding: 12px; font-size: 12px;"></div>
+
+      <div class="divider-t row-between mono subtle" style="padding-top: 12px; font-size: 11px;">
+        <span>Zero cloud EDI uploads</span>
+        <span>1 key = 1 permanent home PC</span>
+      </div>
+    </section>
+  </main>
 
   <script>
     async function checkCurrentLicense() {
@@ -111,7 +75,7 @@
         if (data.valid) {
           window.location.replace("/inspector.html");
         }
-      } catch (err) {
+      } catch (_) {
         document.getElementById("deviceFp").textContent = "OFFLINE-HOST";
       }
     }
@@ -119,9 +83,8 @@
     function showStatus(isOk, text) {
       const box = document.getElementById("statusBox");
       box.classList.remove("hidden");
-      box.className = isOk
-        ? "rounded-xl px-4 py-3 text-xs font-mono leading-relaxed bg-sage/15 border border-sage/30 text-sage"
-        : "rounded-xl px-4 py-3 text-xs font-mono leading-relaxed bg-crimson/15 border border-crimson/30 text-crimson";
+      box.style.borderColor = isOk ? "var(--sage-border)" : "var(--crimson-border)";
+      box.style.color = isOk ? "var(--sage)" : "var(--crimson)";
       box.textContent = text;
     }
 
@@ -144,12 +107,12 @@
         });
         const data = await resp.json();
         if (resp.ok && data.valid) {
-          showStatus(true, `Home device activated until ${data.license?.valid_until_iso || "expiry"}. Opening offline Studio...`);
-          setTimeout(() => window.location.replace("/inspector.html"), 900);
+          showStatus(true, `Home device activated until ${data.license?.valid_until_iso || "expiry"}. Opening Studio...`);
+          setTimeout(() => window.location.replace("/inspector.html"), 700);
           return;
         }
         showStatus(false, data.error || data.status || "Activation failed.");
-      } catch (err) {
+      } catch (_) {
         showStatus(false, "Could not reach local AutoBridge service.");
       } finally {
         btn.disabled = false;

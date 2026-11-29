@@ -234,6 +234,15 @@ console.log(JSON.stringify({
                                 payload={"edi": edi_text, "oem": "FORD-AIAG-B10"},
                             )
                             self.assertEqual(okcode, 200)
+                            repcode, _, repbody = _http_call(
+                                f"{base}/api/repair",
+                                method="POST",
+                                payload={"edi": edi_text, "oem": "FORD-AIAG-B10"},
+                            )
+                            self.assertEqual(repcode, 200)
+                            self.assertIn("repaired_edi", repbody)
+                            csscode, _, _ = _http_call(f"{base}/styles.css")
+                            self.assertEqual(csscode, 200)
                             pcode, _, _ = _http_call(f"{base}/pricing.html")
                             self.assertEqual(pcode, 404)
                 finally:
