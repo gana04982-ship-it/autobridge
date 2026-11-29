@@ -1,14 +1,15 @@
 """
-AutoBridgeLabs Standalone Offline Desktop Installer & CLI Launcher.
+AutoBridgeLabs Standalone Offline Desktop Installer, Native App Window & CLI Launcher.
 - When opened from Downloads (or outside %LocalAppData%\AutoBridgeLabs), installs itself
   cleanly into %LocalAppData%\AutoBridgeLabs\AutoBridgeLabs.exe with Start Menu & Desktop
-  shortcuts (zero UAC admin prompt) and launches the installed home instance.
-- With no CLI arguments (or `serve` / `--ui`), starts the loopback offline server on
-  127.0.0.1 and opens the License Activation Gate (/locked.html) or Studio (/inspector.html).
-- With CLI flags (`activate`, `audit`, `repair`, `watch`, `forensic-audit`, `license`, `diag`),
+  ("Home screen") app shortcuts using the AutoBridge icon (zero UAC prompt) and launches it.
+- Opens as a true standalone desktop application window (via Windows WebView2 / Edge App Mode)
+  with no browser tabs or address bar — NOT an extra webpage tab.
+- With CLI arguments (`activate`, `audit`, `repair`, `watch`, `forensic-audit`, `license`, `diag`),
   delegates directly to the strict offline CLI.
 """
 
+import ctypes
 import os
 import shutil
 import subprocess
@@ -22,24 +23,56 @@ if BASE_DIR not in sys.path:
 
 from autobridge import cli
 from autobridge.core.licensing import default_app_dir
-from autobridge.server import bind_server
+from autobridge.server import RESOURCE_ROOT, bind_server
 
 
-def _create_windows_shortcut(shortcut_path: str, target_exe: str, work_dir: str) -> None:
+def _hide_own_console_if_gui() -> None:
+    """Hides the Windows console box ONLY if AutoBridge owns it exclusively (double-click launch)."""
+    if sys.platform != "win32":
+        return
+    try:
+        kernel32 = ctypes.windll.kernel32
+        user32 = ctypes.windll.user32
+        hwnd = kernel32.GetConsoleWindow()
+        if not hwnd:
+            return
+        pids = (ctypes.c_uint * 4)()
+        count = kernel32.GetConsoleProcessList(pids, 4)
+        if count <= 1:
+            user32.ShowWindow(hwnd, 0)  # SW_HIDE
+    except Exception:
+        pass
+
+
+def _create_windows_shortcut(
+    shortcut_path: str,
+    target_exe: str,
+    work_dir: str,
+    icon_path: str = "",
+    arguments: str = "--ui",
+) -> None:
+    icon_loc = icon_path or f"{target_exe},0"
     script = (
         '$s=(New-Object -COM WScript.Shell).CreateShortcut("'
         + shortcut_path.replace('"', '`"')
         + '");$s.TargetPath="'
         + target_exe.replace('"', '`"')
+        + '";$s.Arguments="'
+        + arguments.replace('"', '`"')
         + '";$s.WorkingDirectory="'
         + work_dir.replace('"', '`"')
-        + '";$s.Description="AutoBridge Labs Offline Pre-Flight EDI Firewall";$s.Save()'
+        + '";$s.IconLocation="'
+        + icon_loc.replace('"', '`"')
+        + '";$s.WindowStyle=7'
+        + ';$s.Description="AutoBridge Labs Offline Pre-Flight EDI Firewall";$s.Save()'
     )
+    creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     subprocess.run(
         ["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", script],
         check=False,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
+        creationflags=creation_flags,
     )
 
 
@@ -67,12 +100,19 @@ def _install_and_relaunch_if_needed() -> bool:
         shutil.copy2(current_exe, tmp_exe)
         os.replace(tmp_exe, installed_exe)
 
+        ico_src = os.path.join(RESOURCE_ROOT, "ui", "autobridge.ico")
+        ico_dst = os.path.join(app_dir, "autobridge.ico")
+        if os.path.isfile(ico_src):
+            shutil.copy2(ico_src, ico_dst)
+        shortcut_icon = ico_dst if os.path.isfile(ico_dst) else f"{installed_exe},0"
+
         desktop_dir = os.path.join(os.path.expanduser("~"), "Desktop")
         if os.path.isdir(desktop_dir):
             _create_windows_shortcut(
                 os.path.join(desktop_dir, "AutoBridge Labs.lnk"),
                 installed_exe,
                 app_dir,
+                icon_path=shortcut_icon,
             )
 
         appdata = os.environ.get("APPDATA")
@@ -83,36 +123,94 @@ def _install_and_relaunch_if_needed() -> bool:
                     os.path.join(programs_dir, "AutoBridge Labs.lnk"),
                     installed_exe,
                     app_dir,
+                    icon_path=shortcut_icon,
                 )
 
         os.chdir(app_dir)
-        subprocess.Popen([installed_exe, *sys.argv[1:]], cwd=app_dir)
+        creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        subprocess.Popen(
+            [installed_exe, "--ui"],
+            cwd=app_dir,
+            creationflags=creation_flags,
+        )
         return True
     except Exception:
         return False
 
 
+def _launch_app_mode_browser(entry_url: str) -> bool:
+    """Fallback standalone chromeless desktop window via installed Edge/Chrome --app mode."""
+    if sys.platform != "win32":
+        return False
+    candidates = [
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    ]
+    profile_dir = os.path.join(default_app_dir(), "app_window_profile")
+    os.makedirs(profile_dir, exist_ok=True)
+    for exe in candidates:
+        if os.path.isfile(exe):
+            proc = subprocess.Popen(
+                [
+                    exe,
+                    f"--app={entry_url}",
+                    f"--user-data-dir={profile_dir}",
+                    "--window-size=1320,860",
+                    "--no-first-run",
+                ]
+            )
+            proc.wait()
+            return True
+    return False
+
+
 def launch_offline_studio(port: int = 8085) -> None:
-    """Start the local loopback server and open the Gatekeeper or Studio in browser."""
+    """Start local loopback engine and open a dedicated standalone desktop application window."""
+    _hide_own_console_if_gui()
+
     server = bind_server(port=port, host="127.0.0.1")
     actual_port = server.server_address[1]
     entry_url = f"http://127.0.0.1:{actual_port}/"
 
-    print("=" * 68)
-    print("  AUTOBRIDGE LABS — OFFLINE PRE-FLIGHT ENGINE (100% LOOPBACK)")
-    print("=" * 68)
-    print(f"  Local Studio URL : {entry_url}")
-    print(f"  Install Home     : {default_app_dir()}")
-    print("  Billing UI       : Stripped (online billing only)")
-    print("  Close this window or press Ctrl+C to stop AutoBridge Labs.")
-    print("=" * 68)
+    server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+    server_thread.start()
 
-    threading.Timer(0.4, lambda: webbrowser.open(entry_url)).start()
+    icon_path = os.path.join(RESOURCE_ROOT, "ui", "autobridge.ico")
+    if not os.path.isfile(icon_path):
+        icon_path = None
+
     try:
-        server.serve_forever()
+        try:
+            import webview
+
+            webview.settings["ALLOW_DOWNLOADS"] = True
+            webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True
+            webview.create_window(
+                "AutoBridge Labs — Offline Pre-Flight EDI Firewall",
+                entry_url,
+                width=1320,
+                height=860,
+                min_size=(960, 640),
+                background_color="#050505",
+            )
+            webview.start(icon=icon_path)
+            return
+        except Exception:
+            pass
+
+        if _launch_app_mode_browser(entry_url):
+            return
+
+        print(f"AutoBridge Labs running locally at: {entry_url}")
+        threading.Timer(0.4, lambda: webbrowser.open(entry_url)).start()
+        server_thread.join()
     except KeyboardInterrupt:
         print("\nShutting down AutoBridge Labs.")
+    finally:
         server.shutdown()
+        server.server_close()
 
 
 def main() -> None:
