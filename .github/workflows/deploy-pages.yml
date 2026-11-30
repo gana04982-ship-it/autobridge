@@ -49,6 +49,7 @@ jobs:
           mkdir -p dist
           # Copy root entrypoint and bypass Jekyll
           cp index.html dist/
+          [ -f xray.html ] && cp xray.html dist/ || true
           touch dist/.nojekyll
           [ -f CNAME ] && cp CNAME dist/ || true
           [ -f robots.txt ] && cp robots.txt dist/ || true
