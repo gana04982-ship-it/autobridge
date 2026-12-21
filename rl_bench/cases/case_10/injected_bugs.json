@@ -1,0 +1,31 @@
+{
+  "case_id": "case_10",
+  "source_baseline": "samples/ford_clean_shipment.edi",
+  "oem_profile": "FORD-AIAG-B10",
+  "num_bugs": 2,
+  "bugs": [
+    {
+      "type": "orphaned_hl_parent_id",
+      "code": "a",
+      "segment": "HL",
+      "level": "P",
+      "line_number": 17,
+      "original": "3",
+      "mutated": "123"
+    },
+    {
+      "type": "se01_segment_count_drift",
+      "code": "b",
+      "segment": "SE",
+      "line_number": 22,
+      "original": "20",
+      "mutated": "23",
+      "delta": 3
+    }
+  ],
+  "baseline_check": {
+    "passed": false,
+    "syntax_error_count": 2,
+    "cheat_error_count": 0
+  }
+}

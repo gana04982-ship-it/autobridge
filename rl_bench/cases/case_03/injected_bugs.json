@@ -1,0 +1,40 @@
+{
+  "case_id": "case_03",
+  "source_baseline": "inline:two_pallet_asn",
+  "oem_profile": "FORD-AIAG-B10",
+  "num_bugs": 3,
+  "bugs": [
+    {
+      "type": "orphaned_hl_parent_id",
+      "code": "a",
+      "segment": "HL",
+      "level": "P",
+      "line_number": 24,
+      "original": "6",
+      "mutated": "88"
+    },
+    {
+      "type": "missing_or_truncated_serial",
+      "code": "c",
+      "mode": "delete",
+      "segment": "MAN",
+      "line_number": 25,
+      "original": "MAN*GM*3S000123456789000002~",
+      "mutated": "<DELETED>"
+    },
+    {
+      "type": "se01_segment_count_drift",
+      "code": "b",
+      "segment": "SE",
+      "line_number": 28,
+      "original": "26",
+      "mutated": "23",
+      "delta": -3
+    }
+  ],
+  "baseline_check": {
+    "passed": false,
+    "syntax_error_count": 2,
+    "cheat_error_count": 1
+  }
+}

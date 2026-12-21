@@ -1,0 +1,40 @@
+{
+  "case_id": "case_01",
+  "source_baseline": "samples/ford_clean_shipment.edi",
+  "oem_profile": "FORD-AIAG-B10",
+  "num_bugs": 3,
+  "bugs": [
+    {
+      "type": "orphaned_hl_parent_id",
+      "code": "a",
+      "segment": "HL",
+      "level": "P",
+      "line_number": 17,
+      "original": "3",
+      "mutated": "88"
+    },
+    {
+      "type": "td5_carrier_or_cum_drift",
+      "code": "e",
+      "mode": "td5_carrier_mismatch",
+      "segment": "TD5",
+      "line_number": 9,
+      "original": "FXFW",
+      "mutated": "CNWY"
+    },
+    {
+      "type": "missing_or_truncated_serial",
+      "code": "c",
+      "mode": "delete",
+      "segment": "MAN",
+      "line_number": 16,
+      "original": "MAN*GM*1J000123456789012345~",
+      "mutated": "<DELETED>"
+    }
+  ],
+  "baseline_check": {
+    "passed": false,
+    "syntax_error_count": 2,
+    "cheat_error_count": 2
+  }
+}

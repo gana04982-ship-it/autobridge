@@ -1,0 +1,23 @@
+{
+  "case_id": "case_08",
+  "source_baseline": "clean_test.edi",
+  "oem_profile": "FORD-AIAG-B10",
+  "num_bugs": 1,
+  "bugs": [
+    {
+      "type": "td5_carrier_or_cum_drift",
+      "code": "e",
+      "mode": "cum_qty_drift",
+      "segment": "SN1",
+      "field": "SN102",
+      "line_number": 21,
+      "original": "100",
+      "mutated": "110"
+    }
+  ],
+  "baseline_check": {
+    "passed": false,
+    "syntax_error_count": 0,
+    "cheat_error_count": 3
+  }
+}

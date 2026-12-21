@@ -1,0 +1,34 @@
+{
+  "oem_profile": "FORD-AIAG-B10",
+  "shipment_id": "SHIP99999",
+  "bill_of_lading": "BOL-948201-B",
+  "carrier_scac": "FXFW",
+  "purchase_orders": [
+    "PO-887766"
+  ],
+  "declared_pallets": 1,
+  "pallet_count": 1,
+  "carton_count": 1,
+  "pallet_serials": [
+    "1J000123456789012345"
+  ],
+  "carton_serials": [
+    "3S000123456789012345"
+  ],
+  "parts": [
+    {
+      "hl_id": 5,
+      "lin_qualifier": "BP",
+      "part_number": "W300-84920-AA",
+      "quantity": 100,
+      "uom": "EA"
+    }
+  ],
+  "part_numbers": [
+    "W300-84920-AA"
+  ],
+  "total_shipped_qty": 100,
+  "cumulative_qty": 100,
+  "cum_source": "SN102_SUM",
+  "source_baseline": "clean_test.edi"
+}

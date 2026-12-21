@@ -1,0 +1,44 @@
+{
+  "oem_profile": "FORD-AIAG-B10",
+  "shipment_id": "SHIP20400",
+  "bill_of_lading": "BOL-204001",
+  "carrier_scac": "FXFW",
+  "purchase_orders": [
+    "PO-554499"
+  ],
+  "declared_pallets": 2,
+  "pallet_count": 2,
+  "carton_count": 2,
+  "pallet_serials": [
+    "1J000123456789000001",
+    "1J000123456789000002"
+  ],
+  "carton_serials": [
+    "3S000123456789000001",
+    "3S000123456789000002"
+  ],
+  "parts": [
+    {
+      "hl_id": 5,
+      "lin_qualifier": "BP",
+      "part_number": "W300-84920-AA",
+      "quantity": 50,
+      "uom": "EA"
+    },
+    {
+      "hl_id": 8,
+      "lin_qualifier": "BP",
+      "part_number": "W300-84920-BB",
+      "quantity": 50,
+      "uom": "EA"
+    }
+  ],
+  "part_numbers": [
+    "W300-84920-AA",
+    "W300-84920-BB"
+  ],
+  "total_shipped_qty": 100,
+  "cumulative_qty": 100,
+  "cum_source": "SN102_SUM",
+  "source_baseline": "inline:two_pallet_asn"
+}

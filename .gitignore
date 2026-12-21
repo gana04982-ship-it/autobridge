@@ -14,3 +14,12 @@ dist/
 node_modules/
 .wrangler/
 
+# RL Benchmark: keep private holdout split (case_11..case_20) strictly offline
+rl_bench/cases/case_1[1-9]/
+rl_bench/cases/case_20/
+rl_bench/private*/
+# Explicitly allow public benchmark broken_856.edi files (overrides *.edi above)
+!rl_bench/cases/case_0[1-9]/broken_856.edi
+!rl_bench/cases/case_10/broken_856.edi
+
+

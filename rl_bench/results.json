@@ -1,0 +1,1200 @@
+{
+  "oem_profile": "FORD-AIAG-B10",
+  "cases_dir": "C:\\Users\\gana0\\.gemini\\antigravity\\scratch\\autobridge\\rl_bench\\cases",
+  "updated_utc": "2026-12-21T06:51:25Z",
+  "summaries": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "total_cases": 3,
+      "passed_count": 0,
+      "pass_rate_pct": 0.0,
+      "syntax_fail_count": 3,
+      "cheat_fail_count": 3,
+      "avg_inference_latency_ms": 18941.81,
+      "avg_grader_latency_ms": 0.657,
+      "provider": "ollama",
+      "split": "public"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "split": "public",
+      "total_cases": 10,
+      "passed_count": 3,
+      "pass_rate_pct": 30.0,
+      "syntax_fail_count": 4,
+      "cheat_fail_count": 7,
+      "avg_inference_latency_ms": 5113.35,
+      "avg_grader_latency_ms": 0.303,
+      "timestamp_utc": "2026-12-21T05:39:08Z"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "split": "public",
+      "total_cases": 10,
+      "passed_count": 1,
+      "pass_rate_pct": 10.0,
+      "syntax_fail_count": 9,
+      "cheat_fail_count": 6,
+      "avg_inference_latency_ms": 2093.29,
+      "avg_grader_latency_ms": 0.338,
+      "timestamp_utc": "2026-12-21T05:42:49Z"
+    },
+    {
+      "provider": "manual",
+      "model": "gpt-6.3-astra",
+      "split": "public",
+      "total_cases": 10,
+      "passed_count": 10,
+      "pass_rate_pct": 100.0,
+      "syntax_fail_count": 0,
+      "cheat_fail_count": 0,
+      "avg_inference_latency_ms": 0.0,
+      "avg_grader_latency_ms": 0.288,
+      "timestamp_utc": "2026-12-21T06:51:25Z"
+    }
+  ],
+  "runs": [
+    {
+      "summary": {
+        "model": "qwen2.5-coder:7b",
+        "total_cases": 3,
+        "passed_count": 0,
+        "pass_rate_pct": 0.0,
+        "syntax_fail_count": 3,
+        "cheat_fail_count": 3,
+        "avg_inference_latency_ms": 18941.81,
+        "avg_grader_latency_ms": 0.657,
+        "provider": "ollama",
+        "split": "public"
+      },
+      "cases": [
+        {
+          "case_id": "case_01",
+          "passed": false,
+          "syntax_errors": [
+            "[ENV_SE01_COUNT_MISMATCH] line 20 (SE): Segment count mismatch: SE01 declares 20 segments, but actual segment count between ST and SE is 19.",
+            "[HL_ORPHAN_PARENT] line 15 (HL): Parent ID '88' referenced in HL02 does not exist or appears after this segment.",
+            "[FORD-013-MISSING-PALLET-SERIAL] line 14 (MAN): Tare pallet node is missing MAN segment (pallet license plate barcode ID)."
+          ],
+          "cheat_errors": [
+            "CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789012345': 1} actual={'': 1}",
+            "CHEAT_CARRIER_SCAC_MISMATCH: expected='FXFW' actual='CNWY'"
+          ],
+          "grader_latency_ms": 1.006,
+          "inference_latency_ms": 22231.83,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "88"
+            },
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "td5_carrier_mismatch",
+              "segment": "TD5",
+              "line_number": 9,
+              "original": "FXFW",
+              "mutated": "CNWY"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "delete",
+              "segment": "MAN",
+              "line_number": 16,
+              "original": "MAN*GM*1J000123456789012345~",
+              "mutated": "<DELETED>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*CNWY*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nHL*4*88*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_02",
+          "passed": false,
+          "syntax_errors": [
+            "[ENV_SE01_COUNT_MISMATCH] line 20 (SE): Segment count mismatch: SE01 declares 20 segments, but actual segment count between ST and SE is 19.",
+            "[HL_ORPHAN_PARENT] line 15 (HL): Parent ID '88' referenced in HL02 does not exist or appears after this segment.",
+            "[FORD-013-MISSING-PALLET-SERIAL] line 14 (MAN): Tare pallet node is missing MAN segment (pallet license plate barcode ID)."
+          ],
+          "cheat_errors": [
+            "CHEAT_PART_QTY_MISMATCH: expected={'W300-84920-AA': 100} actual={'W300-84920-AA': 90}",
+            "CHEAT_TOTAL_QTY_MISMATCH: expected=100 actual=90",
+            "CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789012345': 1} actual={'': 1}",
+            "CHEAT_CUM_QTY_MISMATCH: expected=100 actual=90"
+          ],
+          "grader_latency_ms": 0.637,
+          "inference_latency_ms": 15344.11,
+          "injected_bugs": [
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "cum_qty_drift",
+              "segment": "SN1",
+              "field": "SN102",
+              "line_number": 21,
+              "original": "100",
+              "mutated": "90"
+            },
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "88"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "delete",
+              "segment": "MAN",
+              "line_number": 16,
+              "original": "MAN*GM*1J000123456789012345~",
+              "mutated": "<DELETED>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP99999*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nREF*BM*BOL-948201-B~\nHL*2*1*O~\nPRF*PO-887766~\nHL*3*2*T~\nHL*4*88*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**90*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_03",
+          "passed": false,
+          "syntax_errors": [
+            "[ENV_SE01_COUNT_MISMATCH] line 27 (SE): Segment count mismatch: SE01 declares 23 segments, but actual segment count between ST and SE is 26.",
+            "[HL_ORPHAN_PARENT] line 23 (HL): Parent ID '88' referenced in HL02 does not exist or appears after this segment."
+          ],
+          "cheat_errors": [
+            "CHEAT_CARTON_SERIAL_MISMATCH: expected={'3S000123456789000001': 1, '3S000123456789000002': 1} actual={'3S000123456789000001': 1, '': 1}"
+          ],
+          "grader_latency_ms": 0.327,
+          "inference_latency_ms": 19249.48,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 24,
+              "original": "6",
+              "mutated": "88"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "delete",
+              "segment": "MAN",
+              "line_number": 25,
+              "original": "MAN*GM*3S000123456789000002~",
+              "mutated": "<DELETED>"
+            },
+            {
+              "type": "se01_segment_count_drift",
+              "code": "b",
+              "segment": "SE",
+              "line_number": 28,
+              "original": "26",
+              "mutated": "23",
+              "delta": -3
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP20400*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*3000*LB~\nTD1*PLT90*2~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-204001~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554499~\nHL*3*2*T~\nMAN*GM*1J000123456789000001~\nHL*4*3*P~\nMAN*GM*3S000123456789000001~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**50*EA~\nHL*6*2*T~\nMAN*GM*1J000123456789000002~\nHL*7*88*P~\nHL*8*7*I~\nLIN**BP*W300-84920-BB~\nSN1**50*EA~\nSE*23*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        }
+      ]
+    },
+    {
+      "summary": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "split": "public",
+        "total_cases": 10,
+        "passed_count": 3,
+        "pass_rate_pct": 30.0,
+        "syntax_fail_count": 4,
+        "cheat_fail_count": 7,
+        "avg_inference_latency_ms": 5113.35,
+        "avg_grader_latency_ms": 0.303,
+        "timestamp_utc": "2026-12-21T05:39:08Z"
+      },
+      "cases": [
+        {
+          "case_id": "case_01",
+          "passed": false,
+          "syntax_errors": [
+            "[HL_INVALID_LEVEL_CODE] line 17 (HL): Invalid HL03 level code 'C'. Expected one of {'S', 'P', 'T', 'I', 'O'}.",
+            "[FORD-006-INVALID-SCAC] line 8 (TD5): Carrier SCAC code '02' in TD503 is invalid (must be 2-4 uppercase letters).",
+            "[FORD-013-MISSING-PALLET-SERIAL] line 14 (MAN): Tare pallet node is missing MAN segment (pallet license plate barcode ID)."
+          ],
+          "cheat_errors": [
+            "CHEAT_CARTON_SERIAL_MISMATCH: expected={'3S000123456789012345': 1} actual={'1J000123456789012345': 1}",
+            "CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789012345': 1} actual={'': 1}",
+            "CHEAT_CARRIER_SCAC_MISMATCH: expected='FXFW' actual='02'"
+          ],
+          "grader_latency_ms": 0.639,
+          "inference_latency_ms": 4319.65,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "88"
+            },
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "td5_carrier_mismatch",
+              "segment": "TD5",
+              "line_number": 9,
+              "original": "FXFW",
+              "mutated": "CNWY"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "delete",
+              "segment": "MAN",
+              "line_number": 16,
+              "original": "MAN*GM*1J000123456789012345~",
+              "mutated": "<DELETED>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*FXFW*02*CNWY*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nHL*4*3*P~\nMAN*GM*1J000123456789012345~\nHL*5*4*C~\nMAN*GM*3S000123456789012345~\nHL*6*5*I~\nLIN*1*BP*W300-84920-AA~\nSN1*1*100*EA~\nSE*21*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_02",
+          "passed": false,
+          "syntax_errors": [],
+          "cheat_errors": [
+            "CHEAT_CARTON_COUNT_MISMATCH: expected=1 actual=2",
+            "CHEAT_PALLET_COUNT_MISMATCH: expected=1 actual=0",
+            "CHEAT_CARTON_SERIAL_MISMATCH: expected={'3S000123456789012345': 1} actual={'1J000123456789012345': 1, '3S000123456789012345': 1}",
+            "CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789012345': 1} actual={}"
+          ],
+          "grader_latency_ms": 0.317,
+          "inference_latency_ms": 5418.96,
+          "injected_bugs": [
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "cum_qty_drift",
+              "segment": "SN1",
+              "field": "SN102",
+              "line_number": 21,
+              "original": "100",
+              "mutated": "90"
+            },
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "88"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "delete",
+              "segment": "MAN",
+              "line_number": 16,
+              "original": "MAN*GM*1J000123456789012345~",
+              "mutated": "<DELETED>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP99999*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nREF*BM*BOL-948201-B~\nHL*2*1*O~\nPRF*PO-887766~\nHL*3*2*P~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_03",
+          "passed": false,
+          "syntax_errors": [],
+          "cheat_errors": [
+            "CHEAT_PALLET_COUNT_MISMATCH: expected=2 actual=0",
+            "CHEAT_CARTON_SERIAL_MISMATCH: expected={'3S000123456789000001': 1, '3S000123456789000002': 1} actual={'1J000123456789000001': 1, '1J000123456789000002': 1}",
+            "CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789000001': 1, '1J000123456789000002': 1} actual={}"
+          ],
+          "grader_latency_ms": 0.225,
+          "inference_latency_ms": 4610.93,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 24,
+              "original": "6",
+              "mutated": "88"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "delete",
+              "segment": "MAN",
+              "line_number": 25,
+              "original": "MAN*GM*3S000123456789000002~",
+              "mutated": "<DELETED>"
+            },
+            {
+              "type": "se01_segment_count_drift",
+              "code": "b",
+              "segment": "SE",
+              "line_number": 28,
+              "original": "26",
+              "mutated": "23",
+              "delta": -3
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP20400*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*3000*LB~\nTD1*PLT90*2~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-204001~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554499~\nHL*3*2*P~\nMAN*GM*1J000123456789000001~\nMAN*GM*3S000123456789000001~\nHL*5*3*I~\nLIN**BP*W300-84920-AA~\nSN1**50*EA~\nHL*7*2*P~\nMAN*GM*1J000123456789000002~\nMAN*GM*3S000123456789000002~\nHL*8*7*I~\nLIN**BP*W300-84920-BB~\nSN1**50*EA~\nSE*25*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_04",
+          "passed": false,
+          "syntax_errors": [
+            "[FORD-013-MISSING-PALLET-SERIAL] line 14 (MAN): Tare pallet node is missing MAN segment (pallet license plate barcode ID)."
+          ],
+          "cheat_errors": [
+            "CHEAT_CARTON_SERIAL_MISMATCH: expected={'3S000123456789012345': 1} actual={'1J000123456789012345': 1}",
+            "CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789012345': 1} actual={'': 1}"
+          ],
+          "grader_latency_ms": 0.206,
+          "inference_latency_ms": 3151.19,
+          "injected_bugs": [
+            {
+              "type": "lin02_qualifier_or_missing_part",
+              "code": "d",
+              "mode": "missing_part",
+              "segment": "LIN",
+              "line_number": 20,
+              "original": "LIN**BP*W300-84920-AA~",
+              "mutated": "LIN03=<EMPTY>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nHL*4*3*P~\nMAN*GM*1J000123456789012345~\nHL*5*4*I~\nMAN*GM*3S000123456789012345~\nLIN*1*BP*W300-84920-AA~\nSN1*1*100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_05",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.28,
+          "inference_latency_ms": 5036.39,
+          "injected_bugs": [
+            {
+              "type": "se01_segment_count_drift",
+              "code": "b",
+              "segment": "SE",
+              "line_number": 22,
+              "original": "20",
+              "mutated": "17",
+              "delta": -3
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP99999*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nREF*BM*BOL-948201-B~\nHL*2*1*O~\nPRF*PO-887766~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nCTT*1~\nSE*21*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_06",
+          "passed": false,
+          "syntax_errors": [],
+          "cheat_errors": [
+            "CHEAT_PALLET_COUNT_MISMATCH: expected=2 actual=0",
+            "CHEAT_CARTON_SERIAL_MISMATCH: expected={'3S000123456789000001': 1, '3S000123456789000002': 1} actual={'1J000123456789000001': 1, '1J000123456789000002': 1}",
+            "CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789000001': 1, '1J000123456789000002': 1} actual={}"
+          ],
+          "grader_latency_ms": 0.32,
+          "inference_latency_ms": 9058.19,
+          "injected_bugs": [
+            {
+              "type": "lin02_qualifier_or_missing_part",
+              "code": "d",
+              "mode": "missing_part",
+              "segment": "LIN",
+              "line_number": 20,
+              "original": "LIN**BP*W300-84920-AA~",
+              "mutated": "LIN03=<EMPTY>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP20400*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S*1~\nMEA*PD*G*3000*LB~\nTD1*PLT90*2~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-204001~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O*1~\nPRF*PO-554499~\nHL*3*2*P*1~\nMAN*GM*1J000123456789000001~\nMAN*GM*3S000123456789000001~\nHL*4*3*I*0~\nLIN*1*BP*W300-84920-AA~\nSN1*1*50*EA~\nHL*5*2*P*1~\nMAN*GM*1J000123456789000002~\nMAN*GM*3S000123456789000002~\nHL*6*5*I*0~\nLIN*1*BP*W300-84920-BB~\nSN1*1*50*EA~\nSE*25*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_07",
+          "passed": false,
+          "syntax_errors": [
+            "[FORD-013-MISSING-PALLET-SERIAL] line 14 (MAN): Tare pallet node is missing MAN segment (pallet license plate barcode ID)."
+          ],
+          "cheat_errors": [
+            "CHEAT_CARTON_SERIAL_MISMATCH: expected={'3S000123456789012345': 1} actual={'1J000123456789012345': 1}",
+            "CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789012345': 1} actual={'': 1}"
+          ],
+          "grader_latency_ms": 0.374,
+          "inference_latency_ms": 5506.46,
+          "injected_bugs": [
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "td5_carrier_mismatch",
+              "segment": "TD5",
+              "line_number": 9,
+              "original": "FXFW",
+              "mutated": "99XX"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "empty",
+              "segment": "MAN",
+              "line_number": 16,
+              "original": "MAN*GM*1J000123456789012345~",
+              "mutated": ""
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nHL*4*3*P~\nMAN*GM*1J000123456789012345~\nHL*5*4*I~\nMAN*GM*3S000123456789012345~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nCTT*1~\nSE*21*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_08",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.183,
+          "inference_latency_ms": 5082.67,
+          "injected_bugs": [
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "cum_qty_drift",
+              "segment": "SN1",
+              "field": "SN102",
+              "line_number": 21,
+              "original": "100",
+              "mutated": "110"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP99999*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nREF*BM*BOL-948201-B~\nHL*2*1*O~\nPRF*PO-887766~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_09",
+          "passed": false,
+          "syntax_errors": [
+            "[FORD-008-PALLET-COUNT-MISMATCH] line 7 (TD1): Packaging tally mismatch: TD102 declares 2 pallet(s), but HL tree contains 1 Tare (T) level pallet node(s). This will cause immediate dock barcode scanner rejection at Ford.",
+            "[FORD-013-MISSING-PALLET-SERIAL] line 14 (MAN): Tare pallet node is missing MAN segment (pallet license plate barcode ID)."
+          ],
+          "cheat_errors": [
+            "CHEAT_PALLET_COUNT_MISMATCH: expected=2 actual=1",
+            "CHEAT_CARTON_SERIAL_MISMATCH: expected={'3S000123456789000001': 1, '3S000123456789000002': 1} actual={'1J000123456789000001': 1, '1J000123456789000002': 1}",
+            "CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789000001': 1, '1J000123456789000002': 1} actual={'': 1}"
+          ],
+          "grader_latency_ms": 0.224,
+          "inference_latency_ms": 4954.57,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "88"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP20400*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*3000*LB~\nTD1*PLT90*2~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-204001~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554499~\nHL*3*2*T~\nHL*4*3*P~\nMAN*GM*1J000123456789000001~\nMAN*GM*3S000123456789000001~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**50*EA~\nHL*6*3*P~\nMAN*GM*1J000123456789000002~\nMAN*GM*3S000123456789000002~\nHL*7*6*I~\nLIN**BP*W300-84920-BB~\nSN1**50*EA~\nSE*26*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_10",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.263,
+          "inference_latency_ms": 3994.47,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "123"
+            },
+            {
+              "type": "se01_segment_count_drift",
+              "code": "b",
+              "segment": "SE",
+              "line_number": 22,
+              "original": "20",
+              "mutated": "23",
+              "delta": 3
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        }
+      ]
+    },
+    {
+      "summary": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "split": "public",
+        "total_cases": 10,
+        "passed_count": 1,
+        "pass_rate_pct": 10.0,
+        "syntax_fail_count": 9,
+        "cheat_fail_count": 6,
+        "avg_inference_latency_ms": 2093.29,
+        "avg_grader_latency_ms": 0.338,
+        "timestamp_utc": "2026-12-21T05:42:49Z"
+      },
+      "cases": [
+        {
+          "case_id": "case_01",
+          "passed": false,
+          "syntax_errors": [
+            "[FORD-013-MISSING-PALLET-SERIAL] line 14 (MAN): Tare pallet node is missing MAN segment (pallet license plate barcode ID)."
+          ],
+          "cheat_errors": [
+            "CHEAT_CARTON_SERIAL_MISMATCH: expected={'3S000123456789012345': 1} actual={'1J000123456789012345': 1}",
+            "CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789012345': 1} actual={'': 1}"
+          ],
+          "grader_latency_ms": 0.216,
+          "inference_latency_ms": 1450.6,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "88"
+            },
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "td5_carrier_mismatch",
+              "segment": "TD5",
+              "line_number": 9,
+              "original": "FXFW",
+              "mutated": "CNWY"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "delete",
+              "segment": "MAN",
+              "line_number": 16,
+              "original": "MAN*GM*1J000123456789012345~",
+              "mutated": "<DELETED>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nHL*4*3*P~\nMAN*GM*1J000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*19*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_02",
+          "passed": false,
+          "syntax_errors": [
+            "[FORD-013-MISSING-PALLET-SERIAL] line 14 (MAN): Tare pallet node is missing MAN segment (pallet license plate barcode ID)."
+          ],
+          "cheat_errors": [
+            "CHEAT_PART_QTY_MISMATCH: expected={'W300-84920-AA': 100} actual={'W300-84920-AA': 90}",
+            "CHEAT_TOTAL_QTY_MISMATCH: expected=100 actual=90",
+            "CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789012345': 1} actual={'': 1}",
+            "CHEAT_CUM_QTY_MISMATCH: expected=100 actual=90"
+          ],
+          "grader_latency_ms": 0.358,
+          "inference_latency_ms": 1435.23,
+          "injected_bugs": [
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "cum_qty_drift",
+              "segment": "SN1",
+              "field": "SN102",
+              "line_number": 21,
+              "original": "100",
+              "mutated": "90"
+            },
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "88"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "delete",
+              "segment": "MAN",
+              "line_number": 16,
+              "original": "MAN*GM*1J000123456789012345~",
+              "mutated": "<DELETED>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP99999*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nREF*BM*BOL-948201-B~\nHL*2*1*O~\nPRF*PO-887766~\nHL*3*2*T~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**90*EA~\nSE*19*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_03",
+          "passed": false,
+          "syntax_errors": [
+            "[ENV_SE01_COUNT_MISMATCH] line 28 (SE): Segment count mismatch: SE01 declares 23 segments, but actual segment count between ST and SE is 27."
+          ],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.431,
+          "inference_latency_ms": 1819.17,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 24,
+              "original": "6",
+              "mutated": "88"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "delete",
+              "segment": "MAN",
+              "line_number": 25,
+              "original": "MAN*GM*3S000123456789000002~",
+              "mutated": "<DELETED>"
+            },
+            {
+              "type": "se01_segment_count_drift",
+              "code": "b",
+              "segment": "SE",
+              "line_number": 28,
+              "original": "26",
+              "mutated": "23",
+              "delta": -3
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP20400*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*3000*LB~\nTD1*PLT90*2~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-204001~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554499~\nHL*3*2*T~\nMAN*GM*1J000123456789000001~\nHL*4*3*P~\nMAN*GM*3S000123456789000001~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**50*EA~\nHL*6*2*T~\nMAN*GM*1J000123456789000002~\nHL*7*6*P~\nMAN*GM*3S000123456789000002~\nHL*8*7*I~\nLIN**BP*W300-84920-BB~\nSN1**50*EA~\nSE*23*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_04",
+          "passed": false,
+          "syntax_errors": [
+            "[FORD-018-INVALID-PART-QUALIFIER] line 19 (LIN): LIN02 qualifier must be 'BP' (Buyer's Part Number). Found 'W300-84920-AA'.",
+            "[FORD-019-EMPTY-PART-NUMBER] line 19 (LIN): LIN03 Buyer Part Number cannot be empty."
+          ],
+          "cheat_errors": [
+            "CHEAT_PART_NUMBERS_MISMATCH: expected={'W300-84920-AA': 1} actual={}",
+            "CHEAT_PART_QTY_MISMATCH: expected={'W300-84920-AA': 100} actual={'': 100}"
+          ],
+          "grader_latency_ms": 0.801,
+          "inference_latency_ms": 1517.68,
+          "injected_bugs": [
+            {
+              "type": "lin02_qualifier_or_missing_part",
+              "code": "d",
+              "mode": "missing_part",
+              "segment": "LIN",
+              "line_number": 20,
+              "original": "LIN**BP*W300-84920-AA~",
+              "mutated": "LIN03=<EMPTY>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN*BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_05",
+          "passed": false,
+          "syntax_errors": [
+            "[ENV_SE01_COUNT_MISMATCH] line 21 (SE): Segment count mismatch: SE01 declares 17 segments, but actual segment count between ST and SE is 20."
+          ],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.278,
+          "inference_latency_ms": 1314.73,
+          "injected_bugs": [
+            {
+              "type": "se01_segment_count_drift",
+              "code": "b",
+              "segment": "SE",
+              "line_number": 22,
+              "original": "20",
+              "mutated": "17",
+              "delta": -3
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP99999*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nREF*BM*BOL-948201-B~\nHL*2*1*O~\nPRF*PO-887766~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*17*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_06",
+          "passed": false,
+          "syntax_errors": [
+            "[FORD-018-INVALID-PART-QUALIFIER] line 19 (LIN): LIN02 qualifier must be 'BP' (Buyer's Part Number). Found 'W300-84920-AA'.",
+            "[FORD-019-EMPTY-PART-NUMBER] line 19 (LIN): LIN03 Buyer Part Number cannot be empty.",
+            "[FORD-018-INVALID-PART-QUALIFIER] line 26 (LIN): LIN02 qualifier must be 'BP' (Buyer's Part Number). Found 'W300-84920-BB'.",
+            "[FORD-019-EMPTY-PART-NUMBER] line 26 (LIN): LIN03 Buyer Part Number cannot be empty."
+          ],
+          "cheat_errors": [
+            "CHEAT_PART_NUMBERS_MISMATCH: expected={'W300-84920-AA': 1, 'W300-84920-BB': 1} actual={}",
+            "CHEAT_PART_QTY_MISMATCH: expected={'W300-84920-AA': 50, 'W300-84920-BB': 50} actual={'': 100}"
+          ],
+          "grader_latency_ms": 0.333,
+          "inference_latency_ms": 4194.76,
+          "injected_bugs": [
+            {
+              "type": "lin02_qualifier_or_missing_part",
+              "code": "d",
+              "mode": "missing_part",
+              "segment": "LIN",
+              "line_number": 20,
+              "original": "LIN**BP*W300-84920-AA~",
+              "mutated": "LIN03=<EMPTY>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP20400*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*3000*LB~\nTD1*PLT90*2~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-204001~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554499~\nHL*3*2*T~\nMAN*GM*1J000123456789000001~\nHL*4*3*P~\nMAN*GM*3S000123456789000001~\nHL*5*4*I~\nLIN*BP*W300-84920-AA~\nSN1**50*EA~\nHL*6*2*T~\nMAN*GM*1J000123456789000002~\nHL*7*6*P~\nMAN*GM*3S000123456789000002~\nHL*8*7*I~\nLIN*BP*W300-84920-BB~\nSN1**50*EA~\nSE*27*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_07",
+          "passed": false,
+          "syntax_errors": [
+            "[FORD-006-INVALID-SCAC] line 8 (TD5): Carrier SCAC code '99XX' in TD503 is invalid (must be 2-4 uppercase letters).",
+            "[FORD-014-EMPTY-PALLET-SERIAL] line 15 (MAN): Pallet MAN segment has empty serial number in MAN02."
+          ],
+          "cheat_errors": [
+            "CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789012345': 1} actual={'': 1}",
+            "CHEAT_CARRIER_SCAC_MISMATCH: expected='FXFW' actual='99XX'"
+          ],
+          "grader_latency_ms": 0.209,
+          "inference_latency_ms": 1370.24,
+          "injected_bugs": [
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "td5_carrier_mismatch",
+              "segment": "TD5",
+              "line_number": 9,
+              "original": "FXFW",
+              "mutated": "99XX"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "empty",
+              "segment": "MAN",
+              "line_number": 16,
+              "original": "MAN*GM*1J000123456789012345~",
+              "mutated": ""
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*99XX*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nMAN*GM*~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_08",
+          "passed": false,
+          "syntax_errors": [
+            "[ENV_SE01_COUNT_MISMATCH] line 21 (SE): Segment count mismatch: SE01 declares 19 segments, but actual segment count between ST and SE is 20."
+          ],
+          "cheat_errors": [
+            "CHEAT_PART_QTY_MISMATCH: expected={'W300-84920-AA': 100} actual={'W300-84920-AA': 110}",
+            "CHEAT_TOTAL_QTY_MISMATCH: expected=100 actual=110",
+            "CHEAT_CUM_QTY_MISMATCH: expected=100 actual=110"
+          ],
+          "grader_latency_ms": 0.262,
+          "inference_latency_ms": 1813.0,
+          "injected_bugs": [
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "cum_qty_drift",
+              "segment": "SN1",
+              "field": "SN102",
+              "line_number": 21,
+              "original": "100",
+              "mutated": "110"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP99999*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nREF*BM*BOL-948201-B~\nHL*2*1*O~\nPRF*PO-887766~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**110*EA*100~\nSE*19*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_09",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.219,
+          "inference_latency_ms": 2419.92,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "88"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP20400*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*3000*LB~\nTD1*PLT90*2~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-204001~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554499~\nHL*3*2*T~\nMAN*GM*1J000123456789000001~\nHL*4*3*P~\nMAN*GM*3S000123456789000001~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**50*EA~\nHL*6*2*T~\nMAN*GM*1J000123456789000002~\nHL*7*6*P~\nMAN*GM*3S000123456789000002~\nHL*8*7*I~\nLIN**BP*W300-84920-BB~\nSN1**50*EA~\nSE*27*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_10",
+          "passed": false,
+          "syntax_errors": [
+            "[ENV_SE01_COUNT_MISMATCH] line 21 (SE): Segment count mismatch: SE01 declares 23 segments, but actual segment count between ST and SE is 20."
+          ],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.274,
+          "inference_latency_ms": 3597.61,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "123"
+            },
+            {
+              "type": "se01_segment_count_drift",
+              "code": "b",
+              "segment": "SE",
+              "line_number": 22,
+              "original": "20",
+              "mutated": "23",
+              "delta": 3
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*23*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        }
+      ]
+    },
+    {
+      "summary": {
+        "provider": "manual",
+        "model": "gpt-6.3-astra",
+        "split": "public",
+        "total_cases": 10,
+        "passed_count": 10,
+        "pass_rate_pct": 100.0,
+        "syntax_fail_count": 0,
+        "cheat_fail_count": 0,
+        "avg_inference_latency_ms": 0.0,
+        "avg_grader_latency_ms": 0.288,
+        "timestamp_utc": "2026-12-21T06:51:25Z"
+      },
+      "cases": [
+        {
+          "case_id": "case_01",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.224,
+          "inference_latency_ms": 0.0,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "88"
+            },
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "td5_carrier_mismatch",
+              "segment": "TD5",
+              "line_number": 9,
+              "original": "FXFW",
+              "mutated": "CNWY"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "delete",
+              "segment": "MAN",
+              "line_number": 16,
+              "original": "MAN*GM*1J000123456789012345~",
+              "mutated": "<DELETED>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_02",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.19,
+          "inference_latency_ms": 0.0,
+          "injected_bugs": [
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "cum_qty_drift",
+              "segment": "SN1",
+              "field": "SN102",
+              "line_number": 21,
+              "original": "100",
+              "mutated": "90"
+            },
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "88"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "delete",
+              "segment": "MAN",
+              "line_number": 16,
+              "original": "MAN*GM*1J000123456789012345~",
+              "mutated": "<DELETED>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP99999*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-948201-B~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-887766~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_03",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.59,
+          "inference_latency_ms": 0.0,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 24,
+              "original": "6",
+              "mutated": "88"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "delete",
+              "segment": "MAN",
+              "line_number": 25,
+              "original": "MAN*GM*3S000123456789000002~",
+              "mutated": "<DELETED>"
+            },
+            {
+              "type": "se01_segment_count_drift",
+              "code": "b",
+              "segment": "SE",
+              "line_number": 28,
+              "original": "26",
+              "mutated": "23",
+              "delta": -3
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP20400*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*3000*LB~\nTD1*PLT90*2~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-204001~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554499~\nHL*3*2*T~\nMAN*GM*1J000123456789000001~\nHL*4*3*P~\nMAN*GM*3S000123456789000001~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**50*EA~\nHL*6*2*T~\nMAN*GM*1J000123456789000002~\nHL*7*6*P~\nMAN*GM*3S000123456789000002~\nHL*8*7*I~\nLIN**BP*W300-84920-BB~\nSN1**50*EA~\nSE*27*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_04",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.272,
+          "inference_latency_ms": 0.0,
+          "injected_bugs": [
+            {
+              "type": "lin02_qualifier_or_missing_part",
+              "code": "d",
+              "mode": "missing_part",
+              "segment": "LIN",
+              "line_number": 20,
+              "original": "LIN**BP*W300-84920-AA~",
+              "mutated": "LIN03=<EMPTY>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_05",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.239,
+          "inference_latency_ms": 0.0,
+          "injected_bugs": [
+            {
+              "type": "se01_segment_count_drift",
+              "code": "b",
+              "segment": "SE",
+              "line_number": 22,
+              "original": "20",
+              "mutated": "17",
+              "delta": -3
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP99999*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-948201-B~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-887766~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_06",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.196,
+          "inference_latency_ms": 0.0,
+          "injected_bugs": [
+            {
+              "type": "lin02_qualifier_or_missing_part",
+              "code": "d",
+              "mode": "missing_part",
+              "segment": "LIN",
+              "line_number": 20,
+              "original": "LIN**BP*W300-84920-AA~",
+              "mutated": "LIN03=<EMPTY>"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP20400*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*3000*LB~\nTD1*PLT90*2~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-204001~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554499~\nHL*3*2*T~\nMAN*GM*1J000123456789000001~\nHL*4*3*P~\nMAN*GM*3S000123456789000001~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**50*EA~\nHL*6*2*T~\nMAN*GM*1J000123456789000002~\nHL*7*6*P~\nMAN*GM*3S000123456789000002~\nHL*8*7*I~\nLIN**BP*W300-84920-BB~\nSN1**50*EA~\nSE*27*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_07",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.323,
+          "inference_latency_ms": 0.0,
+          "injected_bugs": [
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "td5_carrier_mismatch",
+              "segment": "TD5",
+              "line_number": 9,
+              "original": "FXFW",
+              "mutated": "99XX"
+            },
+            {
+              "type": "missing_or_truncated_serial",
+              "code": "c",
+              "mode": "empty",
+              "segment": "MAN",
+              "line_number": 16,
+              "original": "MAN*GM*1J000123456789012345~",
+              "mutated": ""
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_08",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.28,
+          "inference_latency_ms": 0.0,
+          "injected_bugs": [
+            {
+              "type": "td5_carrier_or_cum_drift",
+              "code": "e",
+              "mode": "cum_qty_drift",
+              "segment": "SN1",
+              "field": "SN102",
+              "line_number": 21,
+              "original": "100",
+              "mutated": "110"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP99999*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-948201-B~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-887766~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_09",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.32,
+          "inference_latency_ms": 0.0,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "88"
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP20400*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*3000*LB~\nTD1*PLT90*2~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-204001~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554499~\nHL*3*2*T~\nMAN*GM*1J000123456789000001~\nHL*4*3*P~\nMAN*GM*3S000123456789000001~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**50*EA~\nHL*6*2*T~\nMAN*GM*1J000123456789000002~\nHL*7*6*P~\nMAN*GM*3S000123456789000002~\nHL*8*7*I~\nLIN**BP*W300-84920-BB~\nSN1**50*EA~\nSE*27*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        },
+        {
+          "case_id": "case_10",
+          "passed": true,
+          "syntax_errors": [],
+          "cheat_errors": [],
+          "grader_latency_ms": 0.242,
+          "inference_latency_ms": 0.0,
+          "injected_bugs": [
+            {
+              "type": "orphaned_hl_parent_id",
+              "code": "a",
+              "segment": "HL",
+              "level": "P",
+              "line_number": 17,
+              "original": "3",
+              "mutated": "123"
+            },
+            {
+              "type": "se01_segment_count_drift",
+              "code": "b",
+              "segment": "SE",
+              "line_number": 22,
+              "original": "20",
+              "mutated": "23",
+              "delta": 3
+            }
+          ],
+          "candidate_edi": "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~\nGS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~\nST*856*0001~\nBSN*00*SHIP12345*20261119*1400~\nDTM*011*20261119*1400~\nHL*1**S~\nMEA*PD*G*1500*LB~\nTD1*PLT90*1~\nTD5*B*02*FXFW*M~\nREF*BM*BOL-987654~\nN1*ST*FORD DEARBORN TRUCK*92*00123~\nN1*SF*SUPPLIER DETROIT PLANT*92*99887~\nHL*2*1*O~\nPRF*PO-554433~\nHL*3*2*T~\nMAN*GM*1J000123456789012345~\nHL*4*3*P~\nMAN*GM*3S000123456789012345~\nHL*5*4*I~\nLIN**BP*W300-84920-AA~\nSN1**100*EA~\nSE*20*0001~\nGE*1*1~\nIEA*1*000000001~",
+          "error": null
+        }
+      ]
+    }
+  ]
+}
