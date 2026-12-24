@@ -50,6 +50,30 @@ jobs:
             autobridge/desktop.py
           Pop-Location
 
+      - name: Authenticode Sign (Azure Artifact Signing + RFC 3161 SHA-256)
+        if: env.AZURE_SIGN_ENABLED == 'true'
+        shell: pwsh
+        env:
+          AZURE_SIGN_ENABLED: ${{ secrets.AZURE_CLIENT_ID != '' && 'true' || 'false' }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          nuget install Microsoft.Trusted.Signing.Client -Version 1.0.70 -OutputDirectory "$PWD\signing"
+          $dlib = (Get-ChildItem "$PWD\signing" -Recurse -Filter "Azure.CodeSigning.Dlib.dll" | Where-Object { $_.FullName -match 'x64' } | Select-Object -First 1).FullName
+          $meta = @{
+            Endpoint = "https://eus.codesigning.azure.net"
+            CodeSigningAccountName = "${{ secrets.AZURE_SIGN_ACCOUNT }}"
+            CertificateProfileName = "${{ secrets.AZURE_SIGN_PROFILE }}"
+          } | ConvertTo-Json
+          $meta | Set-Content "$PWD\signing\metadata.json" -Encoding utf8
+          $signtool = (Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Recurse -Filter "signtool.exe" | Where-Object { $_.FullName -match 'x64' } | Sort-Object FullName -Descending | Select-Object -First 1).FullName
+          & $signtool sign /v /fd SHA256 /tr "http://timestamp.acs.microsoft.com" /td SHA256 `
+            /dlib $dlib /dmdf "$PWD\signing\metadata.json" `
+            ./dist/AutoBridgeLabs.exe
+          if ($LASTEXITCODE -ne 0) { throw "signtool failed with exit code $LASTEXITCODE" }
+          & $signtool verify /pa /v ./dist/AutoBridgeLabs.exe
+
       - name: Verify License Lock & Offline Binary Behavior
         shell: pwsh
         run: |

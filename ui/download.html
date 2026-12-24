@@ -25,7 +25,7 @@
     </div>
   </header>
 
-  <main class="wrap-md" style="padding-top: 48px; padding-bottom: 64px;" class="stack-lg">
+  <main class="wrap-md stack-lg" style="padding-top: 48px; padding-bottom: 64px;">
     <section class="stack-sm">
       <span class="badge badge-sage">STANDALONE WINDOWS INSTALLER &bull; ZERO PYTHON REQUIRED</span>
       <h1 style="margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; color: #ffffff;">
@@ -36,38 +36,61 @@
       </p>
     </section>
 
-    <section class="card card-pad stack-md" style="margin-top: 24px;">
-      <div class="row-between divider-b" style="padding-bottom: 18px;">
+    <!-- PRIMARY CTA: ZERO-UPLOAD BROWSER X-RAY -->
+    <section class="card card-pad stack-sm" style="margin-top: 20px; border-color: rgba(16, 185, 129, 0.35);">
+      <div class="row-between" style="gap: 16px; flex-wrap: wrap;">
+        <div class="stack-xs" style="max-width: 560px;">
+          <span class="badge badge-sage">RECOMMENDED &bull; ZERO DOWNLOAD &bull; ZERO LOGIN</span>
+          <h2 style="margin: 0; font-size: 20px; color: #ffffff;">Try the Browser X-Ray First</h2>
+          <p class="muted" style="margin: 0; font-size: 13px;">
+            Inspect the preloaded Ford 856 sample locally inside your browser (~0.3 ms average grader latency on our 10-case public benchmark). Files never leave your device.
+          </p>
+        </div>
+        <a href="xray.html" class="btn btn-primary btn-lg">Open Browser X-Ray &rarr;</a>
+      </div>
+    </section>
+
+    <section class="card card-pad stack-md" style="margin-top: 12px;">
+      <div class="row-between divider-b" style="padding-bottom: 18px; gap: 16px; flex-wrap: wrap;">
         <div class="stack-xs">
           <div class="row">
             <span class="badge">Windows 10 / 11 x64</span>
             <span class="badge badge-sage">Zero Billing Pages Inside</span>
           </div>
-          <h2 class="mono" style="margin: 0; font-size: 20px; color: #ffffff;">AutoBridgeLabs.exe</h2>
+          <h2 class="mono" style="margin: 0; font-size: 20px; color: #ffffff;">AutoBridgeLabs.exe <span class="muted" style="font-size: 14px;">(v2.0.3)</span></h2>
           <p class="muted" style="margin: 0; font-size: 13px;">
             Installs to <code class="mono text-white">%LocalAppData%\AutoBridgeLabs</code> with a Desktop shortcut.
           </p>
         </div>
 
-        <div class="row">
+        <div class="row" style="flex-wrap: wrap; gap: 10px;">
           <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe"
-             class="btn btn-primary btn-lg">
+             class="btn btn-secondary btn-lg">
             Download AutoBridgeLabs.exe
           </a>
+          <a href="https://www.virustotal.com/gui/file/5d655be3ae8155fb92a291a2dcd7811f213710d7dee7bcea669b580737f053d1"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn-ghost">
+            VirusTotal Scan &nearr;
+          </a>
           <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe.sha256"
-             class="btn btn-secondary">
-            SHA-256
+             class="btn btn-ghost">
+            .sha256 File
           </a>
         </div>
       </div>
 
+      <div class="card-inset stack-xs" style="padding: 12px 14px;">
+        <div class="mono muted" style="font-size: 11px;">SHA-256 CHECKSUM (v2.0.3 &bull; 15,268,522 bytes)</div>
+        <code class="mono text-white" style="font-size: 12px; word-break: break-all;">5d655be3ae8155fb92a291a2dcd7811f213710d7dee7bcea669b580737f053d1</code>
+      </div>
+
       <div class="grid-2">
         <div class="card-inset stack-xs" style="padding: 16px;">
-          <div class="mono text-sage" style="font-size: 11px;">FIRST-TIME WINDOWS DOWNLOAD PROMPT</div>
+          <div class="mono text-sage" style="font-size: 11px;">WHY WINDOWS SMARTSCREEN MAY PROMPT</div>
           <div class="muted" style="font-size: 13px;">
-            1. In Edge or Chrome: click <strong class="text-white">... &rarr; Keep &rarr; Show more &rarr; Keep anyway</strong>.<br />
-            2. Click <strong class="text-white">Open file</strong>.<br />
-            3. If SmartScreen prompts: click <strong class="text-white">More info &rarr; Run anyway</strong>.
+            <code class="mono text-white">v2.0.3</code> is an unsigned PyInstaller Windows bundle with low download volume while Authenticode code-signing is being finalized. Verify the SHA-256 checksum above and VirusTotal link before running.<br />
+            In Edge/SmartScreen: <strong class="text-white">Keep anyway</strong> &rarr; <strong class="text-white">More info &rarr; Run anyway</strong>.
           </div>
         </div>
         <div class="card-inset stack-xs" style="padding: 16px;">
