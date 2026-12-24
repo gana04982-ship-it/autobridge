@@ -25,7 +25,7 @@ Automotive parts manufacturers (Tier-1 and Tier-2 suppliers) operate on razor-th
 When an 18-wheeler truck arrives at an OEM assembly plant (e.g. Ford Dearborn, GM Arlington, Stellantis SHAP):
 * Automated overhead dock scanners read pallet 2D DataMatrix barcodes and compare them against the received EDI 856 stream.
 * If a single qualifier is mismatched (e.g. `LIN02` is `ZZ` instead of `BP`), if the pallet packaging count in `TD102` drifts from actual tare loops, if Bill of Lading (`REF*BM`) is missing, or if timestamps are inverted:
-* **The OEM automated receiving system rejects the delivery and levies a $5,000 to $15,000 chargeback fine per incident**, deducting it directly from the supplier's payment invoice.
+* **The OEM automated receiving system can reject the ASN or flag a discrepancy**, risking manual receiving holds, compliance chargebacks, and delayed trucks.
 
 Legacy EDI Value-Added Networks (VANs) like SPS Commerce and OpenText act as passive post offices: they disclaim all chargeback liability and transmit invalid files without semantic inspection.
 

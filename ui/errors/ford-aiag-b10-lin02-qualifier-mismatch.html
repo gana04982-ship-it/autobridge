@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fix EDI 856 LIN02 Qualifier Mismatch (BP vs VP/ZZ) — AutoBridge Automotive Diagnostics</title>
-  <meta name="description" content="How to diagnose and fix LIN02 Qualifier Mismatch (BP vs VP/ZZ) for Ford AIAG B-10 / GM 1724. Avoid $5,000 – $15,000 dock chargeback using AutoBridge 0.2ms offline pre-flight ASN validation." />
+  <meta name="description" content="How to diagnose and fix LIN02 Qualifier Mismatch (BP vs VP/ZZ) for Ford AIAG B-10 / GM 1724. Reduce manual receiving holds, compliance chargebacks, and delayed trucks with deterministic AST validation (~0.3 ms average grader latency on our 10-case public benchmark).2ms offline pre-flight ASN validation." />
   <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/errors/ford-aiag-b10-lin02-qualifier-mismatch.html" />
   <link rel="icon" type="image/png" href="../logo_icon.png">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -44,7 +44,7 @@
     <div class="space-y-3">
       <div class="flex items-center gap-2 font-mono text-xs">
         <span class="px-2.5 py-0.5 rounded bg-crimson/20 text-crimson font-bold">Ford AIAG B-10 / GM 1724</span>
-        <span class="text-muted">Exposure: $5,000 – $15,000 dock chargeback</span>
+        <span class="text-muted">Impact: manual receiving holds, compliance chargebacks, delayed trucks</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">LIN02 Qualifier Mismatch (BP vs VP/ZZ)</h1>
       <p class="text-sm sm:text-base text-muted leading-relaxed">Overhead receiving dock barcode scan expects Buyer Part Number (`BP`), but ERP exported `VP` (Vendor Part) or `ZZ`.</p>

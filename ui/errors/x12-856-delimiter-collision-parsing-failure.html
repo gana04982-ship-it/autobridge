@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fix EDI 856 Unescaped Delimiter Collisions in NTE / REF Notes — AutoBridge Automotive Diagnostics</title>
-  <meta name="description" content="How to diagnose and fix Unescaped Delimiter Collisions in NTE / REF Notes for All Automotive OEMs. Avoid $5,000 – $8,500 parser crash turn-away using AutoBridge 0.2ms offline pre-flight ASN validation." />
+  <meta name="description" content="How to diagnose and fix Unescaped Delimiter Collisions in NTE / REF Notes for All Automotive OEMs. Reduce manual receiving holds, compliance chargebacks, and delayed trucks with deterministic AST validation (~0.3 ms average grader latency on our 10-case public benchmark).2ms offline pre-flight ASN validation." />
   <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/errors/x12-856-delimiter-collision-parsing-failure.html" />
   <link rel="icon" type="image/png" href="../logo_icon.png">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -44,7 +44,7 @@
     <div class="space-y-3">
       <div class="flex items-center gap-2 font-mono text-xs">
         <span class="px-2.5 py-0.5 rounded bg-crimson/20 text-crimson font-bold">All Automotive OEMs</span>
-        <span class="text-muted">Exposure: $5,000 – $8,500 parser crash turn-away</span>
+        <span class="text-muted">Impact: manual receiving holds, compliance chargebacks, delayed trucks</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Unescaped Delimiter Collisions in NTE / REF Notes</h1>
       <p class="text-sm sm:text-base text-muted leading-relaxed">Free-text shipping notes or supplier names contain `*` or `~`, prematurely terminating segments and corrupting OEM parser trees.</p>

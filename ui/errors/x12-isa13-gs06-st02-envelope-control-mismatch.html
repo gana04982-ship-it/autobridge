@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fix EDI 856 ISA13 / IEA02 & GS06 / GE02 Envelope Control Mismatch — AutoBridge Automotive Diagnostics</title>
-  <meta name="description" content="How to diagnose and fix ISA13 / IEA02 & GS06 / GE02 Envelope Control Mismatch for All OEMs & AS2 Gateways. Avoid $10,000 expedite penalty (entire batch rejected) using AutoBridge 0.2ms offline pre-flight ASN validation." />
+  <meta name="description" content="How to diagnose and fix ISA13 / IEA02 & GS06 / GE02 Envelope Control Mismatch for All OEMs & AS2 Gateways. Reduce manual receiving holds, compliance chargebacks, and delayed trucks with deterministic AST validation (~0.3 ms average grader latency on our 10-case public benchmark).2ms offline pre-flight ASN validation." />
   <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/errors/x12-isa13-gs06-st02-envelope-control-mismatch.html" />
   <link rel="icon" type="image/png" href="../logo_icon.png">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -44,7 +44,7 @@
     <div class="space-y-3">
       <div class="flex items-center gap-2 font-mono text-xs">
         <span class="px-2.5 py-0.5 rounded bg-crimson/20 text-crimson font-bold">All OEMs & AS2 Gateways</span>
-        <span class="text-muted">Exposure: $10,000 expedite penalty (entire batch rejected)</span>
+        <span class="text-muted">Impact: manual receiving holds, compliance chargebacks, delayed trucks</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">ISA13 / IEA02 & GS06 / GE02 Envelope Control Mismatch</h1>
       <p class="text-sm sm:text-base text-muted leading-relaxed">Control numbers in `ISA13` vs `IEA02`, `GS06` vs `GE02`, or `ST02` vs `SE02` diverge, causing OEM translators to drop the entire transmission.</p>
