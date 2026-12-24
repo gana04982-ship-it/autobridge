@@ -4,59 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Billing &amp; Licenses — AutoBridge Labs</title>
-  <link rel="icon" type="image/png" href="logo_icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="view.js"></script>
 </head>
-<body>
+<body class="page-pricing">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar no-print">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html" aria-current="page">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
+  </div>
+</header>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="index.html" class="brand">
-        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
-        <span class="badge">Billing</span>
-      </a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="inspector.html?mode=online">Try Online</a>
-        <a href="download.html" class="nav-hide-mobile">Offline .EXE</a>
-        <a href="security.html" class="nav-hide-mobile">About</a>
-        <a href="activate.html">Retrieve Key</a>
-      </nav>
+<main id="main" class="wrap public-page">
+  <div class="row-between purchase">
+    <div><span class="eyebrow">Desktop plans</span><h1>Windows licensing</h1>
+      <p class="lead">Choose your workstation setup. Pay on one device and activate on the plant PC.</p>
     </div>
-  </header>
-
-  <main class="wrap" style="padding-top: 48px; padding-bottom: 64px;">
-    <div style="max-width: 680px; margin: 0 auto 36px; text-align: center;" class="stack-sm">
-      <span class="badge badge-sage">ONE-TIME KEY &bull; HOME-DEVICE ED25519 LOCK</span>
-      <h1 style="margin: 0; font-size: clamp(26px, 4vw, 40px); letter-spacing: -0.03em; color: #ffffff;">
-        Offline Desktop Licensing
-      </h1>
-      <p class="muted" style="margin: 0;">
-        Online testing allows 3 EDI files and 3 certificates per IP. Paid plans issue a one-time encrypted key (<code class="mono text-white">ABL1-...</code>) that binds <code class="mono text-white">AutoBridgeLabs.exe</code> permanently to your workstation until expiry.
-      </p>
-
-      <div style="padding-top: 8px;">
-        <div class="seg-group" role="group" aria-label="Billing Cycle">
-          <button id="billingMonthly" type="button" class="seg-btn active">Monthly</button>
-          <button id="billingAnnual" type="button" class="seg-btn">Annual (Save 5%)</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid-3">
-      <section class="card card-pad stack-md" style="display: flex; flex-direction: column; justify-content: space-between;">
+    <div><div class="seg-group" role="group" aria-label="Billing cycle">
+      <button type="button" id="billingMonthly" class="seg-btn active">Monthly</button>
+      <button type="button" id="billingAnnual" class="seg-btn">Annual</button>
+    </div><p><a href="activate.html">Already paid? Retrieve your key</a></p></div>
+  </div>
+  <div class="plans">
+      <section class="card card-pad stack-md">
         <div class="stack-sm">
           <div class="row-between">
-            <h2 style="margin: 0; font-size: 17px; color: #ffffff;">Plant Pilot</h2>
-            <span class="badge">1 Home PC</span>
+            <h2>Plant Pilot</h2>
+            <span class="badge">1 workstation</span>
           </div>
-          <p class="muted" style="margin: 0; font-size: 13px;">Single stamping, machining, or assembly facility shipping to 1–2 OEM docks.</p>
-          <div class="divider-t divider-b" style="padding: 14px 0;">
-            <span class="mono text-white price-amount" data-monthly="199" data-annual="189" style="font-size: 32px; font-weight: 700;">$199</span>
-            <span class="mono muted price-period" style="font-size: 12px;">/ month</span>
-            <div class="muted billing-note" style="font-size: 11px; margin-top: 4px;">Billed monthly &bull; Unlimited offline audits</div>
+          <p class="muted">Single stamping, machining, or assembly facility shipping to 1–2 OEM docks.</p>
+          <div class="divider-t divider-b">
+            <span class="mono text-white price-amount" data-monthly="199" data-annual="189">$199</span>
+            <span class="mono muted price-period">/ month</span>
+            <div class="muted billing-note">Billed monthly &bull; Unlimited offline audits</div>
           </div>
-          <ul class="stack-xs muted" style="margin: 0; padding-left: 18px; font-size: 13px;">
+          <ul class="stack-xs muted">
             <li>Unlimited offline EDI 856 audits &amp; auto-repairs</li>
             <li>Ford AIAG B-10, GM 1724 &amp; Stellantis rules</li>
             <li>Printable Driver BOL Clearance Certificates</li>
@@ -64,47 +49,47 @@
           </ul>
         </div>
         <button type="button" class="checkout-btn btn btn-secondary btn-block" data-tier="starter">
-          Select Plant Pilot
+          Choose Plant Pilot
         </button>
       </section>
 
-      <section class="card card-pad stack-md" style="border-color: var(--sage-border); display: flex; flex-direction: column; justify-content: space-between;">
+      <section class="card card-pad stack-md">
         <div class="stack-sm">
           <div class="row-between">
-            <h2 style="margin: 0; font-size: 17px; color: #ffffff;">Production Firewall</h2>
-            <span class="badge badge-sage">Recommended</span>
+            <h2>Production Firewall</h2>
+            <span class="badge badge-sage">Automation</span>
           </div>
-          <p class="muted" style="margin: 0; font-size: 13px;">Active Tier-1 / Tier-2 shipping operations running folder-watcher automation.</p>
-          <div class="divider-t divider-b" style="padding: 14px 0;">
-            <span class="mono text-white price-amount" data-monthly="499" data-annual="474" style="font-size: 32px; font-weight: 700;">$499</span>
-            <span class="mono muted price-period" style="font-size: 12px;">/ month</span>
-            <div class="muted billing-note" style="font-size: 11px; margin-top: 4px;">Billed monthly &bull; Includes ERP spool watcher</div>
+          <p class="muted">Active Tier-1 / Tier-2 shipping operations running folder-watcher automation.</p>
+          <div class="divider-t divider-b">
+            <span class="mono text-white price-amount" data-monthly="499" data-annual="474">$499</span>
+            <span class="mono muted price-period">/ month</span>
+            <div class="muted billing-note">Billed monthly &bull; Includes ERP spool watcher</div>
           </div>
-          <ul class="stack-xs muted" style="margin: 0; padding-left: 18px; font-size: 13px;">
+          <ul class="stack-xs muted">
             <li>Everything in Plant Pilot</li>
             <li>Headless ERP spool <code class="mono text-white">watch</code> quarantine daemon</li>
             <li>Batch forensic risk auditor (<code class="mono text-white">forensic-audit</code>)</li>
             <li>Priority 4-hour engineering support</li>
           </ul>
         </div>
-        <button type="button" class="checkout-btn btn btn-primary btn-block" data-tier="pro">
-          Select Production Firewall
+        <button type="button" class="checkout-btn btn btn-secondary btn-block" data-tier="pro">
+          Choose Production Firewall
         </button>
       </section>
 
-      <section class="card card-pad stack-md" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <section class="card card-pad stack-md">
         <div class="stack-sm">
           <div class="row-between">
-            <h2 style="margin: 0; font-size: 17px; color: #ffffff;">Enterprise Fleet</h2>
+            <h2>Enterprise Fleet</h2>
             <span class="badge">Multi-Plant</span>
           </div>
-          <p class="muted" style="margin: 0; font-size: 13px;">Multiple factories, custom OEM partner maps, and Net-30 PO invoicing.</p>
-          <div class="divider-t divider-b" style="padding: 14px 0;">
-            <span class="mono text-white price-amount" data-monthly="1499" data-annual="1424" style="font-size: 32px; font-weight: 700;">$1,499</span>
-            <span class="mono muted price-period" style="font-size: 12px;">/ month</span>
-            <div class="muted billing-note" style="font-size: 11px; margin-top: 4px;">Billed monthly &bull; Dedicated keys per plant PC</div>
+          <p class="muted">Multiple factories, custom OEM partner maps, and Net-30 PO invoicing.</p>
+          <div class="divider-t divider-b">
+            <span class="mono text-white price-amount" data-monthly="1499" data-annual="1424">$1,499</span>
+            <span class="mono muted price-period">/ month</span>
+            <div class="muted billing-note">Billed monthly &bull; Dedicated keys per plant PC</div>
           </div>
-          <ul class="stack-xs muted" style="margin: 0; padding-left: 18px; font-size: 13px;">
+          <ul class="stack-xs muted">
             <li>Separate 1-time activation keys for fleet workstations</li>
             <li>Custom trading-partner EDI validation profiles</li>
             <li>ACH / Wire / Net-30 Purchase Order billing</li>
@@ -112,86 +97,71 @@
           </ul>
         </div>
         <button type="button" class="checkout-btn btn btn-secondary btn-block" data-tier="enterprise">
-          Select Enterprise Fleet
+          Choose Enterprise Fleet
         </button>
       </section>
     </div>
 
-    <section class="wrap-md card card-pad stack-md" style="margin-top: 40px;">
-      <h2 style="margin: 0; font-size: 18px; color: #ffffff;">How Cross-Device Billing &amp; Home Locking Works</h2>
-      <div class="stack-sm muted" style="font-size: 13px;">
-        <div>
-          <strong class="text-white">1. Pay from mobile, tablet, or desktop:</strong>
-          Once Dodo Payments checkout finishes, our activation portal generates one private encrypted key (<code class="mono text-white">ABL1-...</code>) with a one-click Copy button.
-        </div>
-        <div>
-          <strong class="text-white">2. One-time hardware bind on your plant PC:</strong>
-          Paste that key once inside <code class="mono text-white">AutoBridgeLabs.exe</code>. The key marks itself spent on the first activation so it cannot be reused on another computer, and stores an Ed25519-signed license bound to your Windows <code class="mono text-white">MachineGuid</code>.
-        </div>
-        <div>
-          <strong class="text-white">3. Pure offline execution forever until expiry:</strong>
-          Billing screens are stripped from <code class="mono text-white">AutoBridgeLabs.exe</code>. After activation, your workstation requires zero internet connection to validate, repair, or print Driver BOL Certificates.
-        </div>
-      </div>
-    </section>
-  </main>
 
-  <div id="checkoutModal" class="modal-backdrop hidden">
-    <div class="card card-pad stack-md" style="width: 100%; max-width: 480px; position: relative;">
-      <button id="closeModalBtn" type="button" class="btn btn-ghost btn-sm mono" style="position: absolute; top: 16px; right: 16px;">Close</button>
+  <section class="support"><h2>After purchase</h2><ol class="steps">
+    <li>Use your payment receipt to <a href="activate.html">retrieve your key</a>.</li>
+    <li><a href="download.html">Install the workstation</a> on the intended plant PC.</li>
+    <li>Activate once on that computer. Local checks run offline for the license term.</li>
+  </ol></section>
+</main>
+<div id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalPlanTitle" class="modal-backdrop hidden">
+    <div class="card card-pad stack-md">
+      <button id="closeModalBtn" type="button" class="btn btn-ghost btn-sm mono">Close</button>
       <div class="stack-xs">
         <span class="badge badge-sage" id="modalTierBadge">Selected Plan</span>
-        <h3 style="margin: 0; font-size: 18px; color: #ffffff;" id="modalPlanTitle">Complete Subscription</h3>
-        <p class="muted" style="margin: 0; font-size: 12px;">You will receive your one-time encrypted activation key immediately after Dodo Payments checkout.</p>
+        <h3 id="modalPlanTitle">Complete Subscription</h3>
+        <p class="muted">Review the total and plant details. If direct checkout is unavailable, you can request an invoice by email.</p>
       </div>
 
-      <div class="card-inset stack-xs mono" style="padding: 12px; font-size: 12px;">
+      <div class="card-inset stack-xs mono">
         <div class="row-between"><span class="muted">Plan</span><span class="text-white" id="modalProductSummary">Production Firewall</span></div>
         <div class="row-between"><span class="muted">Billing Cycle</span><span class="text-white" id="modalCycleSummary">Monthly</span></div>
-        <div class="row-between divider-t" style="padding-top: 8px; margin-top: 8px;"><span class="text-white">Total Due</span><span class="text-sage" id="modalTotalDue">$499.00</span></div>
+        <div class="row-between divider-t"><span class="text-white">Total Due</span><span class="text-sage" id="modalTotalDue">$499.00</span></div>
       </div>
 
       <form id="checkoutForm" class="stack-sm">
         <div>
           <label class="field-label" for="custCompany">Company / Plant Name</label>
-          <input id="custCompany" type="text" required placeholder="e.g. Acme Stamping Plant 2" class="input" />
+          <input id="custCompany" autocomplete="organization" type="text" required placeholder="e.g. Acme Stamping Plant 2" class="input" />
         </div>
         <div class="grid-2">
           <div>
             <label class="field-label" for="custDuns">Plant DUNS</label>
-            <input id="custDuns" type="text" required placeholder="e.g. 001234567" class="input mono" />
+            <input id="custDuns" inputmode="numeric" type="text" required placeholder="e.g. 001234567" class="input mono" />
           </div>
           <div>
             <label class="field-label" for="custEmail">Work Email</label>
-            <input id="custEmail" type="email" required placeholder="edi@plant.com" class="input" />
+            <input id="custEmail" autocomplete="email" type="email" required placeholder="edi@plant.com" class="input" />
           </div>
         </div>
         <button type="submit" id="proceedCheckoutBtn" class="btn btn-primary btn-block">
-          Continue to Dodo Payments Checkout &rarr;
+          Continue with order &rarr;
         </button>
       </form>
 
-      <div id="invoiceFallbackBox" class="hidden card-inset stack-xs" style="padding: 12px; border-color: var(--sage-border); font-size: 12px;">
+      <div id="invoiceFallbackBox" class="hidden card-inset stack-xs">
         <div class="mono text-sage">DIRECT INVOICE / KEY ISSUANCE</div>
-        <p class="muted" style="margin: 0;">Card checkout links are finalizing approval. Send your pre-filled order request to receive your payment link and 1-time activation key within 15 minutes:</p>
-        <a id="directInvoiceLink" href="#" class="btn btn-sage btn-block">Email Order Request to ganesh@sarkaargroups.com &rarr;</a>
+        <p class="muted">Direct checkout is unavailable. The draft includes your company, plant DUNS, email, plan and amount. Review it before sending.</p>
+        <a id="directInvoiceLink" href="#" class="btn btn-sage btn-block">Open invoice request draft</a>
       </div>
     </div>
   </div>
 
-  <footer class="footer">
-    <div class="wrap row-between">
-      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
-      <div class="footer-links">
-        <a href="security.html">About &amp; Security</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-        <a href="activate.html">Retrieve Key</a>
-      </div>
-    </div>
-  </footer>
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="activate.html">Retrieve key</a></div>
+    <div class="footer-links"><a href="errors/index.html">Error guides</a><a href="guides/green-997-red-824-automotive-856.html">997 &amp; 824</a><a href="guides/ford-aiag-b10-label-serials-1j-5j-6j.html">Label serials</a><a href="guides/autobridge-public-benchmark.html">Benchmark</a><a href="comparisons.html">Comparison</a></div>
+    <div class="footer-links"><a href="security.html">About &amp; security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
 
-  <script>
+<script>
     const DODO_CHECKOUT_LINKS = {
       starter_monthly: "",
       starter_annual: "",

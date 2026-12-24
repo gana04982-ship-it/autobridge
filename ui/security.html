@@ -4,91 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About &amp; Security Architecture — AutoBridge Labs</title>
-  <link rel="icon" type="image/png" href="logo_icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="view.js"></script>
 </head>
-<body>
+<body class="page-security">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar no-print">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="security.html" aria-current="page">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
+  </div>
+</header>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="index.html" class="brand">
-        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
-        <span class="badge">Security</span>
-      </a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="pricing.html">Billing</a>
-        <a href="inspector.html">Open Studio</a>
-      </nav>
-    </div>
-  </header>
+<main id="main" class="wrap public-page">
+  <p class="eyebrow">About &amp; security</p><h1>Where your data goes</h1>
+  <p class="lead">AutoBridge checks advance ship notices for automotive suppliers. File checks, trial limits and purchases use different data.</p>
+  <nav class="scopes" aria-label="Processing mode"><a href="#scope-0">X-Ray</a><a href="#scope-1">Studio trial</a><a href="#scope-2">Billing</a><a href="#scope-3">Windows</a></nav><section class="boundary" id="scope-0">
+    <figure><figcaption>Browser</figcaption><strong>File or pasted text</strong>
+    <svg width="28" height="60" aria-hidden="true"><path d="M14 0v52m-7-7 7 7 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+    <span class="bracket">Local checker</span></figure>
+    <div><h2>X-Ray</h2><dl><dt>What crosses the network</dt><dd>Your browser loads the page and its assets. X-Ray processes the 856 in browser memory. Redacting a trace writes to your clipboard. Review an email draft before sending it.</dd><dt>What to check</dt><dd>The file is held in the open page. Downloads and clipboard copies are separate.</dd></dl></div>
+  </section><section class="boundary" id="scope-1">
+    <figure><figcaption>Browser</figcaption><strong>File or pasted text</strong>
+    <svg width="28" height="60" aria-hidden="true"><path d="M14 0v52m-7-7 7 7 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+    <span class="bracket">Studio checker</span></figure>
+    <div><h2>Studio trial</h2><dl><dt>What crosses the network</dt><dd>The online trial requests file and certificate allowances from the metering service. The network IP can be shared by several workstations.</dd><dt>What to check</dt><dd>Studio can retain a working copy in this tab’s session storage. The trial service separately tracks allowances.</dd></dl></div>
+  </section><section class="boundary" id="scope-2">
+    <figure><figcaption>Online</figcaption><strong>Order details</strong>
+    <svg width="28" height="60" aria-hidden="true"><path d="M14 0v52m-7-7 7 7 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+    <span class="bracket">Order or receipt service</span></figure>
+    <div><h2>Billing</h2><dl><dt>What crosses the network</dt><dd>Company, DUNS and email are used for the order. A manual request opens an email draft. Receipt lookup contacts the license service.</dd><dt>What to check</dt><dd>Keep receipts and keys private. Ask about retention before submitting an order if your organization requires it.</dd></dl></div>
+  </section><section class="boundary" id="scope-3">
+    <figure><figcaption>Workstation</figcaption><strong>Plant file</strong>
+    <svg width="28" height="60" aria-hidden="true"><path d="M14 0v52m-7-7 7 7 7-7" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+    <span class="bracket">Local engine</span></figure>
+    <div><h2>Windows</h2><dl><dt>What crosses the network</dt><dd>Installation and activation are separate from local processing. The workstation communicates with its local service over loopback.</dd><dt>What to check</dt><dd>The license is bound to the workstation. Saved files and configured folders remain subject to plant policies.</dd></dl></div>
+  </section>
+  <section class="support"><div><h2>Vendor review</h2><p>Request product information or report a security issue. Omit license keys and shipment files.</p></div>
+  <div><a href="mailto:ganesh@sarkaargroups.com?subject=Vendor%20review">ganesh@sarkaargroups.com</a><br>
+  <a href="mailto:ganesh@sarkaargroups.com?subject=Security%20report">Report a security issue</a><br><a href="download.html#verify">Verify a Windows release</a></div></section>
+</main>
 
-  <main class="wrap-md" style="padding-top: 48px; padding-bottom: 64px;" class="stack-lg">
-    <section class="stack-sm divider-b" style="padding-bottom: 24px;">
-      <span class="badge badge-sage">ZERO CLOUD EDI UPLOADS &bull; ASYMMETRIC ED25519 LOCK</span>
-      <h1 style="margin: 0; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.03em; color: #ffffff;">
-        About AutoBridge Labs &amp; Security Architecture
-      </h1>
-      <p class="muted" style="margin: 0; font-size: 15px;">
-        Built for automotive Tier-1 and Tier-2 manufacturing plants where proprietary schedules, part numbers, and shipping manifests must never leave local plant endpoints.
-      </p>
-    </section>
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="inspector.html">Studio</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
 
-    <section class="grid-2" style="margin-top: 24px;">
-      <div class="card card-pad stack-xs">
-        <span class="mono text-sage" style="font-size: 11px;">01 / LOOPBACK DESKTOP</span>
-        <h2 style="margin: 0; font-size: 17px; color: #ffffff;">127.0.0.1 Air-Gapped Engine</h2>
-        <p class="muted" style="margin: 0; font-size: 13px;">
-          <code class="mono text-white">AutoBridgeLabs.exe</code> runs Python AST parsing, repair, and WebView2 UI strictly on <code class="mono text-white">127.0.0.1</code> inside your Windows workstation. Zero EDI payloads ever cross the network.
-        </p>
-      </div>
-
-      <div class="card card-pad stack-xs">
-        <span class="mono text-sage" style="font-size: 11px;">02 / CRYPTOGRAPHIC LICENSING</span>
-        <h2 style="margin: 0; font-size: 17px; color: #ffffff;">One-Time Key &rarr; Ed25519 Home Lock</h2>
-        <p class="muted" style="margin: 0; font-size: 13px;">
-          Activation consumes your one-time <code class="mono text-white">ABL1-...</code> token once and stores a pure-Python Ed25519-verified license bound to your PC&apos;s Windows <code class="mono text-white">MachineGuid</code>.
-        </p>
-      </div>
-
-      <div class="card card-pad stack-xs">
-        <span class="mono text-sage" style="font-size: 11px;">03 / RUNTIME INTEGRITY</span>
-        <h2 style="margin: 0; font-size: 17px; color: #ffffff;">Self-Sealed Binary Verification</h2>
-        <p class="muted" style="margin: 0; font-size: 13px;">
-          Critical license validation routines, public verification keys, and stripped UI assets carry SHA-256 commitments verified locally before processing shipment data.
-        </p>
-      </div>
-
-      <div class="card card-pad stack-xs">
-        <span class="mono text-sage" style="font-size: 11px;">04 / ZERO DATA RETENTION</span>
-        <h2 style="margin: 0; font-size: 17px; color: #ffffff;">Browser Trial Stays Local</h2>
-        <p class="muted" style="margin: 0; font-size: 13px;">
-          In online trial mode (3 files / 3 certificates per IP), our edge gatekeeper tracks only your IP allowance count — EDI contents remain strictly inside browser memory.
-        </p>
-      </div>
-    </section>
-
-    <section class="card card-pad stack-sm" style="margin-top: 24px;">
-      <h2 style="margin: 0; font-size: 17px; color: #ffffff;">Security Contact &amp; Compliance</h2>
-      <p class="muted" style="margin: 0; font-size: 13px;">
-        For vendor IT review, SHA-256 verification packets, or vulnerability reports, contact
-        <a href="mailto:ganesh@sarkaargroups.com" style="color: #ffffff; text-decoration: underline;">ganesh@sarkaargroups.com</a>.
-      </p>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap row-between">
-      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="pricing.html">Billing</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="edge_trial.js"></script>
+<script src="edge_trial.js"></script>
 </body>
 </html>

@@ -34,139 +34,102 @@
     }
   }
   </script>
-  <link rel="icon" type="image/png" href="logo_icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="view.js"></script>
 </head>
-<body>
+<body class="page-index">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar no-print">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
+  </div>
+</header>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="index.html" class="brand">
-        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
-        <span class="badge">X12-856</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="xray.html" class="text-white">Free 856 X-Ray</a>
-        <a href="security.html">About</a>
-        <a href="pricing.html">Billing</a>
-        <a href="privacy.html" class="nav-hide-mobile">Privacy Policy</a>
-        <a href="terms.html" class="nav-hide-mobile">Terms &amp; Conditions</a>
-      </nav>
+<main id="main" class="wrap home-main">
+  <section class="hero">
+    <div class="pitch">
+      <p class="eyebrow">ANSI X12 856 / Advance Ship Notice</p>
+      <h1>One ASN.<br>Two pallet counts.</h1>
+      <p class="lead">This file declares two pallets. Its shipment tree lists one. AutoBridge shows you where the counts disagree before you send the ASN.</p>
+      <div class="cta row"><a class="btn btn-primary btn-lg" href="xray.html">Check my 856 <span aria-hidden="true">→</span></a>
+      <a class="link" href="xray.html#ford-count">Open this example</a></div>
+      <p class="muted note">X-Ray runs in your browser. No sign-in required.</p>
     </div>
-  </header>
-
-  <main class="wrap" style="padding-top: 64px; padding-bottom: 72px;">
-    <section style="max-width: 760px; margin: 0 auto; text-align: center;" class="stack-md">
-      <div>
-        <span class="badge">ANSI X12 856 &bull; FORD AIAG B-10 &bull; GM 1724 &bull; STELLANTIS</span>
-      </div>
-
-      <h1 style="margin: 0; font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 700; color: #ffffff;">
-        Catch broken HL trees, missing required label serials, and SE01 drift before dispatch to avoid manual receiving holds, compliance chargebacks, and delayed trucks.
-      </h1>
-
-      <p class="muted" style="margin: 0 auto; max-width: 600px; font-size: 16px;">
-        Deterministic pre-flight AST validation and auto-repair for Advance Ship Notices. Install the air-gapped Windows desktop app for unlimited offline audits, or test 3 files online.
-      </p>
-
-      <div class="row" style="justify-content: center; padding-top: 10px;">
-        <a href="xray.html" class="btn btn-primary btn-lg">
-          <span>Launch Zero-Upload 856 X-Ray &rarr;</span>
-        </a>
-        <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe"
-           class="btn btn-secondary btn-lg">
-          <span>Download Offline App (.EXE)</span>
-        </a>
-      </div>
-
-      <p class="mono muted" style="margin: 0; font-size: 12px;">
-        After download, click <strong class="text-white">Open file</strong>
-        (Edge/Chrome: <span class="text-white">Keep &rarr; Keep anyway</span>; SmartScreen: <span class="text-white">More info &rarr; Run anyway</span>).
-        <a href="download.html" style="text-decoration: underline; color: #ffffff; margin-left: 6px;">Install guide &amp; SHA-256</a>
-      </p>
-    </section>
-
-    <section class="grid-2" style="margin-top: 56px;">
-      <div class="card card-pad stack-sm">
-        <div class="row-between">
-          <span class="badge badge-sage">OFFLINE WORKSTATION</span>
-          <span class="mono subtle" style="font-size: 11px;">127.0.0.1 LOOPBACK</span>
+    <fieldset class="proof">
+      <legend class="sr">Compare the two counts in the Ford sample</legend>
+      <input class="sr" type="radio" name="evidence" id="declared" checked>
+      <input class="sr" type="radio" name="evidence" id="listed">
+      <div class="plate">
+        <div class="plate-heading"><span>Ford sample</span>
+          <code class="declared">TD1*PLT90*<b class="bracket">2</b>~</code>
+          <code class="listed">HL*3*2*<b class="bracket">T</b>~</code>
         </div>
-        <h2 style="margin: 0; font-size: 18px; color: #ffffff;">AutoBridgeLabs.exe (Desktop App)</h2>
-        <p class="muted" style="margin: 0; font-size: 13px;">
-          Installs locally to your Desktop. Activate once with a one-time encrypted key from billing; after that, your plant processes unlimited EDI 856 files 100% offline with zero billing screens and zero cloud uploads.
-        </p>
-        <div class="card-inset mono" style="padding: 12px; font-size: 12px; color: var(--muted);">
-          1. Complete billing on any device (desktop or mobile) &rarr; copy 1-time <span class="text-white">ABL1-...</span> key<br />
-          2. Open <span class="text-white">AutoBridge Labs</span> on your plant PC &amp; paste key once<br />
-          3. Ed25519-signed license locks permanently to that Windows home PC until expiry
-        </div>
+        <p class="readout" aria-live="polite"><span class="declared">TD102 declares 2 pallets.</span><span class="listed">The tree contains 1 tare loop.</span></p>
+        <svg class="drawing" viewBox="0 0 612 306" aria-hidden="true" fill="none" stroke="currentColor">
+          <defs>
+            <pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(32)"><path d="M1 0V9" stroke="currentColor" opacity=".42"/></pattern>
+            <g id="box" stroke-linejoin="round" stroke-width="1.35">
+              <path fill="#2b5345" d="M0 0l49 21.5L0 43l-49-21.5z"/>
+              <path fill="#1a4737" d="M-49 21.5L0 43v47l-49-21.5z"/>
+              <path fill="#103b2d" d="M49 21.5L0 43v47l49-21.5z"/>
+              <path stroke-width=".85" opacity=".75" d="M-28 12l49 22v12l7-3V31l-49-22M-42 37l13 5.6m-13-2.1 9 4"/>
+            </g>
+            <g id="tier">
+              <use href="#box" x="0" y="-44"/>
+              <use href="#box" x="-50" y="-22"/><use href="#box" x="50" y="-22"/>
+              <use href="#box"/>
+            </g>
+            <g id="pallet" stroke-width="1.45">
+              <path d="M-112 177L0 128l112 49L0 226z" fill="url(#hatch)"/>
+              <path d="M-112 177L0 226l112-49v15L0 241l-112-49z" fill="#103b2d"/>
+              <g id="base">
+                <path d="M0 230l112-49M0 238l112-49M8 226v9m9-13v9m32-23v9m14-15v9m31-22v9m10-13v9" stroke-width="1"/>
+              </g>
+              <use href="#base" transform="scale(-1 1)"/>
+              <path d="M0 226v15"/>
+              <use href="#tier" y="130"/><use href="#tier" y="81"/>
+            </g>
+          </defs>
+          <g opacity=".6" stroke-width=".9"><path d="M30 178h552M166 22v230M446 22v230" stroke-dasharray="2 6"/></g>
+          <use href="#pallet" x="166"/>
+          <use class="declared" href="#pallet" x="446"/>
+          <path class="listed" d="M334 177l112-49 112 49-112 49z" fill="url(#hatch)" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <path stroke-width="2" d="M339 36h-19v206h19M553 36h19v206h-19"/>
+          <path opacity=".5" d="M158 257h16m264 0h16"/>
+        </svg>
+        <div class="footprints mono" aria-hidden="true"><span>01</span><span class="declared">02</span><span class="listed">No second tare</span></div>
       </div>
+      <div class="selectors">
+        <label for="declared"><span>Declared</span><b>2 pallets</b><code>TD102</code></label>
+        <label for="listed"><span>Listed in tree</span><b>1 pallet</b><code>HL03 = T</code></label>
+      </div>
+    </fieldset>
+  </section>
+  <div class="decision"><strong>Which count matches the load?</strong><span>Check the packing list before changing either value.</span></div>
+  <section class="options">
+    <div class="section-head"><h2>Choose how to check a file</h2><p>Start with X-Ray if you only need to inspect an 856.</p></div>
+    <div class="route"><h3>X-Ray</h3><p>Inspect your 856, follow the shipment tree and compare proposed repairs.</p><a href="xray.html">Open X-Ray</a></div>
+    <div class="route"><h3>Studio trial</h3><p>Check an automotive ASN and prepare a driver record. The trial counts files and certificates separately.</p><a href="inspector.html?mode=online">Try Studio</a></div>
+    <div class="route"><h3>Windows workstation</h3><p>Run licensed checks on the plant PC. Review installation requirements and the release checksum.</p><a href="download.html">See Windows setup</a></div>
+  </section>
+  <section class="support"><div><h2>Does the same error keep coming back?</h2><p>Trace it to the field your ERP exports. Review a redacted example before asking for help.</p></div>
+    <details><summary>How to prepare a trace</summary>
+      <p>Open a file in <a href="xray.html">X-Ray</a>. Choose the redaction tool. Check the text for remaining identifiers before you share it.</p>
+      <a href="mailto:ganesh@sarkaargroups.com?subject=Mapping%20help">ganesh@sarkaargroups.com</a>
+    </details>
+  </section>
+</main>
 
-      <div class="card card-pad stack-sm">
-        <div class="row-between">
-          <span class="badge">BROWSER PRE-FLIGHT TRIAL</span>
-          <span class="mono subtle" style="font-size: 11px;">IP ENFORCED (3 / 3)</span>
-        </div>
-        <h2 style="margin: 0; font-size: 18px; color: #ffffff;">Try Online Before Installing</h2>
-        <p class="muted" style="margin: 0; font-size: 13px;">
-          Inspect and auto-repair up to 3 ANSI X12 856 payloads and mint 3 printable Driver BOL Clearance Certificates directly in your browser. Quota is tracked by IP address with zero file payload retention.
-        </p>
-        <div style="padding-top: 8px;">
-          <a href="inspector.html?mode=online" class="btn btn-ghost btn-sm">Launch Online Inspector &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="card" style="margin-top: 24px; overflow: hidden;">
-      <div class="divider-b" style="padding: 16px 20px;">
-        <span class="mono muted" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">
-          Exact OEM Failure Modes Caught in 0.2ms
-        </span>
-      </div>
-      <div style="overflow-x: auto;">
-        <table class="spec-table">
-          <thead>
-            <tr>
-              <th>Rule</th>
-              <th>Failure Trigger</th>
-              <th>Deterministic Auto-Repair</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="mono text-white">AIAG B-10 §3.4</td>
-              <td class="muted">Orphaned <code class="mono text-white">HL02</code> parent pointer after manual pallet consolidation</td>
-              <td class="mono text-sage">Re-links pack/item loop cleanly to valid Order/Tare parent</td>
-            </tr>
-            <tr>
-              <td class="mono text-white">GM 1724 SE01</td>
-              <td class="muted">Trailer segment count mismatch (<code class="mono text-white">SE01</code> drift) or non-AIAG container code</td>
-              <td class="mono text-sage">Recomputes exact ST-to-SE count &amp; normalizes <code class="mono text-white">TD101</code></td>
-            </tr>
-            <tr>
-              <td class="mono text-white">DTM Chronology &amp; BOL</td>
-              <td class="muted">Arrival date (<code class="mono text-white">DTM*017</code>) earlier than ship date (<code class="mono text-white">DTM*011</code>) or missing BOL</td>
-              <td class="mono text-sage">Repairs timeline invariant &amp; seals manifest with SHA-256</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap row-between">
-      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
-      <div class="footer-links">
-        <a href="security.html">About &amp; Security</a>
-        <a href="pricing.html">Billing</a>
-        <a href="download.html">Offline .EXE</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-      </div>
-    </div>
-  </footer>
-
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="activate.html">Retrieve key</a></div>
+    <div class="footer-links"><a href="errors/index.html">Error guides</a><a href="guides/green-997-red-824-automotive-856.html">997 &amp; 824</a><a href="guides/ford-aiag-b10-label-serials-1j-5j-6j.html">Label serials</a><a href="guides/autobridge-public-benchmark.html">Benchmark</a><a href="comparisons.html">Comparison</a></div>
+    <div class="footer-links"><a href="security.html">About &amp; security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
 </body>
 </html>

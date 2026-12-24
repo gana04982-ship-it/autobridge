@@ -6,8 +6,6 @@
   <title>AutoBridge Labs — Zero-Upload ANSI X12 856 Browser X-Ray</title>
   <meta name="description" content="Free client-side ANSI X12 856 ASN X-Ray, HL hierarchy tree visualizer, PII redactor, and deterministic repair. 100% local in your browser — zero uploads, zero signup." />
   <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/xray.html" />
-  <link rel="icon" type="image/png" href="logo_icon.png" />
-  <link rel="stylesheet" href="styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -29,185 +27,110 @@
     }
   }
   </script>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="view.js"></script>
 </head>
-<body>
+<body class="page-xray">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar tool-bar">
+  <div class="tool-inner">
+    <div class="row"><a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a><strong class="mode">X-Ray</strong></div>
+    <div class="row">
+      <a class="web-only-ui" href="download.html">Windows</a>
+      <a class="web-only-ui" href="pricing.html">Pricing</a>
+      <button id="topResetBtn" type="button" class="btn btn-secondary btn-sm">New file</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="workspace">
+  <div class="profiles"><span class="field-label">Check against</span><div class="seg-group" role="group" aria-label="EDI Profile">
+        <button type="button" data-oem="FORD" class="oem-btn seg-btn active">Ford AIAG B-10</button>
+        <button type="button" data-oem="GM" class="oem-btn seg-btn">GM 1724</button>
+        <button type="button" data-oem="STELLANTIS" class="oem-btn seg-btn">Stellantis</button>
+        <button type="button" data-oem="RETAIL_3PL" class="oem-btn seg-btn">Retail / 3PL</button>
+      </div></div>
+  <section id="inputSection" class="intake">
+    <div>
+      <span class="eyebrow">ANSI X12 856 / X-Ray</span>
+      <h1 tabindex="-1">Check an 856</h1>
+      <p class="lead">Check the shipment tree, inspect individual segments and compare repairs in your browser.</p>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <div class="row" style="gap: 14px;">
-        <a href="index.html" class="brand">
-          <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
-          <span class="mono muted" style="font-size: 12px;">/ 856 X-Ray</span>
-        </a>
-        <span class="badge badge-sage nav-hide-mobile"><span class="dot"></span>100% BROWSER-LOCAL</span>
+      <details><summary>How files are handled</summary>
+        <p>Checks run in the browser or on the licensed workstation. The Studio trial requests an allowance online. <a href="security.html" target="_blank" rel="noopener">See data handling ↗</a></p>
+      </details>
+    </div>
+    <div class="intake-form">
+      <div id="xrayDropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose an EDI file">
+        <input id="xrayFileInput" type="file" accept=".edi,.x12,.txt" class="hidden">
+        <svg viewBox="0 0 36 40" width="36" height="40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 2H22L31 11V38H5Z M22 2V11H31 M11 18H25M11 24H25M11 30H18"/></svg>
+        <strong>Choose a file or drop it here</strong><span class="mono">.edi, .x12 or .txt · one file</span>
+        <span class="note">Selecting a file starts the check.</span>
       </div>
-
-      <div class="seg-group" role="group" aria-label="EDI Profile">
-        <button type="button" data-oem="FORD" class="oem-btn seg-btn active">Ford AIAG</button>
-        <button type="button" data-oem="GM" class="seg-btn">GM 1724</button>
-        <button type="button" data-oem="STELLANTIS" class="seg-btn">Stellantis</button>
-        <button type="button" data-oem="RETAIL_3PL" class="seg-btn">Retail / 3PL</button>
+      <button class="disclose" id="showPaste" type="button" aria-expanded="false" aria-controls="pasteContainer"><span id="pasteChevron" aria-hidden="true">▶</span> Paste raw X12</button>
+      <div class="hidden" id="pasteContainer">
+        <label class="field-label" for="xrayTextarea">Raw X12, including ISA and IEA</label>
+        <textarea rows="7" class="textarea" id="xrayTextarea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ISA*00*…"></textarea>
+        <div class="row-between"><button class="link" type="button" id="clearPaste">Clear text</button><button id="runXrayBtn" class="btn btn-primary" type="button">Run check</button></div>
       </div>
-
-      <div class="row" style="gap: 8px;">
-        <a href="download.html" class="btn btn-ghost btn-sm mono nav-hide-mobile">Plant .EXE</a>
-        <button id="topResetBtn" type="button" class="btn btn-secondary btn-sm">Open .EDI</button>
+      <div class="samples"><span class="note">Try a sample</span><div class="row"><button type="button" id="sampleFordBtn">Ford · pallet count</button><button type="button" id="sample3plBtn">Retail / 3PL · quantity</button></div></div>
+    </div>
+  </section>
+  <section id="resultsSection" class="hidden results">
+    <div class="row-between file-header">
+      <div class="row mono"><strong id="fileLabel"></strong><span id="segStats"></span><span id="delimStats"></span><span id="profileLabel"></span></div>
+      <div class="row"><button class="btn btn-ghost btn-sm" id="backToInputBtn" type="button">Inspect another</button></div>
+    </div>
+    <div class="row-between verdict" id="xrayStatusCard">
+      <div><span id="xrayBadge" class="badge" role="status">Checking</span>
+        <h2 tabindex="-1" id="xrayHeadline">Checking file…</h2><p id="xraySubtext"></p>
+      </div>
+      <div id="xrayActions" class="result-actions"></div>
+    </div>
+    <div class="facts">
+      <span>BOL / reference<strong id="metaBol"></strong></span><span>PO<strong id="metaPo"></strong></span>
+      <span>SCAC<strong id="metaScac"></strong></span><span>Trailer<strong id="metaTrailer"></strong></span><span>Weight<strong id="metaWeight"></strong></span>
+    </div>
+    <div class="bench">
+      <div class="evidence"><div class="panel-title"><h3>Findings &amp; changes</h3></div>
+        <div id="violationsView" class="findings"></div><details class="hierarchy" open><summary>Shipment tree <span id="hlCountTag"></span></summary><div id="hlTreeView"></div></details>
+      </div>
+      <div class="compare">
+        <div class="panel-title"><h3>Segment comparison</h3>
+          <div class="row"><label><input type="checkbox" id="wrapSource"> Wrap</label>
+          <button type="button" class="link" id="findToggle" aria-expanded="false" aria-controls="searchBar">Find</button></div>
+        </div>
+        <div hidden id="searchBar"><input class="input" id="seek" aria-label="Find segment text" type="search" placeholder="Find in either column">
+          <span role="status" id="matchCount"></span><button type="button" id="previous" aria-label="Previous match">↑</button><button type="button" id="next" aria-label="Next match">↓</button></div>
+        <div class="code-pair">
+          <div><h4>Original <span></span></h4><div tabindex="0" role="region" aria-label="Original segments" class="source" id="diffRaw"></div></div>
+          <div><h4>Proposed copy <span></span></h4><div tabindex="0" role="region" aria-label="Proposed segments" class="source" id="diffClean"></div></div>
+        </div>
+        <p class="note">Each column has its own segment numbers. Check proposed changes against the shipping records.</p>
       </div>
     </div>
-  </header>
-
-  <main class="wrap-md" style="padding-top: 28px; padding-bottom: 56px; flex: 1;">
-
-    <!-- ZERO-UPLOAD TRUST BAR -->
-    <div class="card row-between mono" style="padding: 10px 14px; font-size: 12px; margin-bottom: 18px;">
-      <span class="muted">
-        <strong class="text-sage">Zero Server Upload:</strong> Runs strictly inside browser memory &bull; No login &bull; Safe for NDA / ITAR files
-      </span>
-      <span class="subtle">10 X12 + AIAG Rules</span>
-    </div>
-
-    <!-- STATE 1: INPUT -->
-    <section id="inputSection" class="stack-lg">
-      <div class="stack-xs">
-        <h1 style="margin: 0; font-size: 28px; letter-spacing: -0.025em; color: #ffffff;">Instant ANSI X12 856 X-Ray</h1>
-        <p class="muted" style="margin: 0; font-size: 14px;">
-          Paste or drop any raw <code class="mono text-white">856</code> ASN (<code class="mono text-white">*</code>, <code class="mono text-white">|</code>, or custom ISA delimiters) to inspect its <strong class="text-white">HL Shipment Tree</strong>, catch <code class="mono text-white">SE01</code> / <code class="mono text-white">HL02</code> / <code class="mono text-white">TD1</code> / <code class="mono text-white">DTM</code> / envelope breaks, scrub PII cleanly, or auto-repair in 0.3ms.
-        </p>
-      </div>
-
-      <div class="card card-pad stack-md">
-        <div id="xrayDropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop EDI 856 file">
-          <input id="xrayFileInput" type="file" accept=".edi,.x12,.txt" class="hidden" />
-          <div style="font-size: 15px; font-weight: 600; color: #ffffff;">Drop an X12 856 file here or click to browse</div>
-          <div class="mono subtle" style="font-size: 12px; margin-top: 6px;">Supports .edi, .x12, .txt &bull; Auto-detects delimiters from ISA header</div>
-        </div>
-
-        <div class="stack-xs">
-          <label for="xrayTextarea" class="field-label">Or paste raw X12 stream directly:</label>
-          <textarea id="xrayTextarea" rows="7" class="textarea"
-                    placeholder="ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~"></textarea>
-          <div class="row-between" style="padding-top: 8px;">
-            <div class="row" style="gap: 8px;">
-              <button id="sampleFordBtn" type="button" class="btn btn-ghost btn-sm mono">Load Ford 856 Trap</button>
-              <button id="sample3plBtn" type="button" class="btn btn-ghost btn-sm mono">Load Retail / 3PL Trap</button>
-            </div>
-            <button id="runXrayBtn" type="button" class="btn btn-primary">Run X-Ray Inspection &rarr;</button>
-          </div>
-        </div>
-      </div>
+    <section class="trace">
+      <div><h3>Investigate a recurring mapping error</h3>
+      <p>Redaction copies the result to your clipboard. Check remaining IDs, part numbers and free text before sharing.</p></div>
+      <div class="row"><button id="scrubCopyBtn" type="button" class="btn btn-secondary">Redact and copy trace</button>
+      <a id="requestFixMail" href="mailto:ganesh@sarkaargroups.com">Draft email with issue summary</a></div>
+      <div id="scrubNotice" role="status" class="hidden"></div>
     </section>
+  </section>
+</main>
 
-    <!-- STATE 2: X-RAY RESULTS -->
-    <section id="resultsSection" class="hidden stack-md">
-      <div class="row-between mono muted" style="font-size: 12px;">
-        <div>
-          <strong id="fileLabel" class="text-white">PASTED_856.edi</strong>
-          <span>&bull;</span>
-          <span id="segStats" class="tabular">0 segments</span>
-          <span>&bull;</span>
-          <span id="delimStats">Elem * / Term ~</span>
-          <span>&bull;</span>
-          <span id="profileLabel">Ford AIAG B-10</span>
-        </div>
-        <div class="row" style="gap: 8px;">
-          <button id="backToInputBtn" type="button" class="btn btn-ghost btn-sm">&larr; Inspect Another</button>
-        </div>
-      </div>
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="activate.html">Retrieve key</a></div>
+    <div class="footer-links"><a href="errors/index.html">Error guides</a><a href="guides/green-997-red-824-automotive-856.html">997 &amp; 824</a><a href="guides/ford-aiag-b10-label-serials-1j-5j-6j.html">Label serials</a><a href="guides/autobridge-public-benchmark.html">Benchmark</a><a href="comparisons.html">Comparison</a></div>
+    <div class="footer-links"><a href="security.html">About &amp; security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
 
-      <!-- STATUS BANNER -->
-      <div id="xrayStatusCard" class="card card-pad row-between" style="border-color: var(--crimson-border);">
-        <div class="stack-xs" style="max-width: 520px;">
-          <span id="xrayBadge" class="badge badge-crimson"><span class="dot"></span>REJECTION RISK DETECTED</span>
-          <h2 id="xrayHeadline" class="tabular" style="margin: 0; font-size: 24px; color: #ffffff;">Checking...</h2>
-          <p id="xraySubtext" class="muted" style="margin: 0; font-size: 13px;"></p>
-        </div>
-        <div id="xrayActions" class="stack-xs" style="text-align: right;"></div>
-      </div>
+<script src="xray_engine.js"></script>
 
-      <!-- METADATA STRIP -->
-      <div class="card mono" style="padding: 12px 16px; font-size: 12px;">
-        <div class="row-between muted">
-          <span>BOL: <strong id="metaBol" class="text-white">&mdash;</strong></span>
-          <span>PO: <strong id="metaPo" class="text-white">&mdash;</strong></span>
-          <span>SCAC: <strong id="metaScac" class="text-white">&mdash;</strong></span>
-          <span>Trailer: <strong id="metaTrailer" class="text-white">&mdash;</strong></span>
-          <span>Weight: <strong id="metaWeight" class="text-white">&mdash;</strong></span>
-        </div>
-      </div>
-
-      <!-- HL HIERARCHY TREE + DIAGNOSTICS -->
-      <div class="grid-2">
-        <section class="card" style="overflow: hidden;">
-          <div class="divider-b row-between" style="padding: 12px 16px;">
-            <span class="mono muted" style="font-size: 11px; text-transform: uppercase;">HL Shipment Tree (S &rarr; O &rarr; T &rarr; P &rarr; I)</span>
-            <span id="hlCountTag" class="mono subtle" style="font-size: 11px;">0 loops</span>
-          </div>
-          <div id="hlTreeView" style="padding: 12px 16px;" class="stack-xs"></div>
-        </section>
-
-        <section class="card" style="overflow: hidden;">
-          <div class="divider-b row-between" style="padding: 12px 16px;">
-            <span class="mono muted" style="font-size: 11px; text-transform: uppercase;">AST Violations &amp; Patches</span>
-            <span class="mono subtle" style="font-size: 11px;">Client-Side Deterministic</span>
-          </div>
-          <div id="violationsView"></div>
-        </section>
-      </div>
-
-      <!-- ZERO-ACCESS SERVICE-FIRST & REDACTION STRIP -->
-      <section class="card card-pad stack-sm">
-        <div class="row-between">
-          <div class="stack-xs" style="max-width: 560px;">
-            <span class="badge">ZERO-ACCESS SECURITY WORKFLOW</span>
-            <h3 style="margin: 0; font-size: 16px; color: #ffffff;">Need an engineer to fix the upstream ERP / SPS / TrueCommerce map without giving server access?</h3>
-            <p class="muted" style="margin: 0; font-size: 13px;">
-              Scrub customer names, DUNS IDs, addresses, and PO numbers locally in 1 click, then send the anonymized trace for a 24-hour root-cause mapping fix under Mutual NDA.
-            </p>
-          </div>
-          <div class="stack-xs">
-            <button id="scrubCopyBtn" type="button" class="btn btn-secondary btn-sm mono">Scrub PII &amp; Copy Safe Trace</button>
-            <a id="requestFixMail" href="mailto:ganesh@sarkaargroups.com?subject=Zero-Access%20EDI%20856%20Mapping%20Autopsy" class="btn btn-ghost btn-sm mono">Email ganesh@sarkaargroups.com &rarr;</a>
-          </div>
-        </div>
-        <div id="scrubNotice" class="hidden mono text-sage" style="font-size: 12px;"></div>
-      </section>
-
-      <!-- SIDE-BY-SIDE SEGMENT DIFF -->
-      <section class="card" style="overflow: hidden;">
-        <div class="divider-b row-between" style="padding: 12px 16px;">
-          <span class="mono muted" style="font-size: 11px; text-transform: uppercase;">Side-by-Side Segment Diff</span>
-          <span class="mono subtle" style="font-size: 11px;">Raw Input vs Clean AST Output</span>
-        </div>
-        <div class="grid-2" style="gap: 0;">
-          <div class="card-inset" style="border: 0; border-right: 1px solid var(--border); border-radius: 0; padding: 12px; overflow-x: auto;">
-            <div class="mono subtle" style="font-size: 11px; margin-bottom: 8px;">RAW INPUT</div>
-            <div id="diffRaw"></div>
-          </div>
-          <div class="card-inset" style="border: 0; border-radius: 0; padding: 12px; overflow-x: auto;">
-            <div class="mono subtle" style="font-size: 11px; margin-bottom: 8px;">CLEAN / REPAIRED OUTPUT</div>
-            <div id="diffClean"></div>
-          </div>
-        </div>
-      </section>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="wrap row-between">
-      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="inspector.html">Plant Studio</a>
-        <a href="pricing.html">Billing</a>
-        <a href="security.html">Security</a>
-        <a href="privacy.html">Privacy Policy</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="xray_engine.js"></script>
-  <script>
+<script>
     const SAMPLE_FORD_TRAP = [
       "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~",
       "GS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~",

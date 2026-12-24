@@ -1,25 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AutoBridge vs SPS Commerce, OpenText & TrueCommerce — Offline EDI 856 Comparison</title>
   <meta name="description" content="Compare AutoBridge deterministic air-gapped ANSI X12 856 pre-flight validation against passive cloud EDI VANs (SPS Commerce, OpenText, TrueCommerce) for Ford AIAG B-10 and GM 1724." />
   <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/comparisons.html" />
-  <link rel="icon" type="image/png" href="logo_icon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
-          colors: { void: '#000000', surface: '#0A0A0A', elevated: '#111111', border: '#1F1F1F', hairline: '#262626', sage: '#30A46C', crimson: '#E5484D', muted: '#888888' }
-        }
-      }
-    }
-  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,28 +46,23 @@
     ]
   }
   </script>
-  <style>body { background: #000000; color: #EDEDED; }</style>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="view.js"></script>
 </head>
-<body class="antialiased selection:bg-white selection:text-black flex flex-col min-h-screen justify-between">
-  <header class="sticky top-0 z-50 h-16 bg-black/85 backdrop-blur-md border-b border-border">
-    <div class="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3">
-        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" class="h-9 w-auto" />
-      </a>
-      <nav class="hidden md:flex items-center gap-6 text-[13px] text-muted">
-        <a href="index.html" class="hover:text-white transition-colors">Home</a>
-        <a href="inspector.html" class="hover:text-white transition-colors">Inspector</a>
-        <a href="comparisons.html" class="text-white font-semibold">vs Cloud VANs</a>
-        <a href="pricing.html" class="hover:text-white transition-colors">Pricing</a>
-        <a href="security.html" class="hover:text-white transition-colors">Security</a>
-      </nav>
-      <a href="inspector.html" class="bg-white hover:bg-[#E5E5E5] text-black font-semibold text-[13px] px-4 py-1.5 rounded-full">Open Inspector →</a>
-    </div>
-  </header>
+<body class="page-comparisons">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar no-print">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
+  </div>
+</header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-16 space-y-16 flex-1">
+<main id="main" class="wrap guide">
     <section class="space-y-4 text-center max-w-3xl mx-auto">
-      <span class="font-mono text-xs text-sage uppercase tracking-widest">AEO Technical Comparison</span>
+      <span class="font-mono text-xs text-sage uppercase tracking-widest">Technical comparison</span>
       <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">AutoBridge vs. Passive Cloud EDI VANs</h1>
       <p class="text-sm sm:text-base text-muted leading-relaxed">
         Why Tier-1, Tier-2, and Tier-3 automotive parts suppliers pair a deterministic local pre-flight firewall with Plex, QAD, SAP, OpenText, or SPS Commerce to reduce manual receiving holds, compliance chargebacks, and delayed trucks.
@@ -113,13 +94,13 @@
           </tr>
           <tr>
             <td class="p-4 font-semibold text-white">Ford AIAG B-10 & GM 1724 Deep Checks</td>
-            <td class="p-4 text-white">Validates `HL*S/O/T/I`, `LIN02`, `TD102`, `REF*BM`, `DTM*011/017`, `SE01`</td>
+            <td class="p-4 text-white">Validates <code>HL*S/O/T/I</code>, <code>LIN02</code>, <code>TD102</code>, <code>REF*BM</code>, <code>DTM*011/017</code>, <code>SE01</code></td>
             <td class="p-4 text-muted">Basic syntax mapping; semantic drift often passes</td>
             <td class="p-4 text-muted">Envelope check only; routes bad files to OEM</td>
           </tr>
           <tr>
             <td class="p-4 font-semibold text-white">Deterministic Auto-Repair</td>
-            <td class="p-4 text-sage">Yes (rebuilds HL pointers, recalculates `SE01`, syncs tare counts in 0.2ms)</td>
+            <td class="p-4 text-sage">Yes (rebuilds HL pointers, recalculates <code>SE01</code>, syncs tare counts in 0.2ms)</td>
             <td class="p-4 text-muted">No — requires manual ticket or ERP re-export</td>
             <td class="p-4 text-muted">No</td>
           </tr>
@@ -144,7 +125,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-surface border border-border rounded-xl p-5 space-y-2">
           <h3 class="font-semibold text-sm text-white">What happens to confidential VINs and delivery schedules?</h3>
-          <p class="text-xs text-muted leading-relaxed">Nothing ever leaves your plant. Both the browser inspector (`inspector.html`) and local sidecar execute purely in local RAM with zero outbound network requests or telemetry.</p>
+          <p class="text-xs text-muted leading-relaxed">Nothing ever leaves your plant. Both the browser inspector (<code>inspector.html</code>) and local sidecar execute purely in local RAM with zero outbound network requests or telemetry.</p>
         </div>
         <div class="bg-surface border border-border rounded-xl p-5 space-y-2">
           <h3 class="font-semibold text-sm text-white">Do we have to cancel SPS Commerce or OpenText?</h3>
@@ -156,22 +137,19 @@
         </div>
         <div class="bg-surface border border-border rounded-xl p-5 space-y-2">
           <h3 class="font-semibold text-sm text-white">How do air-gapped plants handle software licensing?</h3>
-          <p class="text-xs text-muted leading-relaxed">Once subscribed, you download a signed offline `autobridge.license` file valid locally without requiring an active internet connection on your shipping PC.</p>
+          <p class="text-xs text-muted leading-relaxed">Once subscribed, you download a signed offline <code>autobridge.license</code> file valid locally without requiring an active internet connection on your shipping PC.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-border bg-black py-6 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
-      <div>AutoBridge Labs (Sarkaar Groups) • Zero-Cloud EDI Pre-Flight Validation</div>
-      <div class="flex items-center gap-6">
-        <a href="security.html" class="hover:text-white">Security</a>
-        <a href="privacy.html" class="hover:text-white">Privacy</a>
-        <a href="terms.html" class="hover:text-white">Terms</a>
-        <a href="pricing.html" class="hover:text-white">Pricing</a>
-      </div>
-    </div>
-  </footer>
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="activate.html">Retrieve key</a></div>
+    <div class="footer-links"><a href="errors/index.html">Error guides</a><a href="guides/green-997-red-824-automotive-856.html">997 &amp; 824</a><a href="guides/ford-aiag-b10-label-serials-1j-5j-6j.html">Label serials</a><a href="guides/autobridge-public-benchmark.html">Benchmark</a><a href="comparisons.html">Comparison</a></div>
+    <div class="footer-links"><a href="security.html">About &amp; security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
 </body>
 </html>

@@ -6,8 +6,6 @@
   <title>Green 997, Red 824: Why Automotive X12 856 ASNs Fail After Syntax Passes — AutoBridge Labs</title>
   <meta name="description" content="Why an ANSI X12 997 Functional Acknowledgment accepts an automotive 856 ASN that later fails via an 824 Application Advice, and how to catch hierarchy and serial errors before the truck leaves." />
   <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/guides/green-997-red-824-automotive-856.html" />
-  <link rel="icon" type="image/png" href="../logo_icon.png" />
-  <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,51 +58,47 @@
     ]
   }
   </script>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../view.js"></script>
 </head>
-<body>
+<body class="page-reference">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar no-print">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="../xray.html">X-Ray</a><a href="../inspector.html?mode=online">Studio trial</a><a href="../download.html">Windows</a><a href="../pricing.html">Pricing</a><a href="../security.html">About &amp; security</a><a href="../activate.html">Retrieve key</a></nav>
+  </div>
+</header>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="../index.html" class="brand">
-        <img src="../logo_brand_transparent.png" alt="AutoBridge Labs" />
-        <span class="mono muted" style="font-size: 12px;">/ Guides</span>
-      </a>
-      <nav class="nav-links">
-        <a href="../xray.html">856 X-Ray</a>
-        <a href="../errors/index.html">Error Guides</a>
-        <a href="autobridge-public-benchmark.html">Benchmark</a>
-        <a href="../download.html">Offline .EXE</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap-md stack-lg" style="padding-top: 44px; padding-bottom: 64px; flex: 1;">
+<main id="main" class="wrap guide">
     <section class="stack-sm">
       <span class="badge badge-sage">ANSI X12 856 &bull; AUTOMOTIVE PRE-FLIGHT GUIDE</span>
-      <h1 style="margin: 0; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.025em; color: #ffffff;">
+      <h1>
         Green 997, Red 824: Why Automotive 856 ASNs Fail After Syntax Validation Passes
       </h1>
-      <p class="muted" style="margin: 0; font-size: 15px;">
+      <p class="muted">
         Syntax validation alone cannot guarantee shipment accuracy. Here is why a valid 997 does not prevent an 824 application rejection once an automotive X12 856 reaches the receiver.
       </p>
     </section>
 
     <section class="card card-pad stack-sm">
-      <h2 style="margin: 0; font-size: 20px; color: #ffffff;">What Is the Difference Between X12 997 and X12 824?</h2>
-      <p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6;">
+      <h2>What Is the Difference Between X12 997 and X12 824?</h2>
+      <p class="muted">
         An X12 997 Functional Acknowledgment confirms only that the envelope, delimiters, and basic segment syntax parsed cleanly. An X12 824 Application Advice reports business-rule and semantic errors detected by the trading partner's receiving application after syntax checks succeed.
       </p>
     </section>
 
     <section class="card card-pad stack-sm">
-      <h2 style="margin: 0; font-size: 20px; color: #ffffff;">How a Syntax-Valid 856 Still Breaks on a Tier 2 Floor</h2>
-      <p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6;">
+      <h2>How a Syntax-Valid 856 Still Breaks on a Tier 2 Floor</h2>
+      <p class="muted">
         Last-minute floor changes—like pulling damaged cartons or reprinting ripped labels with fresh serial numbers—can leave the ERP generating an 856 from stale pick data. Because delimiters, control numbers, and basic syntax remain valid, the translator transmits the file and receives a green 997 before the discrepancy is flagged.
       </p>
-      <div class="grid-2" style="margin-top: 8px;">
-        <div class="card-inset stack-xs" style="padding: 14px;">
-          <div class="mono text-crimson" style="font-size: 11px;">SYNTAX-VALID BUT REJECTED AT APPLICATION LAYER</div>
-          <pre class="mono" style="margin: 0; font-size: 12px; color: #f87171; overflow-x: auto;">HL*1**S~
+      <div class="grid-2">
+        <div class="card-inset stack-xs">
+          <div class="mono text-crimson">SYNTAX-VALID BUT REJECTED AT APPLICATION LAYER</div>
+          <pre class="mono">HL*1**S~
 TD1*PLT90*2~
 HL*2*1*O~
 PRF*PO-554433~
@@ -113,9 +107,9 @@ MAN*GM*~
 HL*4*3*P~
 LIN**ZZ*PART-1001~</pre>
         </div>
-        <div class="card-inset stack-xs" style="padding: 14px;">
-          <div class="mono text-sage" style="font-size: 11px;">STRUCTURALLY &amp; SEMANTICALLY VALID</div>
-          <pre class="mono" style="margin: 0; font-size: 12px; color: #34d399; overflow-x: auto;">HL*1**S~
+        <div class="card-inset stack-xs">
+          <div class="mono text-sage">STRUCTURALLY &amp; SEMANTICALLY VALID</div>
+          <pre class="mono">HL*1**S~
 TD1*PLT90*1~
 HL*2*1*O~
 PRF*PO-554433~
@@ -128,28 +122,28 @@ LIN**BP*PART-1001~</pre>
     </section>
 
     <section class="card card-pad stack-sm">
-      <h2 style="margin: 0; font-size: 20px; color: #ffffff;">Numbered Pre-Flight Fix Steps</h2>
-      <p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6;">
+      <h2>Numbered Pre-Flight Fix Steps</h2>
+      <p class="muted">
         Run deterministic AST and rule checks on the outbound 856 before releasing the truck from the dock. This catches document-level inconsistencies locally without relying on a round-trip 824 rejection.
       </p>
-      <ol class="muted" style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7;">
+      <ol class="muted">
         <li>Parse the full <code class="mono text-white">HL</code> hierarchy (<code class="mono text-white">S &rarr; O &rarr; T &rarr; P &rarr; I</code>) and verify every <code class="mono text-white">HL02</code> resolves to an existing parent node.</li>
         <li>Reconcile declared pallet counts (<code class="mono text-white">TD102</code>) against the actual count of <code class="mono text-white">HL*...*T</code> tare nodes in the tree.</li>
         <li>Confirm required <code class="mono text-white">MAN*GM</code> label serials are populated, unique, and mapped to the intended packaging level.</li>
         <li>Verify buyer part qualifiers (<code class="mono text-white">LIN02=BP</code> for Ford), positive <code class="mono text-white">SN102</code> quantities, and mandatory <code class="mono text-white">REF*BM</code> bill of lading values.</li>
         <li>Recalculate <code class="mono text-white">SE01</code> segment counts inclusively from <code class="mono text-white">ST</code> through <code class="mono text-white">SE</code> after any edit.</li>
       </ol>
-      <p class="subtle" style="margin: 4px 0 0; font-size: 12px;">
+      <p class="subtle">
         Scope note: An EDI file validator checks rule and hierarchy consistency inside the transmitted 856. Confirming physical cargo on the trailer still depends on accurate ERP, WMS, and floor scan inputs.
       </p>
     </section>
 
-    <section class="card card-pad stack-sm" style="border-color: rgba(16, 185, 129, 0.35);">
-      <div class="row-between" style="gap: 16px; flex-wrap: wrap;">
-        <div class="stack-xs" style="max-width: 540px;">
+    <section class="card card-pad stack-sm">
+      <div class="row-between">
+        <div class="stack-xs">
           <span class="badge badge-sage">ZERO UPLOAD &bull; NO LOGIN</span>
-          <h2 style="margin: 0; font-size: 19px; color: #ffffff;">Test the Preloaded Ford Sample in Browser X-Ray</h2>
-          <p class="muted" style="margin: 0; font-size: 13px;">
+          <h2>Test the Preloaded Ford Sample in Browser X-Ray</h2>
+          <p class="muted">
             Inspect broken HL trees, missing required label serials, and SE01 drift locally inside your browser (~0.3 ms average grader latency on our 10-case public benchmark).
           </p>
         </div>
@@ -158,17 +152,13 @@ LIN**BP*PART-1001~</pre>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap row-between">
-      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
-      <div class="footer-links">
-        <a href="../xray.html">856 X-Ray</a>
-        <a href="../errors/x12-856-hl-orphan-parent-id.html">HL Orphan Guide</a>
-        <a href="ford-aiag-b10-label-serials-1j-5j-6j.html">1J/5J/6J Serials</a>
-        <a href="autobridge-public-benchmark.html">Benchmark</a>
-      </div>
-    </div>
-  </footer>
-
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="../xray.html">X-Ray</a><a href="../inspector.html?mode=online">Studio trial</a><a href="../download.html">Windows</a><a href="../pricing.html">Pricing</a><a href="../activate.html">Retrieve key</a></div>
+    <div class="footer-links"><a href="../errors/index.html">Error guides</a><a href="../guides/green-997-red-824-automotive-856.html">997 &amp; 824</a><a href="../guides/ford-aiag-b10-label-serials-1j-5j-6j.html">Label serials</a><a href="../guides/autobridge-public-benchmark.html">Benchmark</a><a href="../comparisons.html">Comparison</a></div>
+    <div class="footer-links"><a href="../security.html">About &amp; security</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
 </body>
 </html>

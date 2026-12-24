@@ -4,74 +4,66 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dock Clearance Certificate — AutoBridge Labs</title>
-  <link rel="icon" type="image/png" href="logo_icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="view.js"></script>
 </head>
-<body>
+<body class="page-certificate">
+<a href="#main" class="skip">Skip to content</a>
+<header class="tool-bar no-print"><div class="tool-inner">
+    <a class="brand" href="inspector.html">AutoBridge<span>Labs</span></a>
+    <div class="row"><a href="inspector.html">Back to Studio</a>
+    <button id="downloadManifestBtn" class="btn btn-secondary">Download manifest JSON</button>
+    <button id="printCertBtn" class="btn btn-primary">Print record</button></div>
+  </div></header>
+<main id="main" class="wrap-md">
 
-  <header class="topbar no-print">
-    <div class="wrap topbar-inner">
-      <div class="row">
-        <a href="inspector.html" class="brand">
-          <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
-          <span class="mono muted" style="font-size: 12px;">/ Clearance Certificate</span>
-        </a>
-      </div>
-      <div class="row" style="gap: 8px;">
-        <a href="inspector.html" class="btn btn-ghost btn-sm">&larr; Back to Studio</a>
-        <button id="downloadManifestBtn" type="button" class="btn btn-secondary btn-sm">Download Manifest JSON</button>
-        <button id="printCertBtn" type="button" class="btn btn-primary btn-sm">Print BOL Sheet (Ctrl+P)</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap-md" style="padding-top: 32px; padding-bottom: 56px; flex: 1;">
-
-    <section id="noManifestState" class="hidden card card-pad stack-md" style="text-align: center; padding: 48px 24px;">
-      <div class="stack-xs" style="max-width: 460px; margin: 0 auto;">
-        <h1 style="margin: 0; font-size: 22px; color: #ffffff;">No Cleared Shipment Manifest Loaded</h1>
-        <p class="muted" style="margin: 0; font-size: 13px;">
-          Audit and clear an ANSI X12 856 ASN in the Studio to mint a SHA-256 Dock Clearance Certificate, or preview a sample manifest.
+    <section id="noManifestState" class="hidden card card-pad stack-md">
+      <div class="stack-xs">
+        <h1>No inspection record loaded</h1>
+        <p class="muted">
+          Check an 856 in Studio or preview a sample record.
         </p>
       </div>
-      <div class="row" style="justify-content: center;">
+      <div class="row">
         <a href="inspector.html" class="btn btn-primary">Open Studio &rarr;</a>
-        <button id="viewDemoCertBtn" type="button" class="btn btn-secondary">Preview Sample Certificate</button>
+        <span class="web-only-ui note">Previewing a sample uses a certificate allowance.</span><button id="viewDemoCertBtn" type="button" class="btn btn-secondary">View sample record</button>
       </div>
     </section>
 
-    <article id="certificateSheet" class="hidden card print-sheet" style="overflow: hidden;">
+    <article id="certificateSheet" class="hidden card print-sheet">
+      <p id="sampleNotice" hidden>Sample record · For training only</p>
       <div class="divider-b card-pad row-between">
-        <div class="row" style="gap: 12px;">
-          <img src="logo_brand_transparent.png" alt="AutoBridge Labs" style="height: 28px; width: auto;" />
+        <div class="row">
+          <strong>AutoBridge Labs</strong>
           <div>
-            <div class="print-dark" style="font-weight: 700; color: #ffffff;">DOCK CLEARANCE CERTIFICATE</div>
-            <div class="mono muted print-muted" style="font-size: 11px;">ANSI X12 856 PRE-FLIGHT VERIFICATION</div>
+            <div class="print-dark">856 inspection record</div>
+            <div class="mono muted print-muted">ANSI X12 856 PRE-FLIGHT VERIFICATION</div>
           </div>
         </div>
-        <div style="text-align: right;">
-          <span class="badge badge-sage print-dark">CLEARED &bull; $0 RISK</span>
-          <div id="certRefId" class="mono muted print-muted" style="font-size: 11px; margin-top: 6px;">AB-856-CLEARED</div>
+        <div>
+          <span class="badge badge-sage print-dark">Driver BOL Certificate</span>
+          <div id="certRefId" class="mono muted print-muted"></div>
         </div>
       </div>
 
       <div class="card-pad stack-md">
         <div class="grid-3">
-          <div class="card-inset print-inset" style="padding: 12px;">
-            <div class="mono subtle print-muted" style="font-size: 11px;">BILL OF LADING (BOL)</div>
-            <div id="valBol" class="mono text-white print-dark tabular" style="font-weight: 700; margin-top: 4px;">&mdash;</div>
+          <div class="card-inset print-inset">
+            <div class="mono subtle print-muted">BILL OF LADING (BOL)</div>
+            <div id="valBol" class="mono text-white print-dark tabular">&mdash;</div>
           </div>
-          <div class="card-inset print-inset" style="padding: 12px;">
-            <div class="mono subtle print-muted" style="font-size: 11px;">TRAILER / CONVEYANCE</div>
-            <div id="valTrailer" class="mono text-white print-dark tabular" style="font-weight: 700; margin-top: 4px;">&mdash;</div>
+          <div class="card-inset print-inset">
+            <div class="mono subtle print-muted">TRAILER / CONVEYANCE</div>
+            <div id="valTrailer" class="mono text-white print-dark tabular">&mdash;</div>
           </div>
-          <div class="card-inset print-inset" style="padding: 12px;">
-            <div class="mono subtle print-muted" style="font-size: 11px;">PURCHASE ORDER (PO)</div>
-            <div id="valPo" class="mono text-white print-dark tabular" style="font-weight: 700; margin-top: 4px;">&mdash;</div>
+          <div class="card-inset print-inset">
+            <div class="mono subtle print-muted">PURCHASE ORDER (PO)</div>
+            <div id="valPo" class="mono text-white print-dark tabular">&mdash;</div>
           </div>
         </div>
 
-        <div class="card-inset print-inset stack-xs mono" style="padding: 14px; font-size: 12px;">
+        <div class="card-inset print-inset stack-xs mono">
           <div class="row-between">
             <span class="muted print-muted">Shipper ID / DUNS</span>
             <span id="valDuns" class="text-white print-dark">&mdash;</span>
@@ -94,33 +86,29 @@
           </div>
         </div>
 
-        <div class="card-inset print-inset stack-xs" style="padding: 14px;">
-          <div class="mono text-sage print-dark" style="font-size: 11px;">CRYPTOGRAPHIC SHA-256 PAYLOAD SEAL</div>
-          <div id="certShaHash" class="mono text-white print-dark" style="font-size: 12px; word-break: break-all;">&mdash;</div>
+        <div class="card-inset print-inset stack-xs">
+          <div class="mono text-sage print-dark">CRYPTOGRAPHIC SHA-256 PAYLOAD SEAL</div>
+          <div id="certShaHash" class="mono text-white print-dark">&mdash;</div>
         </div>
       </div>
-    </article>
+    <p class="stub">This records a file check. The receiving plant decides whether to accept the shipment.</p></article>
 
-    <div id="printTip" class="hidden no-print mono muted" style="text-align: center; font-size: 12px; margin-top: 16px;">
+    <div id="printTip" class="hidden no-print mono muted">
       Press Ctrl+P to print or save as PDF to attach with the driver&apos;s Bill of Lading.
     </div>
 
   </main>
 
-  <footer class="footer no-print">
-    <div class="wrap row-between">
-      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
-      <div class="footer-links">
-        <a href="inspector.html">Studio</a>
-        <a href="security.html">Security</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </div>
-    </div>
-  </footer>
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="inspector.html">Studio</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
 
-  <script src="edge_trial.js"></script>
-  <script>
+<script src="edge_trial.js"></script>
+
+<script>
     const SAMPLE_CLEARED_MANIFEST = {
       bol: "BOL-948201-B",
       trailer: "TRLR-4491",

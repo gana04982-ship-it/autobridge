@@ -5,129 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Download AutoBridgeLabs.exe — Air-Gapped Windows Desktop App</title>
   <meta name="description" content="Download standalone offline AutoBridgeLabs.exe for Windows 10 and 11 plant workstations. Self-installs to Desktop, verifies Ed25519 home license, runs 100% offline." />
-  <link rel="icon" type="image/png" href="logo_icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="view.js"></script>
 </head>
-<body>
+<body class="page-download">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar no-print">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html" aria-current="page">Windows</a><a href="pricing.html">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
+  </div>
+</header>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="index.html" class="brand">
-        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
-        <span class="badge badge-sage">Offline .EXE</span>
-      </a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="pricing.html">Billing</a>
-        <a href="security.html">About</a>
-        <a href="inspector.html?mode=online">Try Online</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap-md stack-lg" style="padding-top: 48px; padding-bottom: 64px;">
-    <section class="stack-sm">
-      <span class="badge badge-sage">STANDALONE WINDOWS INSTALLER &bull; ZERO PYTHON REQUIRED</span>
-      <h1 style="margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; color: #ffffff;">
-        Install AutoBridgeLabs.exe
-      </h1>
-      <p class="muted" style="margin: 0; font-size: 15px;">
-        Single self-installing Windows desktop executable bundling the EDI 856 AST engine, WebView2 workstation window, and Ed25519 home-device lock.
-      </p>
-    </section>
-
-    <!-- PRIMARY CTA: ZERO-UPLOAD BROWSER X-RAY -->
-    <section class="card card-pad stack-sm" style="margin-top: 20px; border-color: rgba(16, 185, 129, 0.35);">
-      <div class="row-between" style="gap: 16px; flex-wrap: wrap;">
-        <div class="stack-xs" style="max-width: 560px;">
-          <span class="badge badge-sage">RECOMMENDED &bull; ZERO DOWNLOAD &bull; ZERO LOGIN</span>
-          <h2 style="margin: 0; font-size: 20px; color: #ffffff;">Try the Browser X-Ray First</h2>
-          <p class="muted" style="margin: 0; font-size: 13px;">
-            Inspect the preloaded Ford 856 sample locally inside your browser (~0.3 ms average grader latency on our 10-case public benchmark). Files never leave your device.
-          </p>
+<main class="wrap public-page" id="main">
+  <span class="eyebrow">Windows 10 / 11 x64</span>
+  <h1>Install AutoBridge Labs</h1>
+  <p class="lead">Set up the licensed workstation on the PC that will check your shipments.</p>
+  <div class="install">
+    <section class="release">
+      <h2>AutoBridgeLabs.exe <span class="mono">v2.0.3</span></h2>
+      <div class="card-pad stack-md">
+        <div class="row-between"><strong>15,268,522 bytes</strong><span class="warning">Unsigned release</span></div>
+        <p>Installs to <code>%LocalAppData%\AutoBridgeLabs</code> with a desktop shortcut.</p>
+        <a class="btn btn-primary" href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe">Download AutoBridgeLabs.exe ↓</a>
+        <div class="divider-t checksum">
+          <div class="row-between"><strong>SHA-256 · v2.0.3</strong><button class="link" data-copy="digest">Copy checksum</button></div>
+          <code id="digest">5d655be3ae8155fb92a291a2dcd7811f213710d7dee7bcea669b580737f053d1</code>
+          <div class="row"><a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe.sha256">Checksum file</a><a href="https://www.virustotal.com/gui/file/5d655be3ae8155fb92a291a2dcd7811f213710d7dee7bcea669b580737f053d1" target="_blank" rel="noopener">Scan report ↗</a></div>
+          <details id="verify"><summary>Compare checksum</summary>
+            <p>Run this command in PowerShell from the download folder.</p>
+            <pre id="command">Get-FileHash .\AutoBridgeLabs.exe -Algorithm SHA256</pre>
+            <button class="link" data-copy="command">Copy command</button>
+            <label class="field-label" for="digestInput">Your SHA-256</label>
+            <input id="digestInput" class="input mono" type="text" autocomplete="off" spellcheck="false">
+            <button class="btn btn-secondary" id="compareDigest">Compare</button>
+            <p role="status" id="digestResult"></p>
+          </details>
         </div>
-        <a href="xray.html" class="btn btn-primary btn-lg">Open Browser X-Ray &rarr;</a>
       </div>
     </section>
+    <aside><h2>On the plant PC</h2><ol class="steps">
+      <li>Save the installer. Check that the version matches the release shown here.</li>
+      <li>Compare the published checksum with your download. Stop if they differ.</li>
+      <li>Follow your plant’s IT approval process before running an unsigned file.</li>
+      <li>Activate on the intended computer using your one-time key.</li>
+    </ol><div class="row"><a href="activate.html">Retrieve key</a><a href="pricing.html">Windows licensing</a></div>
+    <details><summary>Technical notes</summary><p>The installer includes the local engine. Use your approved folders for command-line work and keep activation keys out of shell history.</p>
+    <pre>.\AutoBridgeLabs.exe audit .\shipment_856.edi --oem FORD-AIAG-B10
+.\AutoBridgeLabs.exe repair .\shipment_856.edi --out .eview_856.edi
+.\AutoBridgeLabs.exe watch --in &lt;input-folder&gt; --out &lt;output-folder&gt;</pre></details></aside>
+  </div>
+  <div class="decision"><strong>Checking a file on another device?</strong><a href="xray.html">Open X-Ray</a></div>
+</main>
 
-    <section class="card card-pad stack-md" style="margin-top: 12px;">
-      <div class="row-between divider-b" style="padding-bottom: 18px; gap: 16px; flex-wrap: wrap;">
-        <div class="stack-xs">
-          <div class="row">
-            <span class="badge">Windows 10 / 11 x64</span>
-            <span class="badge badge-sage">Zero Billing Pages Inside</span>
-          </div>
-          <h2 class="mono" style="margin: 0; font-size: 20px; color: #ffffff;">AutoBridgeLabs.exe <span class="muted" style="font-size: 14px;">(v2.0.3)</span></h2>
-          <p class="muted" style="margin: 0; font-size: 13px;">
-            Installs to <code class="mono text-white">%LocalAppData%\AutoBridgeLabs</code> with a Desktop shortcut.
-          </p>
-        </div>
-
-        <div class="row" style="flex-wrap: wrap; gap: 10px;">
-          <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe"
-             class="btn btn-secondary btn-lg">
-            Download AutoBridgeLabs.exe
-          </a>
-          <a href="https://www.virustotal.com/gui/file/5d655be3ae8155fb92a291a2dcd7811f213710d7dee7bcea669b580737f053d1"
-             target="_blank" rel="noopener noreferrer"
-             class="btn btn-ghost">
-            VirusTotal Scan &nearr;
-          </a>
-          <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe.sha256"
-             class="btn btn-ghost">
-            .sha256 File
-          </a>
-        </div>
-      </div>
-
-      <div class="card-inset stack-xs" style="padding: 12px 14px;">
-        <div class="mono muted" style="font-size: 11px;">SHA-256 CHECKSUM (v2.0.3 &bull; 15,268,522 bytes)</div>
-        <code class="mono text-white" style="font-size: 12px; word-break: break-all;">5d655be3ae8155fb92a291a2dcd7811f213710d7dee7bcea669b580737f053d1</code>
-      </div>
-
-      <div class="grid-2">
-        <div class="card-inset stack-xs" style="padding: 16px;">
-          <div class="mono text-sage" style="font-size: 11px;">WHY WINDOWS SMARTSCREEN MAY PROMPT</div>
-          <div class="muted" style="font-size: 13px;">
-            <code class="mono text-white">v2.0.3</code> is an unsigned PyInstaller Windows bundle with low download volume while Authenticode code-signing is being finalized. Verify the SHA-256 checksum above and VirusTotal link before running.<br />
-            In Edge/SmartScreen: <strong class="text-white">Keep anyway</strong> &rarr; <strong class="text-white">More info &rarr; Run anyway</strong>.
-          </div>
-        </div>
-        <div class="card-inset stack-xs" style="padding: 16px;">
-          <div class="mono text-white" style="font-size: 11px;">ONE-TIME HOME ACTIVATION</div>
-          <div class="muted" style="font-size: 13px;">
-            Paste your <code class="mono text-white">ABL1-...</code> key from billing once. After activation, unplug Ethernet if required — all audits, repairs, and certificates run strictly offline.
-          </div>
-        </div>
-      </div>
-
-      <div class="stack-xs">
-        <div class="mono muted" style="font-size: 12px;">IT Verification &amp; Headless CLI Commands:</div>
-        <pre class="card-inset mono" style="margin: 0; padding: 14px; font-size: 12px; color: #d4d4d8; overflow-x: auto;"># Verify binary SHA-256 checksum
-Get-FileHash .\AutoBridgeLabs.exe -Algorithm SHA256
-
-# Activate once from PowerShell (or paste inside desktop window)
-.\AutoBridgeLabs.exe activate ABL1-XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX
-
-# Offline audit, deterministic repair, and ERP spool daemon
-.\AutoBridgeLabs.exe audit .\shipment_856.edi --oem FORD-AIAG-B10
-.\AutoBridgeLabs.exe repair .\shipment_856.edi --out .\certified_856.edi
-.\AutoBridgeLabs.exe watch --in C:\ERP\outbound --out C:\AS2\send</pre>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap row-between">
-      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
-      <div class="footer-links">
-        <a href="security.html">About &amp; Security</a>
-        <a href="pricing.html">Billing</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-      </div>
-    </div>
-  </footer>
-
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="activate.html">Retrieve key</a></div>
+    <div class="footer-links"><a href="errors/index.html">Error guides</a><a href="guides/green-997-red-824-automotive-856.html">997 &amp; 824</a><a href="guides/ford-aiag-b10-label-serials-1j-5j-6j.html">Label serials</a><a href="guides/autobridge-public-benchmark.html">Benchmark</a><a href="comparisons.html">Comparison</a></div>
+    <div class="footer-links"><a href="security.html">About &amp; security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
 </body>
 </html>

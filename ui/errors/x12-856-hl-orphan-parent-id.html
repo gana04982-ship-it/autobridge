@@ -6,8 +6,6 @@
   <title>Orphaned HL Parent IDs in X12 856: How to Detect &amp; Fix Broken Hierarchy Trees — AutoBridge Labs</title>
   <meta name="description" content="How to detect and fix orphaned HL02 parent ID references in ANSI X12 856 automotive ASNs (S -> O -> T -> P -> I) with sanitized examples and deterministic AST repair steps." />
   <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/errors/x12-856-hl-orphan-parent-id.html" />
-  <link rel="icon" type="image/png" href="../logo_icon.png" />
-  <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,44 +58,41 @@
     ]
   }
   </script>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../view.js"></script>
 </head>
-<body>
+<body class="page-reference">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar no-print">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="../xray.html">X-Ray</a><a href="../inspector.html?mode=online">Studio trial</a><a href="../download.html">Windows</a><a href="../pricing.html">Pricing</a><a href="../security.html">About &amp; security</a><a href="../activate.html">Retrieve key</a></nav>
+  </div>
+</header>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="../index.html" class="brand">
-        <img src="../logo_brand_transparent.png" alt="AutoBridge Labs" />
-        <span class="mono muted" style="font-size: 12px;">/ Error Guides</span>
-      </a>
-      <nav class="nav-links">
-        <a href="../xray.html">856 X-Ray</a>
-        <a href="../guides/green-997-red-824-automotive-856.html">997 vs 824</a>
-        <a href="../guides/autobridge-public-benchmark.html">Benchmark</a>
-        <a href="../download.html">Offline .EXE</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap-md stack-lg" style="padding-top: 44px; padding-bottom: 64px; flex: 1;">
+<main id="main" class="wrap guide">
+    <a href="index.html">← All error guides</a>
     <section class="stack-sm">
       <span class="badge badge-crimson">HL_ORPHAN_PARENT &bull; FORD AIAG B-10</span>
-      <h1 style="margin: 0; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.025em; color: #ffffff;">
+      <h1>
         Orphaned HL Parent IDs in X12 856: How to Detect and Fix Broken Hierarchy Trees
       </h1>
-      <p class="muted" style="margin: 0; font-size: 15px;">
+      <p class="muted">
         An orphaned <code class="mono text-white">HL02</code> pointer breaks the shipment tree without breaking individual segment syntax, risking manual receiving holds, compliance chargebacks, and delayed trucks.
       </p>
     </section>
 
     <section class="card card-pad stack-sm">
-      <h2 style="margin: 0; font-size: 20px; color: #ffffff;">What Causes an Orphaned HL02 Pointer?</h2>
-      <p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6;">
+      <h2>What Causes an Orphaned HL02 Pointer?</h2>
+      <p class="muted">
         Orphaned <code class="mono text-white">HL02</code> references typically happen when an ERP or middleware script deletes a pallet/pack loop, consolidates multi-order mixed racks out of order, or resets an internal counter mid-export. The resulting file still passes line-level syntax checks while pointing a child node to a parent ID that does not exist.
       </p>
-      <div class="grid-2" style="margin-top: 8px;">
-        <div class="card-inset stack-xs" style="padding: 14px;">
-          <div class="mono text-crimson" style="font-size: 11px;">BROKEN TREE (HL*4 REFERENCES MISSING PARENT 88)</div>
-          <pre class="mono" style="margin: 0; font-size: 12px; color: #f87171; overflow-x: auto;">HL*1**S~
+      <div class="grid-2">
+        <div class="card-inset stack-xs">
+          <div class="mono text-crimson">BROKEN TREE (HL*4 REFERENCES MISSING PARENT 88)</div>
+          <pre class="mono">HL*1**S~
 HL*2*1*O~
 PRF*PO-554433~
 HL*3*2*T~
@@ -106,9 +101,9 @@ HL*4*88*P~
 MAN*GM*3S000123456789012345~
 HL*5*4*I~</pre>
         </div>
-        <div class="card-inset stack-xs" style="padding: 14px;">
-          <div class="mono text-sage" style="font-size: 11px;">REPAIRED TREE (LINKED TO PARENT TARE HL*3)</div>
-          <pre class="mono" style="margin: 0; font-size: 12px; color: #34d399; overflow-x: auto;">HL*1**S~
+        <div class="card-inset stack-xs">
+          <div class="mono text-sage">REPAIRED TREE (LINKED TO PARENT TARE HL*3)</div>
+          <pre class="mono">HL*1**S~
 HL*2*1*O~
 PRF*PO-554433~
 HL*3*2*T~
@@ -121,11 +116,11 @@ HL*5*4*I~</pre>
     </section>
 
     <section class="card card-pad stack-sm">
-      <h2 style="margin: 0; font-size: 20px; color: #ffffff;">How to Detect and Repair Orphaned HL Nodes</h2>
-      <p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6;">
+      <h2>How to Detect and Repair Orphaned HL Nodes</h2>
+      <p class="muted">
         Parse the transaction set into an in-memory graph rather than scanning lines with regex. Every non-root <code class="mono text-white">HL</code> segment must reference a previously seen <code class="mono text-white">HL01</code> ID at a valid ancestor level.
       </p>
-      <ol class="muted" style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7;">
+      <ol class="muted">
         <li>Index every <code class="mono text-white">HL</code> segment sequentially by <code class="mono text-white">HL01</code> starting at <code class="mono text-white">1</code> (<code class="mono text-white">HL*1**S~</code> with empty <code class="mono text-white">HL02</code>).</li>
         <li>Verify each subsequent node's <code class="mono text-white">HL02</code> exists in the already-parsed node map and precedes the current line.</li>
         <li>Check that the level transition is valid (for example, <code class="mono text-white">P</code> under <code class="mono text-white">T</code>, <code class="mono text-white">I</code> under <code class="mono text-white">P</code> or <code class="mono text-white">T</code>) rather than flattening pallets into cartons.</li>
@@ -134,18 +129,18 @@ HL*5*4*I~</pre>
     </section>
 
     <section class="card card-pad stack-sm">
-      <h2 style="margin: 0; font-size: 20px; color: #ffffff;">Why Deleting Pallets to Pass Syntax Fails</h2>
-      <p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6;">
+      <h2>Why Deleting Pallets to Pass Syntax Fails</h2>
+      <p class="muted">
         In our public Ford AIAG B-10 repair benchmark, <code class="mono text-white">openai/gpt-oss-120b</code> cleared syntax checks on <code class="mono text-white">case_02</code>, <code class="mono text-white">case_03</code>, and <code class="mono text-white">case_06</code> by wiping out <code class="mono text-white">HL*T</code> pallet counts and moving <code class="mono text-white">1J</code> serials onto <code class="mono text-white">HL*P</code> carton nodes. Always compare repaired outputs against the source shipment manifest so structural repairs never drop cargo hierarchy.
       </p>
     </section>
 
-    <section class="card card-pad stack-sm" style="border-color: rgba(16, 185, 129, 0.35);">
-      <div class="row-between" style="gap: 16px; flex-wrap: wrap;">
-        <div class="stack-xs" style="max-width: 540px;">
+    <section class="card card-pad stack-sm">
+      <div class="row-between">
+        <div class="stack-xs">
           <span class="badge badge-sage">ZERO UPLOAD &bull; NO LOGIN</span>
-          <h2 style="margin: 0; font-size: 19px; color: #ffffff;">Inspect Your HL Tree in Browser X-Ray</h2>
-          <p class="muted" style="margin: 0; font-size: 13px;">
+          <h2>Inspect Your HL Tree in Browser X-Ray</h2>
+          <p class="muted">
             Test the preloaded Ford sample locally in your browser to visualize orphaned <code class="mono text-white">HL02</code> pointers with zero server upload.
           </p>
         </div>
@@ -154,17 +149,13 @@ HL*5*4*I~</pre>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap row-between">
-      <div>&copy; 2026 AutoBridge Labs &bull; <a href="index.html">All Error Guides</a></div>
-      <div class="footer-links">
-        <a href="../xray.html">856 X-Ray</a>
-        <a href="../guides/green-997-red-824-automotive-856.html">997 vs 824</a>
-        <a href="../guides/ford-aiag-b10-label-serials-1j-5j-6j.html">1J/5J/6J Serials</a>
-        <a href="../guides/autobridge-public-benchmark.html">Benchmark</a>
-      </div>
-    </div>
-  </footer>
-
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="../xray.html">X-Ray</a><a href="../inspector.html?mode=online">Studio trial</a><a href="../download.html">Windows</a><a href="../pricing.html">Pricing</a><a href="../activate.html">Retrieve key</a></div>
+    <div class="footer-links"><a href="../errors/index.html">Error guides</a><a href="../guides/green-997-red-824-automotive-856.html">997 &amp; 824</a><a href="../guides/ford-aiag-b10-label-serials-1j-5j-6j.html">Label serials</a><a href="../guides/autobridge-public-benchmark.html">Benchmark</a><a href="../comparisons.html">Comparison</a></div>
+    <div class="footer-links"><a href="../security.html">About &amp; security</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
 </body>
 </html>

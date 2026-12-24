@@ -4,30 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — AutoBridge Labs</title>
-  <link rel="icon" type="image/png" href="logo_icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="view.js"></script>
 </head>
-<body>
+<body class="page-privacy">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar no-print">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
+  </div>
+</header>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="index.html" class="brand">
-        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
-        <span class="badge">Privacy</span>
-      </a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="pricing.html">Billing</a>
-        <a href="security.html">About</a>
-        <a href="inspector.html">Studio</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="legal-body">
-    <div class="divider-b" style="padding-bottom: 20px; margin-bottom: 24px;">
+<main id="main" class="wrap public-page legal-layout">
+  <aside><details open><summary>On this page</summary><nav><a href="#section-1">1. Our Core Privacy Principle: Zero-Data Retention</a><a href="#section-2">2. Zero Tracking & No Commercial Analytics</a><a href="#section-3">3. Information Collected Automatically by Web Infrastructure</a><a href="#section-4">4. Proprietary Manufacturing Data & Trade Secrets</a><a href="#section-5">5. Global Compliance Alignment (GDPR & CCPA/CPRA)</a><a href="#section-6">6. Contact & Data Protection Officer</a></nav></details>
+  <button class="link" id="printDoc" type="button">Print document</button></aside>
+  <article class="legal-body">
+    <div class="divider-b">
       <span class="badge">EFFECTIVE NOVEMBER 24, 2026</span>
-      <h1 style="margin-top: 10px;">Automotive Supply Chain Privacy Policy</h1>
+      <h1>Automotive Supply Chain Privacy Policy</h1>
       <p>
         AutoBridge Labs (&ldquo;AutoBridge&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), an autonomous industrial systems division of <strong class="text-white">Sarkaar Groups</strong>, respects and enforces strict data confidentiality. This Privacy Policy details how we handle information across our web applications, pre-flight tools, and verification engines.
       </p>
@@ -36,7 +33,7 @@
     <div>
       
       <div>
-        <h2 class="text-lg font-bold text-white mb-3">1. Our Core Privacy Principle: Zero-Data Retention</h2>
+        <h2 class="text-lg font-bold text-white mb-3" id="section-1" tabindex="-1">1. Our Core Privacy Principle: Zero-Data Retention</h2>
         <p>
           Unlike conventional software platforms, AutoBridge is architected under <strong class="text-white">Privacy by Design (GDPR Art. 25)</strong>:
         </p>
@@ -48,7 +45,7 @@
       </div>
 
       <div>
-        <h2 class="text-lg font-bold text-white mb-3">2. Zero Tracking & No Commercial Analytics</h2>
+        <h2 class="text-lg font-bold text-white mb-3" id="section-2" tabindex="-1">2. Zero Tracking & No Commercial Analytics</h2>
         <p>
           We respect operational engineering privacy:
         </p>
@@ -60,7 +57,7 @@
       </div>
 
       <div>
-        <h2 class="text-lg font-bold text-white mb-3">3. Information Collected Automatically by Web Infrastructure</h2>
+        <h2 class="text-lg font-bold text-white mb-3" id="section-3" tabindex="-1">3. Information Collected Automatically by Web Infrastructure</h2>
         <p>
           When you request static web assets (HTML, CSS, JS, images) from our public CDN/hosting infrastructure (such as GitHub Pages or Cloudflare), standard HTTP request headers are processed in real-time by the host network for transmission:
         </p>
@@ -74,7 +71,7 @@
       </div>
 
       <div>
-        <h2 class="text-lg font-bold text-white mb-3">4. Proprietary Manufacturing Data & Trade Secrets</h2>
+        <h2 class="text-lg font-bold text-white mb-3" id="section-4" tabindex="-1">4. Proprietary Manufacturing Data & Trade Secrets</h2>
         <p>
           We recognize that automotive bill-of-material schedules, Just-In-Time (JIT) dock timings, and tier supplier codes constitute mission-critical trade secrets under the <strong class="text-white">Defend Trade Secrets Act (DTSA)</strong>. 
           Because our system operates on an isolated client-side execution model, AutoBridge never obtains custody, ownership, or licensing rights over any EDI data you inspect.
@@ -82,7 +79,7 @@
       </div>
 
       <div>
-        <h2 class="text-lg font-bold text-white mb-3">5. Global Compliance Alignment (GDPR & CCPA/CPRA)</h2>
+        <h2 class="text-lg font-bold text-white mb-3" id="section-5" tabindex="-1">5. Global Compliance Alignment (GDPR & CCPA/CPRA)</h2>
         <ul class="list-disc pl-5 space-y-1.5 text-white/90">
           <li><strong class="text-white">European Union GDPR:</strong> We collect zero personal data from end-users of the Web Inspector. No personal data processing records are generated or stored.</li>
           <li><strong class="text-white">California Consumer Privacy Act (CCPA):</strong> We do not sell, share, or monetize consumer or enterprise data. We have zero third-party commercial data partnerships.</li>
@@ -90,35 +87,30 @@
       </div>
 
       <div>
-        <h2 class="text-lg font-bold text-white mb-3">6. Contact & Data Protection Officer</h2>
+        <h2 class="text-lg font-bold text-white mb-3" id="section-6" tabindex="-1">6. Contact & Data Protection Officer</h2>
         <p>
           For privacy audits, compliance inquiries, or corporate verification:
         </p>
         <div class="legal-card">
           <p><span class="muted">Entity:</span> AutoBridge Labs (Sarkaar Groups)</p>
           <p><span class="muted">Data Protection Officer:</span> Ganesh Sarkaar</p>
-          <p><span class="muted">Email:</span> <a href="mailto:ganesh@sarkaargroups.com" class="text-sage" style="text-decoration: underline;">ganesh@sarkaargroups.com</a></p>
+          <p><span class="muted">Email:</span> <a href="mailto:ganesh@sarkaargroups.com" class="text-sage">ganesh@sarkaargroups.com</a></p>
           <p><span class="muted">Parent Domain:</span> sarkaargroups.com</p>
         </div>
       </div>
 
     </div>
 
-  </main>
+  </article>
+</main>
 
-  <footer class="footer">
-    <div class="wrap row-between">
-      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
-      <div class="footer-links">
-        <a href="pricing.html">Billing</a>
-        <a href="security.html">Security</a>
-        <a href="privacy.html" class="text-white">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-        <a href="inspector.html">Studio</a>
-      </div>
-    </div>
-  </footer>
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="inspector.html">Studio</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
 
-  <script src="edge_trial.js"></script>
+<script src="edge_trial.js"></script>
 </body>
 </html>

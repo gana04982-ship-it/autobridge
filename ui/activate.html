@@ -4,96 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>One-Time Activation Key — AutoBridge Labs</title>
-  <link rel="icon" type="image/png" href="logo_icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="view.js"></script>
 </head>
-<body>
+<body class="page-activate">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar no-print">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html" aria-current="page">Retrieve key</a></nav>
+  </div>
+</header>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="index.html" class="brand">
-        <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
-        <span class="badge">Activation</span>
-      </a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="download.html">Download .EXE</a>
-        <a href="pricing.html">Billing</a>
-      </nav>
+<main id="main" class="wrap public-page key-page">
+  <section>
+    <span class="badge" id="statusBadge" role="status">Checking receipt</span>
+    <h1 id="pageTitle">Retrieve your license key</h1>
+    <p class="lead" id="pageDesc">Use the payment or checkout ID on your receipt. It’s different from the key you enter in Windows.</p>
+    <div id="manualLookupBox" class="hidden">
+      <label for="paymentIdInput" class="field-label">Payment or checkout ID</label>
+      <div class="row"><input id="paymentIdInput" type="text" autocomplete="off" placeholder="pay_…" spellcheck="false" class="input mono">
+      <button id="fetchKeyBtn" type="button" class="btn btn-primary">Retrieve key</button></div>
     </div>
-  </header>
-
-  <main class="wrap-sm" style="padding-top: 48px; padding-bottom: 64px; flex: 1; display: flex; flex-direction: column; justify-content: center;">
-    <section class="card card-pad stack-md">
-      <div class="row-between divider-b" style="padding-bottom: 14px;">
-        <span class="badge badge-sage" id="statusBadge">VERIFIED KEY READY</span>
-        <span class="mono muted" style="font-size: 11px;">1-TIME HOME BIND</span>
-      </div>
-
-      <div class="stack-xs">
-        <h1 style="margin: 0; font-size: 22px; color: #ffffff;" id="pageTitle">Your Private One-Time License Key</h1>
-        <p class="muted" style="margin: 0; font-size: 13px;" id="pageDesc">
-          Copy this key and paste it into AutoBridgeLabs.exe on the Windows computer where it will run permanently. Once activated, it cannot be used on another device.
-        </p>
-      </div>
-
-      <div id="keyBox" class="card-inset stack-sm" style="padding: 16px;">
-        <div class="row-between">
-          <span class="mono muted" style="font-size: 11px;">ONE-TIME ENCRYPTED KEY</span>
-          <button id="copyKeyBtn" type="button" class="btn btn-primary btn-sm mono" disabled>
-            Copy Key
-          </button>
-        </div>
-        <div id="oneTimeKeyText" class="mono text-white" style="font-size: 15px; font-weight: 700; word-break: break-all;">
-          Waiting for verified payment session...
-        </div>
-        <div class="row-between mono muted" style="font-size: 11px;">
-          <span>Plan: <strong class="text-white" id="planLabel">—</strong></span>
-          <span>Term: <strong class="text-white" id="termLabel">365 days</strong></span>
-        </div>
-      </div>
-
-      <div id="manualLookupBox" class="hidden stack-sm">
-        <label class="field-label" for="paymentIdInput">Payment / Checkout Session ID</label>
-        <div class="row">
-          <input id="paymentIdInput" type="text" placeholder="pay_..." class="input mono" style="flex: 1;" />
-          <button id="fetchKeyBtn" type="button" class="btn btn-primary btn-sm">Retrieve Key</button>
-        </div>
-      </div>
-
-      <div id="errorBox" class="hidden card-inset mono text-crimson" style="padding: 12px; font-size: 12px; border-color: var(--crimson-border);"></div>
-
-      <div class="card-inset stack-xs" style="padding: 14px; font-size: 12px;">
-        <div class="mono text-white">Paid on mobile or another device?</div>
-        <div class="muted">
-          1. Tap <strong class="text-white">Copy Key</strong> and send the key to your plant PC.<br />
-          2. Open <strong class="text-white">AutoBridge Labs</strong> on that Windows PC and paste it once.<br />
-          3. Your home device stays locked offline until expiration.
-        </div>
-      </div>
-
+    <p id="receiptProgress" hidden role="status">Checking the payment receipt…</p>
+    <div id="errorBox" role="alert" class="hidden warning"></div>
+    <div id="keyBox" class="card card-pad stack-md">
+      <div class="row-between"><span>Plan <strong id="planLabel">—</strong></span><span>Term <strong id="termLabel">—</strong></span></div>
+      <div class="mono" id="oneTimeKeyText" hidden></div>
       <div class="row">
-        <a href="https://github.com/gana04982-ship-it/autobridge/releases/latest/download/AutoBridgeLabs.exe"
-           class="btn btn-primary" style="flex: 1;">
-          Download AutoBridgeLabs.exe
-        </a>
-        <a href="pricing.html" class="btn btn-ghost">Billing</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap row-between">
-      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
-      <div class="footer-links">
-        <a href="security.html">About &amp; Security</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
+        <button id="reveal" type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="oneTimeKeyText">Reveal key</button>
+        <button id="copyKeyBtn" type="button" class="btn btn-primary" disabled>Copy key</button>
       </div>
     </div>
-  </footer>
+  </section>
+  <aside><h2>On the plant PC</h2><ol class="steps">
+    <li><a href="download.html" target="_blank" rel="noopener">Install AutoBridge Labs ↗</a></li>
+    <li>Open it on the workstation that will keep this license.</li>
+    <li>Paste the key and activate on that computer.</li>
+  </ol><p>Use your organization’s approved method to transfer a key. Never include it in a support request.</p>
+  <a href="mailto:ganesh@sarkaargroups.com?subject=Key%20retrieval">Get help with a key</a></aside>
+</main>
 
-  <script>
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="activate.html">Retrieve key</a></div>
+    <div class="footer-links"><a href="errors/index.html">Error guides</a><a href="guides/green-997-red-824-automotive-856.html">997 &amp; 824</a><a href="guides/ford-aiag-b10-label-serials-1j-5j-6j.html">Label serials</a><a href="guides/autobridge-public-benchmark.html">Benchmark</a><a href="comparisons.html">Comparison</a></div>
+    <div class="footer-links"><a href="security.html">About &amp; security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
+
+<script>
     const EDGE_API = "https://autobridge-edge.gana04982-ship-it.workers.dev";
     let currentKey = "";
 

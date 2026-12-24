@@ -4,67 +4,63 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Activate Home Device — AutoBridge Labs</title>
-  <link rel="icon" type="image/png" href="logo_icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="view.js"></script>
 </head>
-<body style="justify-content: center; align-items: center; padding: 24px 16px;">
-
-  <main class="wrap-sm" style="padding: 0;">
+<body class="page-locked">
+<a href="#main" class="skip">Skip to content</a>
+<main id="main" class="wrap-sm">
     <section class="card card-pad stack-md">
-      <div class="row-between divider-b" style="padding-bottom: 14px;">
-        <div class="brand">
-          <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
+      <div class="row-between divider-b">
+        <div class="brand lock-brand">
+          AutoBridge<span>Labs</span>
           <span class="badge">Offline Engine</span>
         </div>
         <span class="badge badge-crimson"><span class="dot"></span>LOCKED</span>
       </div>
 
       <div class="stack-xs">
-        <h1 style="margin: 0; font-size: 22px; color: #ffffff;">Enter One-Time License Key</h1>
-        <p class="muted" style="margin: 0; font-size: 13px;">
-          Paste your activation key once to lock AutoBridge Labs to this home workstation. After activation, all audits, repairs, and certificates run 100% offline until your expiry date.
+        <h1>Activate this workstation</h1>
+        <p class="muted">
+          Check the computer before you continue. This key binds to one Windows workstation for the license term.
         </p>
       </div>
 
-      <div class="card-inset row-between mono" style="padding: 12px 14px; font-size: 12px;">
-        <span class="muted">Home Device ID:</span>
-        <span id="deviceFp" class="text-white" style="font-weight: 600;">Loading...</span>
+      <div class="card-inset row-between mono">
+        <span class="muted">This workstation</span>
+        <span id="deviceFp" class="text-white">Loading...</span>
       </div>
 
       <form id="activateForm" class="stack-sm">
         <div>
           <label for="licenseKeyInput" class="field-label">Private One-Time Key</label>
           <input id="licenseKeyInput"
-                 type="text"
+                 type="password"
                  autocomplete="off"
                  spellcheck="false"
                  placeholder="ABL1-XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"
                  class="input mono" />
         </div>
 
+        <label class="row"><input type="checkbox" id="showLicense"> Show key</label>
         <button id="activateBtn" type="submit" class="btn btn-primary btn-block">
-          Activate Home Device &rarr;
+          Activate this PC
         </button>
 
-        <p class="muted" style="margin: 0; font-size: 11px; text-align: center; padding-top: 4px;">
-          No key yet? Complete the billing to get your key on our web portal:
-          <a href="https://autobridge.sarkaargroups.com/ui/pricing.html" target="_blank" rel="noopener noreferrer"
-             class="mono text-sage" style="text-decoration: underline;">
-            https://autobridge.sarkaargroups.com/ui/pricing.html
-          </a>
-        </p>
+        <p class="note">Use the key from your purchase receipt. Contact your administrator if you need help.</p>
       </form>
 
-      <div id="statusBox" class="hidden card-inset mono" style="padding: 12px; font-size: 12px;"></div>
+      <div id="statusBox" role="status" class="hidden card-inset mono"></div>
 
-      <div class="divider-t row-between mono subtle" style="padding-top: 12px; font-size: 11px;">
+      <div class="divider-t row-between mono subtle">
         <span>Zero cloud EDI uploads</span>
         <span>1 key = 1 permanent home PC</span>
       </div>
     </section>
   </main>
 
-  <script>
+<script>
     async function checkCurrentLicense() {
       try {
         const resp = await fetch("/api/license");

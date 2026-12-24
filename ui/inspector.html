@@ -4,161 +4,101 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AutoBridge Labs — Pre-Flight Studio</title>
-  <link rel="icon" type="image/png" href="logo_icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="view.js"></script>
 </head>
-<body>
-
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <div class="row" style="gap: 14px;">
-        <a href="index.html" class="brand">
-          <img src="logo_brand_transparent.png" alt="AutoBridge Labs" />
-          <span class="mono muted" style="font-size: 12px;">/ Studio</span>
-        </a>
-        <span id="offlineLicenseStatus" class="hidden"></span>
-      </div>
-
-      <div class="seg-group" role="group" aria-label="OEM Ruleset">
+<body class="page-inspector">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar tool-bar">
+  <div class="tool-inner">
+    <div class="row"><a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a><strong class="mode">Studio</strong><span id="offlineLicenseStatus" class="hidden"></span></div>
+    <div class="row">
+      <a class="web-only-ui" href="download.html">Windows</a>
+      <a class="web-only-ui" href="pricing.html">Pricing</a>
+      <button id="topUploadTriggerBtn" type="button" class="btn btn-secondary btn-sm"><span id="topUploadBtnText">New file</span></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="workspace">
+  <div class="profiles"><span class="field-label">Check against</span><div class="seg-group" role="group" aria-label="OEM Ruleset">
         <button type="button" data-oem="FORD" class="oem-btn seg-btn active">Ford AIAG B-10</button>
         <button type="button" data-oem="GM" class="oem-btn seg-btn">GM 1724</button>
         <button type="button" data-oem="STELLANTIS" class="oem-btn seg-btn">Stellantis</button>
+      </div></div>
+  <section id="uploadState" class="intake">
+    <div>
+      <span class="eyebrow">ANSI X12 856 / Studio</span>
+      <h1 tabindex="-1">Check an 856</h1>
+      <p class="lead">Check an automotive ASN and prepare a driver record. You can compare the original with the proposed copy before downloading.</p>
+      <p class="web-only-ui warning">Each online file check, including a sample, uses a trial file allowance. Certificates are counted separately.</p>
+      <details><summary>How files are handled</summary>
+        <p>Checks run in the browser or on the licensed workstation. The Studio trial requests an allowance online. <a href="security.html" target="_blank" rel="noopener">See data handling ↗</a></p>
+      </details>
+    </div>
+    <div class="intake-form">
+      <div id="mainDropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose an EDI file">
+        <input id="mainFileInput" type="file" accept=".edi,.x12,.txt" class="hidden">
+        <svg viewBox="0 0 36 40" width="36" height="40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 2H22L31 11V38H5Z M22 2V11H31 M11 18H25M11 24H25M11 30H18"/></svg>
+        <strong>Choose a file or drop it here</strong><span class="mono">.edi, .x12 or .txt · one file</span>
+        <span class="note">Selecting a file starts the check.</span>
       </div>
-
-      <div class="row" style="gap: 8px;">
-        <a href="download.html" class="btn btn-ghost btn-sm mono nav-hide-mobile">Offline .EXE</a>
-        <a href="pricing.html" class="btn btn-ghost btn-sm mono nav-hide-mobile">Billing</a>
-        <button id="topUploadTriggerBtn" type="button" class="btn btn-secondary btn-sm">
-          <span id="topUploadBtnText">Open .EDI</span>
-        </button>
+      <button class="disclose" id="togglePasteSectionBtn" type="button" aria-expanded="false" aria-controls="pasteContainer"><span id="pasteChevron" aria-hidden="true">▶</span> Paste raw X12</button>
+      <div class="hidden" id="pasteContainer">
+        <label class="field-label" for="rawPasteArea">Raw X12, including ISA and IEA</label>
+        <textarea rows="7" class="textarea" id="rawPasteArea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ISA*00*…"></textarea>
+        <div class="row-between"><button class="link" type="button" id="clearPaste">Clear text</button><button id="submitPasteBtn" class="btn btn-primary" type="button">Run check</button></div>
+      </div>
+      <div class="samples"><span class="note">Try a sample</span><div class="row"><button type="button" id="loadDemoBtn">Ford · parent and dates</button></div></div>
+    </div>
+  </section>
+  <section id="auditResultsState" class="hidden results">
+    <div class="row-between file-header">
+      <div class="row mono"><strong id="activeFileName"></strong><span id="segmentSummary"></span><span id="rulesBadge"></span></div>
+      <div class="row"><button class="btn btn-ghost btn-sm" id="auditAnotherFileBtn" type="button">Inspect another</button><button id="resetDemoBtn" class="btn btn-ghost btn-sm" type="button">Reset sample</button></div>
+    </div>
+    <div class="row-between verdict" id="statusCard">
+      <div><span id="statusPill" class="badge" role="status">Checking</span>
+        <h2 tabindex="-1" id="statusHeadline">Checking file…</h2><p id="statusSubtext"></p>
+      </div>
+      <div id="actionButtonGroup" class="result-actions"></div>
+    </div>
+    <div class="facts">
+      <span>BOL / reference<strong id="metaBol"></strong></span><span>PO<strong id="metaPo"></strong></span>
+      <span>SCAC<strong id="metaScac"></strong></span><span>Trailer<strong id="metaTrailer"></strong></span><span>Shipper ID<strong id="metaDuns"></strong></span>
+    </div>
+    <div class="bench">
+      <div class="evidence"><div class="panel-title"><h3>Findings &amp; changes</h3><span class="note" id="engineSourceTag"></span></div>
+        <div id="issuesList" class="findings"></div>
+      </div>
+      <div class="compare">
+        <div class="panel-title"><h3>Segment comparison</h3>
+          <div class="row"><label><input type="checkbox" id="wrapSource"> Wrap</label>
+          <button type="button" class="link" id="findToggle" aria-expanded="false" aria-controls="searchBar">Find</button></div>
+        </div>
+        <div hidden id="searchBar"><input class="input" id="seek" aria-label="Find segment text" type="search" placeholder="Find in either column">
+          <span role="status" id="matchCount"></span><button type="button" id="previous" aria-label="Previous match">↑</button><button type="button" id="next" aria-label="Next match">↓</button></div>
+        <div class="code-pair">
+          <div><h4>Original <span></span></h4><div tabindex="0" role="region" aria-label="Original segments" class="source" id="rawLinesView"></div></div>
+          <div><h4>Proposed copy <span></span></h4><div tabindex="0" role="region" aria-label="Proposed segments" class="source" id="cleanLinesView"></div></div>
+        </div>
+        <p class="note">Each column has its own segment numbers. Check proposed changes against the shipping records.</p>
       </div>
     </div>
-  </header>
 
-  <main class="wrap-md" style="padding-top: 28px; padding-bottom: 48px; flex: 1;">
+  </section>
+</main>
 
-    <!-- STATE 1: UPLOAD / INGESTION WORKBENCH -->
-    <section id="uploadState" class="stack-lg">
-      <div class="stack-xs">
-        <span class="badge badge-sage"><span class="dot"></span>AST ENGINE READY &bull; ZERO DATA UPLOADED</span>
-        <h1 style="margin: 0; font-size: 26px; letter-spacing: -0.025em; color: #ffffff;">Inspect ANSI X12 856 ASN</h1>
-        <p class="muted" style="margin: 0; font-size: 13px;">
-          Drop an EDI payload below to catch loop hierarchy breaks, packaging mismatches, timeline drift, and SE01 trailer errors before transmission.
-        </p>
-      </div>
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="inspector.html">Studio</a><a href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
 
-      <div class="card card-pad stack-md">
-        <div id="mainDropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload EDI file">
-          <input id="mainFileInput" type="file" accept=".edi,.x12,.txt" class="hidden" />
-          <div style="font-size: 15px; font-weight: 600; color: #ffffff;">Drop EDI 856 file here or click to browse</div>
-          <div class="mono subtle" style="font-size: 12px; margin-top: 6px;">Supports .edi, .x12, .txt &bull; Audited strictly locally</div>
-        </div>
+<script src="edge_trial.js"></script>
 
-        <div class="stack-xs">
-          <button id="togglePasteSectionBtn" type="button" class="btn btn-ghost btn-sm mono">
-            <span id="pasteChevron">&#9654;</span> Paste Raw EDI Payload
-          </button>
-          <div id="pasteContainer" class="hidden stack-sm" style="padding-top: 6px;">
-            <textarea id="rawPasteArea" rows="5" class="textarea"
-                      placeholder="ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *...~"></textarea>
-            <div style="display: flex; justify-content: flex-end;">
-              <button id="submitPasteBtn" type="button" class="btn btn-primary btn-sm">Audit Pasted Payload &rarr;</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="divider-t row-between mono" style="padding-top: 14px; font-size: 12px;">
-          <span class="muted">Need a test payload?</span>
-          <button id="loadDemoBtn" type="button" class="btn btn-ghost btn-sm">
-            Load Sample Ford 856 Trap &rarr;
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- STATE 2: AUDIT & REPAIR WORKBENCH -->
-    <section id="auditResultsState" class="hidden stack-md">
-      <div class="row-between mono muted" style="font-size: 12px;">
-        <div>
-          <strong id="activeFileName" class="text-white">SAMPLE_856.edi</strong>
-          <span>&bull;</span>
-          <span id="segmentSummary" class="tabular">0 segments</span>
-          <span>&bull;</span>
-          <span id="rulesBadge">Ruleset: Ford AIAG B-10</span>
-        </div>
-        <div class="row" style="gap: 10px;">
-          <button id="auditAnotherFileBtn" type="button" class="btn btn-ghost btn-sm">&larr; Open Another File</button>
-          <button id="resetDemoBtn" type="button" class="btn btn-ghost btn-sm">Reset Sample</button>
-        </div>
-      </div>
-
-      <!-- STATUS BANNER -->
-      <div id="statusCard" class="card card-pad row-between" style="border-color: var(--crimson-border);">
-        <div class="stack-xs" style="max-width: 540px;">
-          <span id="statusPill" class="badge badge-crimson"><span class="dot"></span>DOCK REJECTION RISK</span>
-          <h2 id="statusHeadline" class="tabular" style="margin: 0; font-size: 24px; color: #ffffff;">
-            Checking payload...
-          </h2>
-          <p id="statusSubtext" class="muted" style="margin: 0; font-size: 13px;"></p>
-        </div>
-        <div id="actionButtonGroup" class="stack-xs" style="text-align: right;"></div>
-      </div>
-
-      <!-- EXTRACTED SHIPMENT SUMMARY STRIP (Real parsed metadata, never faked) -->
-      <div class="card mono" style="padding: 12px 16px; font-size: 12px;">
-        <div class="row-between muted">
-          <span>BOL: <strong id="metaBol" class="text-white">&mdash;</strong></span>
-          <span>PO: <strong id="metaPo" class="text-white">&mdash;</strong></span>
-          <span>SCAC: <strong id="metaScac" class="text-white">&mdash;</strong></span>
-          <span>Trailer: <strong id="metaTrailer" class="text-white">&mdash;</strong></span>
-          <span>Shipper ID: <strong id="metaDuns" class="text-white">&mdash;</strong></span>
-        </div>
-      </div>
-
-      <!-- ISSUES / REPAIRS APPLIED -->
-      <section class="card" style="overflow: hidden;">
-        <div class="divider-b row-between" style="padding: 12px 16px;">
-          <span class="mono muted" style="font-size: 11px; text-transform: uppercase;">Validation &amp; Repair Log</span>
-          <span id="engineSourceTag" class="mono subtle" style="font-size: 11px;">AST Engine</span>
-        </div>
-        <div id="issuesList"></div>
-      </section>
-
-      <!-- LIVE RAW VS REPAIRED DIFF WORKBENCH (Always visible cleanly) -->
-      <section class="card" style="overflow: hidden;">
-        <div class="divider-b row-between" style="padding: 12px 16px;">
-          <span class="mono muted" style="font-size: 11px; text-transform: uppercase;">Side-by-Side Segment Diff</span>
-          <span class="mono subtle" style="font-size: 11px;">Original vs Certified Output</span>
-        </div>
-        <div class="grid-2" style="gap: 0;">
-          <div class="card-inset" style="border: 0; border-right: 1px solid var(--border); border-radius: 0; padding: 12px; overflow-x: auto;">
-            <div class="mono subtle" style="font-size: 11px; margin-bottom: 8px;">ORIGINAL INPUT</div>
-            <div id="rawLinesView"></div>
-          </div>
-          <div class="card-inset" style="border: 0; border-radius: 0; padding: 12px; overflow-x: auto;">
-            <div class="mono subtle" style="font-size: 11px; margin-bottom: 8px;">REPAIRED / OUTPUT</div>
-            <div id="cleanLinesView"></div>
-          </div>
-        </div>
-      </section>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="wrap row-between">
-      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
-      <div class="footer-links">
-        <a href="pricing.html">Billing</a>
-        <a href="security.html">Security</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="edge_trial.js"></script>
-  <script>
+<script>
     const SAMPLE_EDI = [
       "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1430*U*00401*000000948*0*P*>~",
       "GS*SH*SUPPLIER*FORDMOTOR*20261119*1430*948*X*004010~",
