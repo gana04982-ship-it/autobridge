@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ford AIAG B-10 Label Serials (1J, 5J, 6J): MAN Segment Mismatches &amp; Checks — AutoBridge Labs</title>
+  <meta name="description" content="Understanding 1J, 5J, and 6J license plate serial prefixes in automotive X12 856 MAN*GM segments, common mismatches, and deterministic validation checks." />
+  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/guides/ford-aiag-b10-label-serials-1j-5j-6j.html" />
+  <link rel="icon" type="image/png" href="../logo_icon.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Ford AIAG B-10 Label Serials (1J, 5J, 6J): Common MAN Segment Mismatches and Validation Checks",
+    "description": "How to validate 1J, 5J, and 6J serial prefixes in automotive X12 856 MAN segments and prevent duplicate, missing, or misassigned barcode serials.",
+    "author": {
+      "@type": "Organization",
+      "name": "AutoBridge Labs (Sarkaar Groups)",
+      "url": "https://autobridge.sarkaargroups.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AutoBridge Labs (Sarkaar Groups)"
+    },
+    "mainEntityOfPage": "https://autobridge.sarkaargroups.com/ui/guides/ford-aiag-b10-label-serials-1j-5j-6j.html",
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the difference between 1J, 5J, and 6J license plate serials?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under AIAG B-10 / ANSI MH10.8.2 data identifier conventions, 1J identifies an individual handling unit (such as a single container or single-part pack), 5J identifies a mixed master load, and 6J identifies a master load containing identical items. Always confirm the exact prefix required by your customer's specific Ford EDI implementation guide."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is AIAG B-10 a complete Ford EDI 856 implementation specification?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. AIAG B-10 is an automotive trading-partner labeling guideline, not a complete EDI implementation guide. Suppliers must verify customer-specific X12 856 segment requirements against their official Ford implementation documentation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do label reprints cause MAN segment failures in X12 856 files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When a floor operator reprints a damaged barcode label with a new serial number, the physical pallet or carton carries a different ID than the ERP pick snapshot unless the reprint syncs back before the 856 is generated. That mismatch risks receiving scan failures, manual holds, and compliance chargebacks."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="../index.html" class="brand">
+        <img src="../logo_brand_transparent.png" alt="AutoBridge Labs" />
+        <span class="mono muted" style="font-size: 12px;">/ Guides</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../xray.html">856 X-Ray</a>
+        <a href="../errors/index.html">Error Guides</a>
+        <a href="green-997-red-824-automotive-856.html">997 vs 824</a>
+        <a href="autobridge-public-benchmark.html">Benchmark</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-md stack-lg" style="padding-top: 44px; padding-bottom: 64px; flex: 1;">
+    <section class="stack-sm">
+      <span class="badge badge-sage">AIAG B-10 &bull; MAN SEGMENT VALIDATION</span>
+      <h1 style="margin: 0; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.025em; color: #ffffff;">
+        Ford AIAG B-10 Label Serials (1J, 5J, 6J): Common MAN Segment Mismatches and Validation Checks
+      </h1>
+      <p class="muted" style="margin: 0; font-size: 15px;">
+        Missing, truncated, duplicate, or misassigned <code class="mono text-white">MAN*GM</code> serials break automated receiving scans even when envelope syntax is clean.
+      </p>
+    </section>
+
+    <section class="card card-pad stack-sm">
+      <h2 style="margin: 0; font-size: 20px; color: #ffffff;">How 1J, 5J, and 6J Prefixes Differ</h2>
+      <p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6;">
+        Data identifiers distinguish packaging configurations so dock scanners know whether they are reading an individual container or a master pallet load. Note that AIAG B-10 is a labeling guideline rather than a complete Ford EDI implementation guide, so verify exact prefix rules against your customer's implementation guide.
+      </p>
+      <div class="card-inset" style="padding: 14px; overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border); text-align: left; color: #a1a1aa;">
+              <th style="padding: 8px 10px;">Prefix</th>
+              <th style="padding: 8px 10px;">Typical Packaging Level</th>
+              <th style="padding: 8px 10px;">Common Risk</th>
+            </tr>
+          </thead>
+          <tbody class="muted">
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td class="mono text-white" style="padding: 8px 10px;">1J</td>
+              <td style="padding: 8px 10px;">Individual handling unit / single container</td>
+              <td style="padding: 8px 10px;">Placed on wrong HL level, truncated, or duplicated</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td class="mono text-white" style="padding: 8px 10px;">5J</td>
+              <td style="padding: 8px 10px;">Mixed master load (multiple part numbers)</td>
+              <td style="padding: 8px 10px;">Missing child pack serials under the mixed tare node</td>
+            </tr>
+            <tr>
+              <td class="mono text-white" style="padding: 8px 10px;">6J</td>
+              <td style="padding: 8px 10px;">Master load of identical items</td>
+              <td style="padding: 8px 10px;">Used where customer spec expects 1J/5J, or stale after reprint</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card card-pad stack-sm">
+      <h2 style="margin: 0; font-size: 20px; color: #ffffff;">Common MAN*GM Mismatches in Outbound 856 Files</h2>
+      <p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6;">
+        Most serial failures stem from empty <code class="mono text-white">MAN02</code> values, duplicated barcodes across two pallets, or pallet-level serials reassigned to carton (<code class="mono text-white">P</code>) nodes. Every <code class="mono text-white">HL*...*T</code> tare node must carry a non-empty, unique barcode serial.
+      </p>
+      <div class="grid-2" style="margin-top: 8px;">
+        <div class="card-inset stack-xs" style="padding: 14px;">
+          <div class="mono text-crimson" style="font-size: 11px;">EMPTY / DUPLICATE MAN*GM (FAILS DOCK SCAN)</div>
+          <pre class="mono" style="margin: 0; font-size: 12px; color: #f87171; overflow-x: auto;">HL*3*2*T~
+MAN*GM*~
+HL*4*3*P~
+MAN*GM*3S000123456789000001~</pre>
+        </div>
+        <div class="card-inset stack-xs" style="padding: 14px;">
+          <div class="mono text-sage" style="font-size: 11px;">UNIQUE, POPULATED SERIALS (PASSES CHECK)</div>
+          <pre class="mono" style="margin: 0; font-size: 12px; color: #34d399; overflow-x: auto;">HL*3*2*T~
+MAN*GM*1J000123456789000001~
+HL*4*3*P~
+MAN*GM*3S000123456789000001~</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-pad stack-sm">
+      <h2 style="margin: 0; font-size: 20px; color: #ffffff;">Numbered Validation Checks</h2>
+      <p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6;">
+        Run these deterministic checks before releasing any automotive 856 file. They verify internal serial consistency in the document before transmission.
+      </p>
+      <ol class="muted" style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7;">
+        <li>Require a non-empty <code class="mono text-white">MAN*GM</code> (or partner-specified qualifier) segment under every <code class="mono text-white">HL*...*T</code> tare node.</li>
+        <li>Reject duplicate <code class="mono text-white">MAN02</code> serial numbers anywhere inside the same shipment transmission.</li>
+        <li>Verify serial prefixes match the packaging level required by your customer's official EDI implementation guide (<code class="mono text-white">1J</code>, <code class="mono text-white">5J</code>, or <code class="mono text-white">6J</code>).</li>
+        <li>Diff carton and pallet serial lists against the ERP/WMS shipment manifest so last-minute label reprints do not drift out of sync.</li>
+      </ol>
+    </section>
+
+    <section class="card card-pad stack-sm" style="border-color: rgba(16, 185, 129, 0.35);">
+      <div class="row-between" style="gap: 16px; flex-wrap: wrap;">
+        <div class="stack-xs" style="max-width: 540px;">
+          <span class="badge badge-sage">ZERO UPLOAD &bull; NO LOGIN</span>
+          <h2 style="margin: 0; font-size: 19px; color: #ffffff;">Test the Preloaded Ford Sample in Browser X-Ray</h2>
+          <p class="muted" style="margin: 0; font-size: 13px;">
+            Verify <code class="mono text-white">MAN*GM</code> serials and full <code class="mono text-white">HL</code> hierarchy locally in your browser with zero file uploads.
+          </p>
+        </div>
+        <a href="../xray.html" class="btn btn-primary btn-lg">Open Browser X-Ray &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row-between">
+      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
+      <div class="footer-links">
+        <a href="../xray.html">856 X-Ray</a>
+        <a href="green-997-red-824-automotive-856.html">997 vs 824</a>
+        <a href="../errors/x12-856-hl-orphan-parent-id.html">HL Orphan Guide</a>
+        <a href="autobridge-public-benchmark.html">Benchmark</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -9,6 +9,22 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://autobridge.sarkaargroups.com/ui/xray.html</loc>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://autobridge.sarkaargroups.com/ui/guides/autobridge-public-benchmark.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://autobridge.sarkaargroups.com/ui/guides/green-997-red-824-automotive-856.html</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://autobridge.sarkaargroups.com/ui/guides/ford-aiag-b10-label-serials-1j-5j-6j.html</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://autobridge.sarkaargroups.com/ui/inspector.html</loc>
     <priority>0.9</priority>
   </url>

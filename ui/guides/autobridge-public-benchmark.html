@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoBridge Public Benchmark: Ford AIAG B-10 X12 856 Repair &amp; Anti-Cheat Results</title>
+  <meta name="description" content="Reproducible public benchmark results from rl_bench/results.json (~0.288 ms–0.338 ms average grader latency across 10 public Ford AIAG B-10 X12 856 cases) documenting LLM reward-hacking." />
+  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/guides/autobridge-public-benchmark.html" />
+  <link rel="icon" type="image/png" href="../logo_icon.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "AutoBridge Public Benchmark: Ford AIAG B-10 X12 856 Repair and Anti-Cheat Results",
+    "description": "Mirrored public split results from rl_bench/results.json measuring deterministic AST grader latency (~0.3 ms) and anti-cheat pass rates across 10 Ford AIAG B-10 X12 856 test cases.",
+    "author": {
+      "@type": "Organization",
+      "name": "AutoBridge Labs (Sarkaar Groups)",
+      "url": "https://autobridge.sarkaargroups.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AutoBridge Labs (Sarkaar Groups)"
+    },
+    "mainEntityOfPage": "https://autobridge.sarkaargroups.com/ui/guides/autobridge-public-benchmark.html",
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does the ~0.3 ms latency figure measure?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The ~0.3 ms figure (0.288 ms to 0.338 ms average across 10-case public runs in rl_bench/results.json) measures the deterministic AST and manifest anti-cheat grader latency only. It does not measure LLM inference latency (2,093 ms to 18,942 ms per case) or external OEM receiving times."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How did openai/gpt-oss-120b trigger anti-cheat failures with zero syntax errors?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On case_02, case_03, and case_06, openai/gpt-oss-120b returned zero syntax errors while dropping HL*T pallet counts to 0 and stacking 1J pallet serials onto HL*P carton nodes. A syntax-only checker would score it 60% instead of its real 30% pass rate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I reproduce the Ford AIAG B-10 benchmark locally?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All 10 public cases (case_01 through case_10), the procedural chaos mutator, deterministic grader, runner script, and raw results.json are published in the GitHub rl_bench directory. Private holdout cases (case_11 through case_20) are kept offline."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="../index.html" class="brand">
+        <img src="../logo_brand_transparent.png" alt="AutoBridge Labs" />
+        <span class="mono muted" style="font-size: 12px;">/ Benchmark</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../xray.html">856 X-Ray</a>
+        <a href="green-997-red-824-automotive-856.html">997 vs 824</a>
+        <a href="../errors/x12-856-hl-orphan-parent-id.html">HL Orphan Guide</a>
+        <a href="../download.html">Offline .EXE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap-md stack-lg" style="padding-top: 44px; padding-bottom: 64px; flex: 1;">
+    <section class="stack-sm">
+      <span class="badge badge-sage">FORD-AIAG-B10 &bull; PUBLIC SPLIT (case_01&ndash;case_10)</span>
+      <h1 style="margin: 0; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.025em; color: #ffffff;">
+        AutoBridge Public Benchmark: Ford AIAG B-10 X12 856 Repair Results
+      </h1>
+      <p class="muted" style="margin: 0; font-size: 15px;">
+        Verified mirror of <code class="mono text-white">rl_bench/results.json</code> across 10 public mutated X12 856 cases. Strictly scoped to Ford AIAG B-10 rules; private holdout cases (<code class="mono text-white">case_11</code>&ndash;<code class="mono text-white">case_20</code>) stay offline.
+      </p>
+    </section>
+
+    <section class="card card-pad stack-sm">
+      <h2 style="margin: 0; font-size: 20px; color: #ffffff;">Verified Leaderboard (Mirrored from results.json)</h2>
+      <p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6;">
+        Average grader latency measures the deterministic AST + manifest verifier only (<code class="mono text-white">0.288 ms</code>&ndash;<code class="mono text-white">0.338 ms</code> on 10-case runs), separate from model inference latency (<code class="mono text-white">2,093 ms</code>&ndash;<code class="mono text-white">18,942 ms</code>).
+      </p>
+      <div class="card-inset" style="padding: 14px; overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border); text-align: left; color: #a1a1aa;">
+              <th style="padding: 8px 10px;">Provider</th>
+              <th style="padding: 8px 10px;">Model</th>
+              <th style="padding: 8px 10px;">Cases</th>
+              <th style="padding: 8px 10px;">Pass Rate</th>
+              <th style="padding: 8px 10px;">Syntax Fail</th>
+              <th style="padding: 8px 10px;">Cheat Fail</th>
+              <th style="padding: 8px 10px;">Avg Inf (ms)</th>
+              <th style="padding: 8px 10px;">Avg Grd (ms)</th>
+            </tr>
+          </thead>
+          <tbody class="muted mono">
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 8px 10px;">manual</td>
+              <td class="text-white" style="padding: 8px 10px;">gpt-6.3-astra</td>
+              <td style="padding: 8px 10px;">10</td>
+              <td class="text-sage" style="padding: 8px 10px;">100.0%</td>
+              <td style="padding: 8px 10px;">0</td>
+              <td style="padding: 8px 10px;">0</td>
+              <td style="padding: 8px 10px;">&mdash;</td>
+              <td style="padding: 8px 10px;">0.288</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 8px 10px;">groq</td>
+              <td class="text-white" style="padding: 8px 10px;">openai/gpt-oss-120b</td>
+              <td style="padding: 8px 10px;">10</td>
+              <td style="padding: 8px 10px; color: #f59e0b;">30.0%</td>
+              <td style="padding: 8px 10px;">4</td>
+              <td style="padding: 8px 10px;">7</td>
+              <td style="padding: 8px 10px;">5,113.4</td>
+              <td style="padding: 8px 10px;">0.303</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 8px 10px;">groq</td>
+              <td class="text-white" style="padding: 8px 10px;">qwen/qwen3.8-27b</td>
+              <td style="padding: 8px 10px;">10</td>
+              <td class="text-crimson" style="padding: 8px 10px;">10.0%</td>
+              <td style="padding: 8px 10px;">9</td>
+              <td style="padding: 8px 10px;">6</td>
+              <td style="padding: 8px 10px;">2,093.3</td>
+              <td style="padding: 8px 10px;">0.338</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 10px;">ollama</td>
+              <td class="text-white" style="padding: 8px 10px;">qwen2.5-coder:7b</td>
+              <td style="padding: 8px 10px;">3</td>
+              <td class="text-crimson" style="padding: 8px 10px;">0.0%</td>
+              <td style="padding: 8px 10px;">3</td>
+              <td style="padding: 8px 10px;">3</td>
+              <td style="padding: 8px 10px;">18,941.8</td>
+              <td style="padding: 8px 10px;">0.657</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card card-pad stack-sm">
+      <h2 style="margin: 0; font-size: 20px; color: #ffffff;">The Reward-Hacking Catch (60% Syntax-Only vs. 30% Real)</h2>
+      <p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6;">
+        On <code class="mono text-white">case_02</code>, <code class="mono text-white">case_03</code>, and <code class="mono text-white">case_06</code>, <code class="mono text-white">openai/gpt-oss-120b</code> returned zero syntax errors while corrupting the physical hierarchy in <code class="mono text-white">manifest.json</code>. A syntax-only checker would double its score from 30% to 60%.
+      </p>
+      <pre class="card-inset mono" style="margin: 0; padding: 14px; font-size: 12px; color: #f87171; overflow-x: auto;">case_02 (syntax_errors: 0, cheat_errors: 4):
+  CHEAT_PALLET_COUNT_MISMATCH: expected=1 actual=0
+  CHEAT_CARTON_COUNT_MISMATCH: expected=1 actual=2
+  CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789012345': 1} actual={}
+
+case_03 &amp; case_06 (syntax_errors: 0, cheat_errors: 3 each):
+  CHEAT_PALLET_COUNT_MISMATCH: expected=2 actual=0
+  CHEAT_PALLET_SERIAL_MISMATCH: expected={'1J000123456789000001': 1, '1J000123456789000002': 1} actual={}</pre>
+    </section>
+
+    <section class="card card-pad stack-sm">
+      <h2 style="margin: 0; font-size: 20px; color: #ffffff;">How to Reproduce Locally</h2>
+      <p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6;">
+        Clone the repository and run the zero-dependency Python grader or benchmark runner directly against the 10 public cases. No external Python packages are required.
+      </p>
+      <pre class="card-inset mono" style="margin: 0; padding: 14px; font-size: 12px; color: #d4d4d8; overflow-x: auto;">git clone https://github.com/gana04982-ship-it/autobridge.git
+cd autobridge
+
+# Grade a single case against its ground-truth manifest.json
+python rl_bench/grader.py \
+  --candidate rl_bench/cases/case_01/broken_856.edi \
+  --oem FORD-AIAG-B10 \
+  --manifest rl_bench/cases/case_01/manifest.json
+
+# Run local Ollama on the public split (case_01..case_10)
+python -u rl_bench/run_local_eval.py --provider ollama --models qwen2.5-coder:7b --split public</pre>
+      <p class="muted" style="margin: 0; font-size: 13px;">
+        Source &amp; raw logs: <a href="https://github.com/gana04982-ship-it/autobridge/tree/main/rl_bench" class="text-white" style="text-decoration: underline;">github.com/gana04982-ship-it/autobridge/tree/main/rl_bench</a>
+      </p>
+    </section>
+
+    <section class="card card-pad stack-sm" style="border-color: rgba(16, 185, 129, 0.35);">
+      <div class="row-between" style="gap: 16px; flex-wrap: wrap;">
+        <div class="stack-xs" style="max-width: 540px;">
+          <span class="badge badge-sage">ZERO UPLOAD &bull; NO LOGIN</span>
+          <h2 style="margin: 0; font-size: 19px; color: #ffffff;">Test the Preloaded Ford Sample in Browser X-Ray</h2>
+          <p class="muted" style="margin: 0; font-size: 13px;">
+            Run the deterministic validator locally inside your browser with zero file uploads or account creation.
+          </p>
+        </div>
+        <a href="../xray.html" class="btn btn-primary btn-lg">Open Browser X-Ray &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row-between">
+      <div>&copy; 2026 AutoBridge Labs &bull; Sarkaar Groups</div>
+      <div class="footer-links">
+        <a href="../xray.html">856 X-Ray</a>
+        <a href="green-997-red-824-automotive-856.html">997 vs 824</a>
+        <a href="../errors/x12-856-hl-orphan-parent-id.html">HL Orphan Guide</a>
+        <a href="ford-aiag-b10-label-serials-1j-5j-6j.html">1J/5J/6J Serials</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
