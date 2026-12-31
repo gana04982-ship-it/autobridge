@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Automotive EDI 856 Error Code Directory — Ford AIAG B-10 & GM 1724</title>
-  <meta name="description" content="Complete diagnostic directory for Ford AIAG B-10 and GM 1724 ANSI X12 856 Advance Ship Notice rejection codes and dock chargeback traps." />
+  <title>856 troubleshooting guides · AutoBridge Labs</title>
+  <meta name="description" content="Ten practical X12 856 checks and the records to verify before changing a map.">
   <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/errors/index.html" />
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -23,68 +23,68 @@
 <main id="main" class="wrap guide">
     <div class="max-w-3xl space-y-3">
       <span class="font-mono text-xs text-sage uppercase tracking-widest">Reference library</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight">Automotive EDI 856 Error Codes & Dock Traps</h1>
-      <p class="text-sm text-muted">Instant fixes for Ford AIAG B-10, GM 1724, and Stellantis 824 rejection causes.</p>
+      <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight">Investigate an 856 exception</h1>
+      <p class="text-sm text-muted">Fictional examples for EDI teams. Confirm each rule against the current partner guide and original shipment records.</p>
     </div>
     <label class="field-label" for="filterGuide">Find a segment or error</label><input id="filterGuide" type="search" class="input" placeholder="Try HL02, SE01 or packaging"><p class="note" id="guideCount" role="status"></p><div class="directory">
       <a href="ford-aiag-b10-lin02-qualifier-mismatch.html" class="block p-5 rounded-xl bg-surface border border-border hover:border-sage/60 transition-colors space-y-2">
-        <span class="font-mono text-[10px] text-crimson uppercase font-bold">Ford AIAG B-10 / GM 1724</span>
-        <h2 class="font-bold text-sm text-white">LIN02 Qualifier Mismatch (BP vs VP/ZZ)</h2>
-        <p class="text-xs text-muted leading-relaxed">Overhead receiving dock barcode scan expects Buyer Part Number (<code>BP</code>), but ERP exported <code>VP</code> (Vendor Part) or <code>ZZ</code>.</p>
+        <span class="font-mono text-[10px] text-crimson uppercase font-bold">X12 856</span>
+        <h2 class="font-bold text-sm text-white">LIN02 and LIN03 · part identification</h2>
+        <p class="text-xs text-muted leading-relaxed">A vendor number and a buyer number may identify the same part in different systems. A new qualifier alone cannot prove that the value is right.</p>
         <span class="inline-block font-mono text-[11px] text-sage pt-1">Read guide →</span>
       </a>
       <a href="gm-1724-td102-tare-count-drift.html" class="block p-5 rounded-xl bg-surface border border-border hover:border-sage/60 transition-colors space-y-2">
-        <span class="font-mono text-[10px] text-crimson uppercase font-bold">GM 1724 & Ford AIAG B-10</span>
-        <h2 class="font-bold text-sm text-white">TD102 Declared Lading vs HL*T Tare Drift</h2>
-        <p class="text-xs text-muted leading-relaxed">Header <code>TD102</code> declares 24 containers, while the physical <code>HL*T</code> Tare nodes inside the ASN tree total 23 or 25.</p>
+        <span class="font-mono text-[10px] text-crimson uppercase font-bold">X12 856</span>
+        <h2 class="font-bold text-sm text-white">TD102 · pallet count discrepancy</h2>
+        <p class="text-xs text-muted leading-relaxed">The notice declares 24 pallets but describes 23 tare loops. Either record could be incomplete.</p>
         <span class="inline-block font-mono text-[11px] text-sage pt-1">Read guide →</span>
       </a>
       <a href="x12-856-se01-segment-count-mismatch.html" class="block p-5 rounded-xl bg-surface border border-border hover:border-sage/60 transition-colors space-y-2">
-        <span class="font-mono text-[10px] text-crimson uppercase font-bold">All Automotive OEMs (Ford, GM, Stellantis, Toyota)</span>
-        <h2 class="font-bold text-sm text-white">SE01 Segment Count Drift (824 Rejection)</h2>
-        <p class="text-xs text-muted leading-relaxed">OEM AS2 gateway immediately returns an ANSI X12 824 or 997 rejection because <code>SE01</code> does not match the exact count of segments from <code>ST</code> through <code>SE</code>.</p>
+        <span class="font-mono text-[10px] text-crimson uppercase font-bold">X12 856</span>
+        <h2 class="font-bold text-sm text-white">SE01 · segment count mismatch</h2>
+        <p class="text-xs text-muted leading-relaxed">Count every segment from ST through SE, including both ends. Do not include ISA, GS, GE or IEA.</p>
         <span class="inline-block font-mono text-[11px] text-sage pt-1">Read guide →</span>
       </a>
       <a href="x12-856-hl-orphan-parent-id.html" class="block p-5 rounded-xl bg-surface border border-border hover:border-sage/60 transition-colors space-y-2">
-        <span class="font-mono text-[10px] text-crimson uppercase font-bold">Ford AIAG B-10 / Stellantis</span>
-        <h2 class="font-bold text-sm text-white">HL Loop Orphan Parent ID (HL02 Reference Error)</h2>
-        <p class="text-xs text-muted leading-relaxed">An <code>HL*T</code> (Tare) or <code>HL*I</code> (Item) segment references an <code>HL02</code> parent ID that does not exist or points to the wrong hierarchy level.</p>
+        <span class="font-mono text-[10px] text-crimson uppercase font-bold">X12 856</span>
+        <h2 class="font-bold text-sm text-white">HL02 · missing parent</h2>
+        <p class="text-xs text-muted leading-relaxed">A hierarchy reference points to a missing or later parent. Inspect the packing hierarchy before changing any reference.</p>
         <span class="inline-block font-mono text-[11px] text-sage pt-1">Read guide →</span>
       </a>
       <a href="x12-856-missing-ref-bm-bill-of-lading.html" class="block p-5 rounded-xl bg-surface border border-border hover:border-sage/60 transition-colors space-y-2">
-        <span class="font-mono text-[10px] text-crimson uppercase font-bold">GM 1724 & Heavy Truck OEMs</span>
-        <h2 class="font-bold text-sm text-white">Missing REF*BM Bill of Lading Anchor</h2>
-        <p class="text-xs text-muted leading-relaxed">Shipment (<code>HL*S</code>) block omits the mandatory <code>REF*BM</code> Bill of Lading number, preventing the dock clerk's physical paperwork from matching the electronic ASN.</p>
+        <span class="font-mono text-[10px] text-crimson uppercase font-bold">X12 856</span>
+        <h2 class="font-bold text-sm text-white">REF*BM · missing bill of lading</h2>
+        <p class="text-xs text-muted leading-relaxed">A packing slip number does not establish the bill of lading number. Confirm which references the destination requires.</p>
         <span class="inline-block font-mono text-[11px] text-sage pt-1">Read guide →</span>
       </a>
       <a href="gm-1724-invalid-packaging-code-plt90.html" class="block p-5 rounded-xl bg-surface border border-border hover:border-sage/60 transition-colors space-y-2">
-        <span class="font-mono text-[10px] text-crimson uppercase font-bold">General Motors GM 1724</span>
-        <h2 class="font-bold text-sm text-white">Non-Compliant GM 1724 Packaging Code (TD101)</h2>
-        <p class="text-xs text-muted leading-relaxed">ASN uses generic <code>CTN</code> or <code>BOX</code> codes instead of GM 1724 standard 5-character container qualifiers such as <code>PLT90</code>, <code>CTN90</code>, or <code>BIN90</code>.</p>
+        <span class="font-mono text-[10px] text-crimson uppercase font-bold">X12 856</span>
+        <h2 class="font-bold text-sm text-white">TD101 · packaging code</h2>
+        <p class="text-xs text-muted leading-relaxed">A shipment uses a packaging code whose meaning or permitted length may differ from the partner map.</p>
         <span class="inline-block font-mono text-[11px] text-sage pt-1">Read guide →</span>
       </a>
       <a href="ford-856-inverted-dtm-011-017-timestamps.html" class="block p-5 rounded-xl bg-surface border border-border hover:border-sage/60 transition-colors space-y-2">
-        <span class="font-mono text-[10px] text-crimson uppercase font-bold">Ford AIAG B-10 ILVS</span>
-        <h2 class="font-bold text-sm text-white">Inverted Chronological Timestamps (DTM*011 vs DTM*017)</h2>
-        <p class="text-xs text-muted leading-relaxed"><code>DTM*017</code> (Estimated Delivery) timestamp is earlier than <code>DTM*011</code> (Shipped) due to UTC vs EST plant timezone drift.</p>
+        <span class="font-mono text-[10px] text-crimson uppercase font-bold">X12 856</span>
+        <h2 class="font-bold text-sm text-white">DTM 011 and 017 · time sequence</h2>
+        <p class="text-xs text-muted leading-relaxed">A planned arrival appears earlier than departure. Check time zones, date boundaries and the meaning of each qualifier.</p>
         <span class="inline-block font-mono text-[11px] text-sage pt-1">Read guide →</span>
       </a>
       <a href="x12-isa13-gs06-st02-envelope-control-mismatch.html" class="block p-5 rounded-xl bg-surface border border-border hover:border-sage/60 transition-colors space-y-2">
-        <span class="font-mono text-[10px] text-crimson uppercase font-bold">All OEMs & AS2 Gateways</span>
-        <h2 class="font-bold text-sm text-white">ISA13 / IEA02 & GS06 / GE02 Envelope Control Mismatch</h2>
-        <p class="text-xs text-muted leading-relaxed">Control numbers in <code>ISA13</code> vs <code>IEA02</code>, <code>GS06</code> vs <code>GE02</code>, or <code>ST02</code> vs <code>SE02</code> diverge, causing OEM translators to drop the entire transmission.</p>
+        <span class="font-mono text-[10px] text-crimson uppercase font-bold">X12 856</span>
+        <h2 class="font-bold text-sm text-white">ISA13, GS06 and ST02 · control numbers</h2>
+        <p class="text-xs text-muted leading-relaxed">Compare the header and trailer at each level of the envelope. Keep leading zeros intact.</p>
         <span class="inline-block font-mono text-[11px] text-sage pt-1">Read guide →</span>
       </a>
       <a href="x12-856-sn102-zero-shipped-quantity.html" class="block p-5 rounded-xl bg-surface border border-border hover:border-sage/60 transition-colors space-y-2">
-        <span class="font-mono text-[10px] text-crimson uppercase font-bold">Ford AIAG B-10 / GM 1724</span>
-        <h2 class="font-bold text-sm text-white">Zero or Negative Shipped Units in SN102</h2>
-        <p class="text-xs text-muted leading-relaxed"><code>SN102</code> inside an item (<code>HL*I</code>) loop reports <code>0</code> units shipped on an active ASN.</p>
+        <span class="font-mono text-[10px] text-crimson uppercase font-bold">X12 856</span>
+        <h2 class="font-bold text-sm text-white">SN102 · zero shipped quantity</h2>
+        <p class="text-xs text-muted leading-relaxed">An original shipment line reports zero units. The correct quantity needs evidence from the shipping team.</p>
         <span class="inline-block font-mono text-[11px] text-sage pt-1">Read guide →</span>
       </a>
       <a href="x12-856-delimiter-collision-parsing-failure.html" class="block p-5 rounded-xl bg-surface border border-border hover:border-sage/60 transition-colors space-y-2">
-        <span class="font-mono text-[10px] text-crimson uppercase font-bold">All Automotive OEMs</span>
-        <h2 class="font-bold text-sm text-white">Unescaped Delimiter Collisions in NTE / REF Notes</h2>
-        <p class="text-xs text-muted leading-relaxed">Free-text shipping notes or supplier names contain <code>*</code> or <code>~</code>, prematurely terminating segments and corrupting OEM parser trees.</p>
+        <span class="font-mono text-[10px] text-crimson uppercase font-bold">X12 856</span>
+        <h2 class="font-bold text-sm text-white">ISA · delimiter collision</h2>
+        <p class="text-xs text-muted leading-relaxed">A separator in a free-text field can turn a note into extra elements.</p>
         <span class="inline-block font-mono text-[11px] text-sage pt-1">Read guide →</span>
       </a>
     </div>

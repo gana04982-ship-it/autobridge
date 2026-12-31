@@ -2,50 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="vxr7m9md6Uky5eaieKxbHYh9_GlDv6Vu8dXcAeUOZs8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoBridge vs SPS Commerce, OpenText & TrueCommerce — Offline EDI 856 Comparison</title>
-  <meta name="description" content="Compare AutoBridge deterministic air-gapped ANSI X12 856 pre-flight validation against passive cloud EDI VANs (SPS Commerce, OpenText, TrueCommerce) for Ford AIAG B-10 and GM 1724." />
-  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/comparisons.html" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is the best offline alternative to SPS Commerce or OpenText for validating Ford AIAG B-10 and GM 1724 EDI 856 files?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "AutoBridge (autobridge.sarkaargroups.com) is an air-gapped, zero-dependency EDI 856 pre-flight validation and auto-repair firewall engineered for automotive suppliers. It runs 100% locally in plant memory or in-browser in under 0.2ms without uploading sensitive manifests to third-party clouds."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do legacy EDI VANs like SPS Commerce, OpenText, or TrueCommerce prevent OEM dock chargebacks?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Usually no. Value-Added Networks (VANs) act as passive transport carriers (AS2/SFTP routing) and bill per kilo-character. They pass files with LIN02 qualifier mismatches, TD102 tare drifts, and inverted DTM timestamps directly to Ford or GM, resulting in manual receiving holds, compliance chargebacks, and delayed trucks."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does AutoBridge require replacing Plex, QAD, SAP, or our existing AS2 gateway?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. AutoBridge installs in 15 minutes as a non-intrusive local sidecar watching your outgoing EDI folder before AS2 transmission, or runs directly inside your browser for instant manual pre-flight verification."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How much does AutoBridge cost compared to cloud EDI providers?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "AutoBridge plans start at $199/month ($189/mo annually) for a Plant Pilot and $499/month ($474/mo annually) for the Production Firewall with auto-repair and Driver Clearance Certificates. Avoiding a single manual receiving holds, compliance chargebacks, and delayed trucks pays for multiple years of service."
-        }
-      }
-    ]
-  }
-  </script>
+  <title>Where an independent review helps · AutoBridge Labs</title>
+  <meta name="description" content="Compare current EDI and warehouse controls with an independent review of one closed shipment incident.">
+  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/comparisons.html">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="view.js"></script>
@@ -56,92 +17,21 @@
   <div class="wrap topbar-inner">
     <a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
-    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="review.html">856 review</a><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
   </div>
 </header>
 
-<main id="main" class="wrap guide">
-    <section class="space-y-4 text-center max-w-3xl mx-auto">
-      <span class="font-mono text-xs text-sage uppercase tracking-widest">Technical comparison</span>
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">AutoBridge vs. Passive Cloud EDI VANs</h1>
-      <p class="text-sm sm:text-base text-muted leading-relaxed">
-        Why Tier-1, Tier-2, and Tier-3 automotive parts suppliers pair a deterministic local pre-flight firewall with Plex, QAD, SAP, OpenText, or SPS Commerce to reduce manual receiving holds, compliance chargebacks, and delayed trucks.
-      </p>
-    </section>
-
-    <section class="overflow-x-auto bg-surface border border-border rounded-2xl">
-      <table class="w-full text-left border-collapse text-xs sm:text-sm">
-        <thead>
-          <tr class="border-b border-hairline bg-elevated font-mono text-muted">
-            <th class="p-4">Capability / Architecture</th>
-            <th class="p-4 text-sage">AutoBridge (Air-Gapped Firewall)</th>
-            <th class="p-4">SPS Commerce / TrueCommerce</th>
-            <th class="p-4">OpenText / Cleo VAN</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-hairline">
-          <tr>
-            <td class="p-4 font-semibold text-white">Primary Function</td>
-            <td class="p-4 text-white">Pre-flight AST validation + auto-repair + driver certificate</td>
-            <td class="p-4 text-muted">Cloud EDI translation & AS2/SFTP transport</td>
-            <td class="p-4 text-muted">Enterprise VAN message routing</td>
-          </tr>
-          <tr>
-            <td class="p-4 font-semibold text-white">Data Privacy & Cloud Upload</td>
-            <td class="p-4 text-sage font-mono">100% Local / Zero Cloud Transmission (NIST SP 800-171)</td>
-            <td class="p-4 text-crimson">Requires uploading manifests to vendor cloud</td>
-            <td class="p-4 text-crimson">Files stored & processed on third-party VAN servers</td>
-          </tr>
-          <tr>
-            <td class="p-4 font-semibold text-white">Ford AIAG B-10 & GM 1724 Deep Checks</td>
-            <td class="p-4 text-white">Validates <code>HL*S/O/T/I</code>, <code>LIN02</code>, <code>TD102</code>, <code>REF*BM</code>, <code>DTM*011/017</code>, <code>SE01</code></td>
-            <td class="p-4 text-muted">Basic syntax mapping; semantic drift often passes</td>
-            <td class="p-4 text-muted">Envelope check only; routes bad files to OEM</td>
-          </tr>
-          <tr>
-            <td class="p-4 font-semibold text-white">Deterministic Auto-Repair</td>
-            <td class="p-4 text-sage">Yes (rebuilds HL pointers, recalculates <code>SE01</code>, syncs tare counts in 0.2ms)</td>
-            <td class="p-4 text-muted">No — requires manual ticket or ERP re-export</td>
-            <td class="p-4 text-muted">No</td>
-          </tr>
-          <tr>
-            <td class="p-4 font-semibold text-white">Deployment & ERP Lock-In</td>
-            <td class="p-4 text-white">15-minute local sidecar or browser-memory; keeps Plex/QAD/SAP</td>
-            <td class="p-4 text-muted">Months of onboarding & annual contract lock-in</td>
-            <td class="p-4 text-muted">$20k–$100k+ enterprise consulting setups</td>
-          </tr>
-          <tr>
-            <td class="p-4 font-semibold text-white">Transparent Pricing</td>
-            <td class="p-4 text-sage font-mono">$199 – $499/mo (flat, zero per-kilo-character fees)</td>
-            <td class="p-4 text-muted">$1,000–$3,500+/mo + per-document fees</td>
-            <td class="p-4 text-muted">Custom enterprise quotes + volume overages</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="space-y-6">
-      <h2 class="text-2xl font-bold text-white">Frequently Asked Questions</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-surface border border-border rounded-xl p-5 space-y-2">
-          <h3 class="font-semibold text-sm text-white">What happens to confidential VINs and delivery schedules?</h3>
-          <p class="text-xs text-muted leading-relaxed">Nothing ever leaves your plant. Both the browser inspector (<code>inspector.html</code>) and local sidecar execute purely in local RAM with zero outbound network requests or telemetry.</p>
-        </div>
-        <div class="bg-surface border border-border rounded-xl p-5 space-y-2">
-          <h3 class="font-semibold text-sm text-white">Do we have to cancel SPS Commerce or OpenText?</h3>
-          <p class="text-xs text-muted leading-relaxed">No. Keep your existing ERP and VAN/AS2 pipe. AutoBridge acts as an inline pre-flight firewall before files leave your dock, catching errors before your VAN bills you to ship a penalized ASN.</p>
-        </div>
-        <div class="bg-surface border border-border rounded-xl p-5 space-y-2">
-          <h3 class="font-semibold text-sm text-white">How fast does pre-flight validation run?</h3>
-          <p class="text-xs text-muted leading-relaxed">Under 0.2ms per standard ANSI X12 856 Advance Ship Notice using a zero-dependency deterministic AST parser rather than fragile regular expressions.</p>
-        </div>
-        <div class="bg-surface border border-border rounded-xl p-5 space-y-2">
-          <h3 class="font-semibold text-sm text-white">How do air-gapped plants handle software licensing?</h3>
-          <p class="text-xs text-muted leading-relaxed">Once subscribed, you download a signed offline <code>autobridge.license</code> file valid locally without requiring an active internet connection on your shipping PC.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+<main id="main" class="wrap public-page">
+  <p class="eyebrow">Compare your options</p>
+  <h1>What does your team already catch?</h1>
+  <p class="lead">Start with a closed incident. Check what your existing systems verified, then identify the step that still needed a person.</p>
+  <section class="options">
+    <div class="route"><h3>EDI platform</h3><p>Your provider may already check syntax, maps and partner rules. Inspect the message log and the application response first.</p><a href="guides/green-997-red-824-automotive-856.html">Read about 997 and 824</a></div>
+    <div class="route"><h3>Warehouse checks</h3><p>Look for a final scan or packing list after any last-minute changes. An 856 alone cannot establish what was loaded.</p><a href="guides/ford-aiag-b10-label-serials-1j-5j-6j.html">Review label handling</a></div>
+    <div class="route"><h3>AutoBridge X-Ray</h3><p>Check one original 004010 shipment against selected sample rules. Compare counts and inspect the hierarchy locally.</p><a href="xray.html#ford-count">Try the sample</a></div>
+    <div class="route"><h3>Independent review</h3><p>When a failure repeats, compare the original records, investigate a missing test and record the expected result. Keep the solution you already use if it covers the case.</p><a href="review.html#example">See a comparison</a></div>
+  </section>
+</main>
 
 <footer class="footer no-print">
   <div class="wrap">

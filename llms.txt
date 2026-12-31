@@ -1,19 +1,9 @@
-# AutoBridge
+# AutoBridge Labs
 
-> Offline, deterministic ANSI X12 856 Advance Ship Notice (ASN) AST validator and browser X-Ray built for Tier-1, Tier-2, and Tier-3 automotive parts suppliers.
+AutoBridge helps automotive EDI teams investigate recurring X12 856 exceptions.
+Use masked historical copies. No partner certification, shipment authorization or automatic dispatch.
 
-AutoBridge runs strictly locally (zero-upload browser X-Ray or offline Windows desktop executable) to catch broken `HL` hierarchies, missing required label serials, `SE01` segment count drift, and qualifier mismatches before outbound 856 files leave the plant—helping teams reduce manual receiving holds, compliance chargebacks, and delayed trucks.
-
-## Verified Metrics & Scope
-- **Public Benchmark Grader Latency:** `~0.3 ms` average grader latency across our 10-case public Ford AIAG B-10 benchmark (`0.288 ms`–`0.338 ms` on 10-case runs in `rl_bench/results.json`), separate from LLM inference latency (`2,093.3 ms`–`18,941.8 ms`).
-- **Rule Scope:** Deterministic AST validation for **Ford AIAG B-10** rules in the public benchmark. An EDI file validator checks rule and hierarchy consistency inside the transmitted 856; verifying physical truck contents still requires accurate ERP, WMS, and floor scan data.
-- **Privacy:** 100% client-side browser X-Ray and offline local execution; raw EDI payloads never leave the user's device.
-
-## Direct Tools & High-Intent Guides
-- [Zero-Upload Browser X-Ray (No Login)](https://autobridge.sarkaargroups.com/ui/xray.html): Inspect the preloaded Ford 856 sample locally inside your browser.
-- [Green 997, Red 824: Why Automotive 856 ASNs Fail After Syntax Passes](https://autobridge.sarkaargroups.com/ui/guides/green-997-red-824-automotive-856.html): Why X12 997 only confirms syntax and how 824 flags application-level rejections.
-- [Orphaned HL Parent IDs in X12 856](https://autobridge.sarkaargroups.com/ui/errors/x12-856-hl-orphan-parent-id.html): Detect and repair broken `S -> O -> T -> P -> I` parent pointers (`HL02`).
-- [Ford AIAG B-10 Label Serials (1J, 5J, 6J)](https://autobridge.sarkaargroups.com/ui/guides/ford-aiag-b10-label-serials-1j-5j-6j.html): Common `MAN*GM` mismatches and validation checks.
-- [AutoBridge Public Benchmark (FORD-AIAG-B10)](https://autobridge.sarkaargroups.com/ui/guides/autobridge-public-benchmark.html): Mirrored `rl_bench/results.json` leaderboard, reward-hacking catch, and reproduction steps.
-- [GitHub Benchmark Repository (`rl_bench`)](https://github.com/gana04982-ship-it/autobridge/tree/main/rl_bench): Public test cases (`case_01`–`case_10`), chaos mutator, anti-cheat grader, and raw `results.json`.
-- [Offline Windows Executable (`download.html`)](https://autobridge.sarkaargroups.com/ui/download.html): Standalone `AutoBridgeLabs.exe` download with inline SHA-256 checksum and VirusTotal scan link.
+- Browser checks for a single original 004010 856 using sample rules https://autobridge.sarkaargroups.com/ui/xray.html
+- Compare one original with a one-item cancellation, or request a scoped review https://autobridge.sarkaargroups.com/ui/review.html
+- Pricing https://autobridge.sarkaargroups.com/ui/pricing.html
+- Source and limitations https://github.com/gana04982-ship-it/autobridge

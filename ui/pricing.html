@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Billing &amp; Licenses — AutoBridge Labs</title>
+  <title>856 review pricing and desktop licenses — AutoBridge Labs</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="view.js"></script>
@@ -14,14 +14,21 @@
   <div class="wrap topbar-inner">
     <a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
-    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html" aria-current="page">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="review.html">856 review</a><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html" aria-current="page">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
   </div>
 </header>
 
 <main id="main" class="wrap public-page">
+  <section class="pilot-price stack-md">
+    <p class="eyebrow">One-time service / USD</p>
+    <h1>856 exception review · $750</h1>
+    <p class="lead">One partner, one recurring issue and up to ten masked historical cases. Get a documented field comparison, reusable tests and one retest within the agreed scope.</p>
+    <p>Five business days after inputs. No installation, live changes or guarantee of acceptance.</p>
+    <div class="row"><a href="review.html" class="btn btn-primary">Review an incident with Ganesh</a><a href="review.html#example">See the example</a></div>
+  </section>
   <div class="row-between purchase">
-    <div><span class="eyebrow">Desktop plans</span><h1>Windows licensing</h1>
-      <p class="lead">Choose your workstation setup. Pay on one device and activate on the plant PC.</p>
+    <div><span class="eyebrow">Desktop plans</span><h2>Windows licensing</h2>
+      <p class="lead">Desktop licenses are separate. Check the <a href="download.html">legacy release limitations</a> before ordering. Test with copies only.</p>
     </div>
     <div><div class="seg-group" role="group" aria-label="Billing cycle">
       <button type="button" id="billingMonthly" class="seg-btn active">Monthly</button>
@@ -42,9 +49,9 @@
             <div class="muted billing-note">Billed monthly &bull; Unlimited offline audits</div>
           </div>
           <ul class="stack-xs muted">
-            <li>Unlimited offline EDI 856 audits &amp; auto-repairs</li>
-            <li>Ford AIAG B-10, GM 1724 &amp; Stellantis rules</li>
-            <li>Printable Driver BOL Clearance Certificates</li>
+            <li>Offline EDI 856 file review</li>
+            <li>Selected 004010 sample checks only</li>
+            <li>Printable internal file records</li>
             <li>1-time key locked to 1 Windows workstation</li>
           </ul>
         </div>
@@ -56,10 +63,10 @@
       <section class="card card-pad stack-md">
         <div class="stack-sm">
           <div class="row-between">
-            <h2>Production Firewall</h2>
-            <span class="badge badge-sage">Automation</span>
+            <h2>Production plan</h2>
+            <span class="badge badge-sage">Review</span>
           </div>
-          <p class="muted">Active Tier-1 / Tier-2 shipping operations running folder-watcher automation.</p>
+          <p class="muted">For teams evaluating historical shipment files in a separate test folder.</p>
           <div class="divider-t divider-b">
             <span class="mono text-white price-amount" data-monthly="499" data-annual="474">$499</span>
             <span class="mono muted price-period">/ month</span>
@@ -67,13 +74,13 @@
           </div>
           <ul class="stack-xs muted">
             <li>Everything in Plant Pilot</li>
-            <li>Headless ERP spool <code class="mono text-white">watch</code> quarantine daemon</li>
+            <li>Review copies in a separate test environment</li>
             <li>Batch forensic risk auditor (<code class="mono text-white">forensic-audit</code>)</li>
-            <li>Priority 4-hour engineering support</li>
+            <li>Contact engineering to discuss support availability</li>
           </ul>
         </div>
         <button type="button" class="checkout-btn btn btn-secondary btn-block" data-tier="pro">
-          Choose Production Firewall
+          Choose Production plan
         </button>
       </section>
 
@@ -83,7 +90,7 @@
             <h2>Enterprise Fleet</h2>
             <span class="badge">Multi-Plant</span>
           </div>
-          <p class="muted">Multiple factories, custom OEM partner maps, and Net-30 PO invoicing.</p>
+          <p class="muted">Discuss workstation count, guide coverage and billing before ordering.</p>
           <div class="divider-t divider-b">
             <span class="mono text-white price-amount" data-monthly="1499" data-annual="1424">$1,499</span>
             <span class="mono muted price-period">/ month</span>
@@ -91,9 +98,9 @@
           </div>
           <ul class="stack-xs muted">
             <li>Separate 1-time activation keys for fleet workstations</li>
-            <li>Custom trading-partner EDI validation profiles</li>
+            <li>Partner-specific work scoped separately</li>
             <li>ACH / Wire / Net-30 Purchase Order billing</li>
-            <li>Direct SLA channel &amp; vendor security packet</li>
+            <li>Discuss support requirements with Ganesh</li>
           </ul>
         </div>
         <button type="button" class="checkout-btn btn btn-secondary btn-block" data-tier="enterprise">
@@ -119,7 +126,7 @@
       </div>
 
       <div class="card-inset stack-xs mono">
-        <div class="row-between"><span class="muted">Plan</span><span class="text-white" id="modalProductSummary">Production Firewall</span></div>
+        <div class="row-between"><span class="muted">Plan</span><span class="text-white" id="modalProductSummary">Production plan</span></div>
         <div class="row-between"><span class="muted">Billing Cycle</span><span class="text-white" id="modalCycleSummary">Monthly</span></div>
         <div class="row-between divider-t"><span class="text-white">Total Due</span><span class="text-sage" id="modalTotalDue">$499.00</span></div>
       </div>
@@ -172,7 +179,7 @@
     };
     const TIER_DETAILS = {
       starter: { title: "Plant Pilot", badge: "1 Home PC", monthly: 199, annual: 189 * 12 },
-      pro: { title: "Production Firewall", badge: "Recommended", monthly: 499, annual: 474 * 12 },
+      pro: { title: "Production plan", badge: "Recommended", monthly: 499, annual: 474 * 12 },
       enterprise: { title: "Enterprise Fleet", badge: "Multi-Plant", monthly: 1499, annual: 1424 * 12 }
     };
 

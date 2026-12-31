@@ -109,7 +109,8 @@
         throw Error("Use one file under 2 MB.");
       const text = typeof input === "string" ? input :
         new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(await input.arrayBuffer());
-      if (!text.trim() || current !== generation) return;
+      if (current !== generation) return;
+      if (!text.trim()) throw Error("Select a nonempty file or paste one 856.");
       const res = AutoBridgeXRay.analyzeAndRepair(text, "FORD");
       if (res.rawLines.length > 12000) throw Error("Use a file of up to 12,000 segments.");
       if (studio) {

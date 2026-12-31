@@ -132,7 +132,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
             )
         )
     else:
-        summary.shipment_id = bsn.get(2)
+        summary.shipment_id = bsn.get(2).strip()
         if not summary.shipment_id:
             violations.append(
                 RuleViolation(
@@ -167,7 +167,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
             )
         )
     else:
-        summary.bill_of_lading = ref_bm.get(2)
+        summary.bill_of_lading = ref_bm.get(2).strip()
         if not summary.bill_of_lading:
             violations.append(
                 RuleViolation(
@@ -324,7 +324,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
         )
     for ord_node in order_nodes:
         prf = ord_node.get_segment("PRF")
-        if not prf or not prf.get(1):
+        if not prf or not prf.get(1).strip():
             violations.append(
                 RuleViolation(
                     rule_id="FORD-012-MISSING-PURCHASE-ORDER",
@@ -359,7 +359,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                 )
             )
         else:
-            serial = man.get(2)
+            serial = man.get(2).strip()
             if not serial:
                 violations.append(
                     RuleViolation(
@@ -424,7 +424,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
         else:
             # Check LIN02 qualifier must be 'BP' (Buyer Part Number)
             qual = lin.get(2)
-            part_num = lin.get(3)
+            part_num = lin.get(3).strip()
             if qual != "BP":
                 violations.append(
                     RuleViolation(

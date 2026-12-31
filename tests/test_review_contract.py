@@ -29,6 +29,11 @@ SE = CLEAN.replace("SE*20*", "SE*19*")
 # These are expected sample findings, not trading-partner acceptance decisions.
 CASES = [
     (CLEAN, []),
+    (CLEAN.replace("SHIP12345", "  "), ["FORD-002-EMPTY-SHIPMENT-ID"]),
+    (CLEAN.replace("BOL-987654", "  "), ["FORD-004-EMPTY-BOL"]),
+    (CLEAN.replace("PO-554433", "  "), ["FORD-012-MISSING-PURCHASE-ORDER"]),
+    (CLEAN.replace("1J000123456789012345", "  "), ["FORD-014-EMPTY-PALLET-SERIAL"]),
+    (CLEAN.replace("W300-84920-AA", "  "), ["FORD-019-EMPTY-PART-NUMBER"]),
     (TRAP, ["FORD-003-MISSING-BOL", "FORD-008-PALLET-COUNT-MISMATCH", "FORD-018-INVALID-PART-QUALIFIER"]),
     (CLEAN.replace("PLT90*1", "PLT90*2"), ["FORD-008-PALLET-COUNT-MISMATCH"]),
     (BOL, ["FORD-003-MISSING-BOL"]),
@@ -98,8 +103,32 @@ class ReviewContract(unittest.TestCase):
         tests = [(f, "FORD") for f, _ in CASES] + [(CLEAN, p) for p in ["GM", "STELLANTIS","RETAIL_3PL"]]
         observed = subprocess.run(["node","-e",javascript], cwd=ROOT, check=True, timeout=30,
                                   input=json.dumps(tests).encode(), stdout=subprocess.PIPE)
-        for i, ((edi, key), js) in enumerate(zip(tests, json.loads(observed.stdout), strict=True), 1):
+        results = json.loads(observed.stdout)
+        self.assertEqual(len(results), len(tests))
+        for i, ((edi, key), js) in enumerate(zip(tests, results), 1):
             with self.subTest(case=i):
                 r = AutoBridgeEngine(key).audit(edi)
                 self.assertEqual(js, [r.status, [[v.rule_id, v.line_number] for v in r.violations],
                                       AutoRepairEngine(key).repair(edi)["repaired_edi"]])
+
+    @unittest.skipUnless(shutil.which("node"), "Install Node for comparison tests")
+    def test_original_and_cancellation_comparison(self):
+        javascript = """
+        const {read} = require('./ui/compare.js');
+        const engine = require('./ui/xray_engine.js');
+        const assert = require('assert').strict;
+        const original = require('fs').readFileSync(0, 'utf8');
+        const cancel = original.replace('BSN*00','BSN*01').replace('SN1**100','SN1**80');
+        const a = read(original, '00', engine), b = read(cancel, '01', engine);
+        assert.equal(a[3], '100 EA');
+        assert.equal(b[3], '80 EA');
+        assert.equal(b[4], 'BOL-987654');
+        assert.equal(b[5], '');
+        assert.equal(read(cancel.replace('REF*BM','REF*BM*SECOND~REF*BM'), '01', engine)[4], '');
+        assert.throws(()=>read(cancel, '00', engine));
+        assert.throws(()=>read(cancel.replace('LIN*','LIN**BP*MORE~LIN*'), '01', engine));
+        assert.throws(()=>read(original+original, '00', engine));
+        assert.throws(()=>read('broken', '00', engine));
+        """
+        subprocess.run(["node", "-e", javascript], cwd=ROOT, check=True, timeout=30,
+                       input=CLEAN.encode())

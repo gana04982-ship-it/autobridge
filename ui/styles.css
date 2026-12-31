@@ -442,3 +442,49 @@ aside h2{font-size:1.6rem;margin-bottom:18px}
   .print-inset,.stub{break-inside:avoid}
   .print-sheet *{color:black!important}
 }
+
+/* Incident review */
+.code-pair.single-source {grid-template-columns:minmax(0,1fr)}
+.findings > div,.findings > p {padding:14px 16px}
+.findings strong {display:block}
+.findings .mono {font-size:.75rem}
+.profiles {flex-wrap:wrap}
+.review-intro {display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(24px,5vw,78px)}
+.review-intro h1 {font-size:clamp(2.75rem,5.4vw,5.4rem);line-height:.99;letter-spacing:-.05em}
+.review-intro .note {margin:20px 0 4px}
+.scope-note {background:var(--deep);color:white;padding:clamp(24px,3vw,42px)}
+.scope-note h2 {margin:12px 0 26px;font-size:3.2rem;color:var(--proof)}
+.scope-note small {font-size:1.15rem;letter-spacing:0}
+.scope-note dl>div {display:grid;grid-template-columns:1fr 2.8fr;gap:8px;padding:14px 0;border-top:1px solid #4f7969}
+.scope-note dt,.scope-note .mono {color:var(--proof);font:400 .82rem/1.7 var(--font-mono)}
+.scope-note p:last-child {margin-top:18px;font-size:.92rem}
+.incident {border-top:1px solid var(--border-strong);padding:54px 0;margin-top:72px}
+.incident p {max-width:80ch}
+.table-case {overflow:auto}
+.table-case table {border-collapse:collapse;table-layout:fixed;width:100%;background:white;text-align:left}
+.table-case th,.table-case td {padding:12px 16px;border-bottom:1px solid var(--border)}
+.table-case th {background:var(--deep);color:white}
+.table-case td:not(:first-child){font-family:var(--font-mono);font-size:.875rem}
+.different {background:var(--crimson-bg);color:var(--crimson)}
+.unchecked {background:#fff0df;color:var(--hold)}
+.review-result {font-weight:600}
+.pilot-price {padding-bottom:42px;margin-bottom:48px;border-bottom:1px solid var(--border-strong)}
+@media (max-width:1140px) and (min-width:1024px) {
+  .nav-links {gap:14px}.nav-links a:last-child{padding-left:12px;margin:0}
+}
+@media(max-width:860px){
+  .review-intro,.incident .grid-2{grid-template-columns:1fr}
+  .incident{margin-top:32px;padding:32px 0}
+}
+@media(max-width:620px){
+  .table-case th,.table-case td {padding:10px 5px;font-size:.8rem}
+  .table-case td:not(:first-child){font-size:.73rem}
+  .scope-note dl>div{grid-template-columns:1fr 2.3fr}
+}
+@media print {
+  .page-review .review-intro,.page-review .footer,.page-review .no-print {display:none}
+  .page-review .incident {border:0;margin-top:0;padding-top:0}
+  .page-review .table-case th {color:black}
+  .page-review .table-case tr {break-inside:avoid}
+  .page-review .public-page {padding:0}
+}

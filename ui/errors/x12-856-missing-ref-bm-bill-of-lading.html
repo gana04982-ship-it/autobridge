@@ -3,18 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fix EDI 856 Missing REF*BM Bill of Lading Anchor — AutoBridge Automotive Diagnostics</title>
-  <meta name="description" content="How to diagnose and fix Missing REF*BM Bill of Lading Anchor for GM 1724 & Heavy Truck OEMs. Reduce manual receiving holds, compliance chargebacks, and delayed trucks with deterministic AST validation (~0.3 ms average grader latency on our 10-case public benchmark).2ms offline pre-flight ASN validation." />
-  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/errors/x12-856-missing-ref-bm-bill-of-lading.html" />
+  <title>REF*BM · missing bill of lading · AutoBridge Labs</title>
+  <meta name="description" content="A packing slip number does not establish the bill of lading number. Confirm which references the destination requires.">
+  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/errors/x12-856-missing-ref-bm-bill-of-lading.html">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "How to Fix EDI 856 Missing REF*BM Bill of Lading Anchor (GM 1724 & Heavy Truck OEMs)",
-    "description": "Shipment (`HL*S`) block omits the mandatory `REF*BM` Bill of Lading number, preventing the dock clerk's physical paperwork from matching the electronic ASN.",
-    "author": { "@type": "Organization", "name": "AutoBridge Labs (Sarkaar Groups)" },
-    "mainEntityOfPage": "https://autobridge.sarkaargroups.com/ui/errors/x12-856-missing-ref-bm-bill-of-lading.html"
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "REF*BM · missing bill of lading",
+  "description": "A packing slip number does not establish the bill of lading number. Confirm which references the destination requires.",
+  "author": {
+    "@type": "Organization",
+    "name": "AutoBridge Labs"
+  },
+  "mainEntityOfPage": "https://autobridge.sarkaargroups.com/ui/errors/x12-856-missing-ref-bm-bill-of-lading.html"
+}
   </script>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -33,47 +36,25 @@
 <main id="main" class="wrap guide">
     <a href="index.html">← All error guides</a>
     <div class="space-y-3">
-      <div class="flex items-center gap-2 font-mono text-xs">
-        <span class="px-2.5 py-0.5 rounded bg-crimson/20 text-crimson font-bold">GM 1724 & Heavy Truck OEMs</span>
-        <span class="text-muted">Impact: manual receiving holds, compliance chargebacks, delayed trucks</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Missing REF*BM Bill of Lading Anchor</h1>
-      <p class="text-sm sm:text-base text-muted leading-relaxed">Shipment (<code>HL*S</code>) block omits the mandatory <code>REF*BM</code> Bill of Lading number, preventing the dock clerk's physical paperwork from matching the electronic ASN.</p>
+      <p class="eyebrow">X12 856 / Troubleshooting guide</p>
+      <h1>REF*BM · missing bill of lading</h1>
+      <p class="muted">A packing slip number does not establish the bill of lading number. Confirm which references the destination requires.</p>
     </div>
-
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="bg-surface border border-crimson/40 rounded-xl p-5 space-y-2">
-        <span class="font-mono text-[11px] uppercase text-crimson font-bold">Original segment</span>
-        <pre class="font-mono text-xs bg-black p-3 rounded border border-hairline text-crimson overflow-x-auto">REF*PK*99201~  (Only Packing List present, no BM)</pre>
-      </div>
-      <div class="bg-surface border border-sage/40 rounded-xl p-5 space-y-2">
-        <span class="font-mono text-[11px] uppercase text-sage font-bold">Proposed correction</span>
-        <pre class="font-mono text-xs bg-black p-3 rounded border border-hairline text-sage overflow-x-auto">REF*BM*BOL-884120~</pre>
-      </div>
+      <div class="card card-pad"><span class="mono">Fictional example</span>
+        <pre class="card-inset mono">REF*PK*99201~</pre></div>
+      <div class="card card-pad"><span class="mono">Check against</span><p>Issued bill of lading</p></div>
     </div>
-
-    <section class="bg-surface border border-border rounded-xl p-6 space-y-4">
-      <div>
-        <h2 class="text-base font-bold text-white mb-1">Root Cause in Automotive ERPs (Plex / QAD / SAP)</h2>
-        <p class="text-xs sm:text-sm text-muted leading-relaxed">Expedited LTL/FTL shipments dispatched before TMS assigns a final PRO/BOL number leave <code>REF*BM</code> blank.</p>
-      </div>
-      <div>
-        <h2 class="text-base font-bold text-white mb-1">Deterministic Pre-Flight Fix</h2>
-        <p class="text-xs sm:text-sm text-white/90 leading-relaxed">Enforce presence and non-empty formatting of <code>REF*BM</code> at the Shipment (<code>HL*S</code>) level prior to gate release.</p>
-      </div>
+    <section class="stack-md">
+      <h2>What could explain this?</h2>
+      <p>The notice may have been generated before the carrier reference was available.</p>
+      <h2>Where to look next</h2>
+      <p>Trace the issued document back to the shipment. Check the correct loop and qualifier in the guide. Preserve distinct references and never invent a bill of lading.</p>
+      <p class="note">Use your current partner guide. Sample checks cannot authorize a shipment or verify a complete partner map.</p>
+      <div class="row"><a class="btn btn-primary" href="../review.html">Discuss a recurring exception</a>
+        <a class="link" href="../xray.html">Try sample checks</a></div>
     </section>
-
-    <section class="bg-elevated border border-sage/40 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div>
-        <h3 class="text-lg font-bold text-white">Test Your 856 ASN Without Cloud Upload</h3>
-        <p class="text-xs text-muted mt-1">100% browser-memory execution. Zero files leave your plant PC.</p>
-      </div>
-      <div class="flex items-center gap-3 shrink-0">
-        <a href="../inspector.html" class="bg-sage hover:bg-[#3ec483] text-black font-semibold text-xs px-5 py-2.5 rounded-lg">Open Air-Gapped Inspector →</a>
-        <a href="../pricing.html" class="bg-surface hover:bg-black border border-hairline text-white font-semibold text-xs px-4 py-2.5 rounded-lg">Plant Plans ($199/mo)</a>
-      </div>
-    </section>
-  </main>
+</main>
 
 <footer class="footer no-print">
   <div class="wrap">
