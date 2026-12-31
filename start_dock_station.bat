@@ -9,12 +9,12 @@ set PORT=8080
 if not "%~1"=="" set PORT=%~1
 
 echo ==============================================================================
-echo   🚀 STARTING AUTOBRIDGE LOCAL AIR-GAPPED DOCK FIREWALL
+echo   🚀 STARTING AUTOBRIDGE LOCAL SHIPMENT REVIEW
 echo ==============================================================================
 echo   * Host UI Interface : http://localhost:%PORT%
 echo   * Watched Incoming  : C:\edi\outgoing
-echo   * Ready Outgoing    : C:\edi\ready
-echo   * Air-Gapped Mode   : ACTIVE (Zero external network sockets)
+echo   * Unused legacy path    : C:\edi\ready
+echo   * Read-only mode    : No forwarding or edits
 echo ==============================================================================
 echo.
 

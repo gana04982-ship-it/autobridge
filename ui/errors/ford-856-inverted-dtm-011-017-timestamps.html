@@ -3,18 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fix EDI 856 Inverted Chronological Timestamps (DTM*011 vs DTM*017) — AutoBridge Automotive Diagnostics</title>
-  <meta name="description" content="How to diagnose and fix Inverted Chronological Timestamps (DTM*011 vs DTM*017) for Ford AIAG B-10 ILVS. Reduce manual receiving holds, compliance chargebacks, and delayed trucks with deterministic AST validation (~0.3 ms average grader latency on our 10-case public benchmark)." />
-  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/errors/ford-856-inverted-dtm-011-017-timestamps.html" />
+  <title>DTM 011 and 017 · time sequence · AutoBridge Labs</title>
+  <meta name="description" content="A planned arrival appears earlier than departure. Check time zones, date boundaries and the meaning of each qualifier.">
+  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/errors/ford-856-inverted-dtm-011-017-timestamps.html">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "How to Fix EDI 856 Inverted Chronological Timestamps (DTM*011 vs DTM*017) (Ford AIAG B-10 ILVS)",
-    "description": "`DTM*017` (Estimated Delivery) timestamp is earlier than `DTM*011` (Shipped) due to UTC vs EST plant timezone drift.",
-    "author": { "@type": "Organization", "name": "AutoBridge Labs (Sarkaar Groups)" },
-    "mainEntityOfPage": "https://autobridge.sarkaargroups.com/ui/errors/ford-856-inverted-dtm-011-017-timestamps.html"
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "DTM 011 and 017 · time sequence",
+  "description": "A planned arrival appears earlier than departure. Check time zones, date boundaries and the meaning of each qualifier.",
+  "author": {
+    "@type": "Organization",
+    "name": "AutoBridge Labs"
+  },
+  "mainEntityOfPage": "https://autobridge.sarkaargroups.com/ui/errors/ford-856-inverted-dtm-011-017-timestamps.html"
+}
   </script>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
@@ -33,47 +36,25 @@
 <main id="main" class="wrap guide">
     <a href="index.html">← All error guides</a>
     <div class="space-y-3">
-      <div class="flex items-center gap-2 font-mono text-xs">
-        <span class="px-2.5 py-0.5 rounded bg-crimson/20 text-crimson font-bold">Ford AIAG B-10 ILVS</span>
-        <span class="text-muted">Impact: manual receiving holds, compliance chargebacks, delayed trucks</span>
-      </div>
-      <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Inverted Chronological Timestamps (DTM*011 vs DTM*017)</h1>
-      <p class="text-sm sm:text-base text-muted leading-relaxed"><code>DTM*017</code> (Estimated Delivery) timestamp is earlier than <code>DTM*011</code> (Shipped) due to UTC vs EST plant timezone drift.</p>
+      <p class="eyebrow">X12 856 / Troubleshooting guide</p>
+      <h1>DTM 011 and 017 · time sequence</h1>
+      <p class="muted">A planned arrival appears earlier than departure. Check time zones, date boundaries and the meaning of each qualifier.</p>
     </div>
-
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="bg-surface border border-crimson/40 rounded-xl p-5 space-y-2">
-        <span class="font-mono text-[11px] uppercase text-crimson font-bold">Original segment</span>
-        <pre class="font-mono text-xs bg-black p-3 rounded border border-hairline text-crimson overflow-x-auto">DTM*011*20261125*2015~  DTM*017*20261125*1930~</pre>
-      </div>
-      <div class="bg-surface border border-sage/40 rounded-xl p-5 space-y-2">
-        <span class="font-mono text-[11px] uppercase text-sage font-bold">Proposed correction</span>
-        <pre class="font-mono text-xs bg-black p-3 rounded border border-hairline text-sage overflow-x-auto">DTM*011*20261125*2015~  DTM*017*20261126*0400~</pre>
-      </div>
+      <div class="card card-pad"><span class="mono">Fictional example</span>
+        <pre class="card-inset mono">DTM*011*20261125*2015~  DTM*017*20261125*1930~</pre></div>
+      <div class="card card-pad"><span class="mono">Check against</span><p>Dispatch and arrival records</p></div>
     </div>
-
-    <section class="bg-surface border border-border rounded-xl p-6 space-y-4">
-      <div>
-        <h2 class="text-base font-bold text-white mb-1">Root Cause in Automotive ERPs (Plex / QAD / SAP)</h2>
-        <p class="text-xs sm:text-sm text-muted leading-relaxed">ERP database servers running UTC generate shipment timestamps without timezone offset normalization against local assembly plant schedules.</p>
-      </div>
-      <div>
-        <h2 class="text-base font-bold text-white mb-1">Deterministic Pre-Flight Fix</h2>
-        <p class="text-xs sm:text-sm text-white/90 leading-relaxed">Parse <code>DTM*011</code> and <code>DTM*017</code> timestamps chronologically and block any dispatch where arrival precedes departure.</p>
-      </div>
+    <section class="stack-md">
+      <h2>What could explain this?</h2>
+      <p>A system may be comparing local timestamps from different sites.</p>
+      <h2>Where to look next</h2>
+      <p>Reconcile both timestamps against the carrier record. The sample checker compares calendar dates only. Confirm time and zone separately, including same-day cases.</p>
+      <p class="note">Use your current partner guide. Sample checks cannot authorize a shipment or verify a complete partner map.</p>
+      <div class="row"><a class="btn btn-primary" href="../review.html">Discuss a recurring exception</a>
+        <a class="link" href="../xray.html">Try sample checks</a></div>
     </section>
-
-    <section class="bg-elevated border border-sage/40 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div>
-        <h3 class="text-lg font-bold text-white">Test Your 856 ASN Without Cloud Upload</h3>
-        <p class="text-xs text-muted mt-1">100% browser-memory execution. Zero files leave your plant PC.</p>
-      </div>
-      <div class="flex items-center gap-3 shrink-0">
-        <a href="../inspector.html" class="bg-sage hover:bg-[#3ec483] text-black font-semibold text-xs px-5 py-2.5 rounded-lg">Open Air-Gapped Inspector →</a>
-        <a href="../pricing.html" class="bg-surface hover:bg-black border border-hairline text-white font-semibold text-xs px-4 py-2.5 rounded-lg">Plant Plans ($199/mo)</a>
-      </div>
-    </section>
-  </main>
+</main>
 
 <footer class="footer no-print">
   <div class="wrap">

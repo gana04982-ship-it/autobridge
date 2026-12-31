@@ -36,7 +36,7 @@ jobs:
       run: |
         python -m unittest discover tests -v
 
-    - name: Verify Unlicensed CLI Fail-Closed Gate & Sample EDI Auto-Repair
+    - name: Verify Unlicensed CLI Fail-Closed Gate & Safe Preview Contract
       run: |
         echo "Verifying strict license gate blocks unlicensed CLI execution (expected exit 3)..."
         set +e
@@ -55,8 +55,12 @@ jobs:
         pre = AutoBridgeEngine("FORD-AIAG-B10").audit(raw)
         assert not pre.is_compliant, "Trap sample should report violations before repair"
         res = AutoRepairEngine("FORD-AIAG-B10").repair(raw)
-        assert res["total_fixes"] > 0 and res["repaired_edi"]
-        post = AutoBridgeEngine("FORD-AIAG-B10").audit(res["repaired_edi"])
-        assert post.is_compliant and post.critical_errors == 0
-        print("Sample EDI audit & deterministic auto-repair verified!")
+        assert res["total_fixes"] == 0 and res["repaired_edi"] == raw
+        assert res["status"] == "needs_review"
+        clean = open("samples/ford_clean_shipment.edi", encoding="utf-8").read()
+        wrong = clean.replace("SE*20*", "SE*19*")
+        preview = AutoRepairEngine().repair(wrong)
+        assert preview["total_fixes"] == 1 and preview["repaired_edi"] == clean
+        assert AutoBridgeEngine().audit(preview["repaired_edi"]).is_compliant
+        print("Shipment facts preserved and isolated SE01 preview verified.")
         EOF

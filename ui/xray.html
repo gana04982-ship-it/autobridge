@@ -3,30 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoBridge Labs — Zero-Upload ANSI X12 856 Browser X-Ray</title>
-  <meta name="description" content="Free client-side ANSI X12 856 ASN X-Ray, HL hierarchy tree visualizer, PII redactor, and deterministic repair. 100% local in your browser — zero uploads, zero signup." />
-  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/xray.html" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "AutoBridge Zero-Upload ANSI X12 856 Browser X-Ray",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web Browser (client-side, zero upload)",
-    "url": "https://autobridge.sarkaargroups.com/ui/xray.html",
-    "description": "Free client-side ANSI X12 856 ASN X-Ray, HL hierarchy tree visualizer, PII redactor, and deterministic AST validator (~0.3 ms average grader latency on our 10-case public Ford AIAG B-10 benchmark). Files never leave the browser.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AutoBridge Labs (Sarkaar Groups)",
-      "url": "https://autobridge.sarkaargroups.com/"
-    }
-  }
-  </script>
+  <title>Check a single X12 856 locally · AutoBridge X-Ray</title>
+  <meta name="description" content="Review one original 004010 ASN in your browser. Inspect pallet counts, labels, quantities and envelope controls against sample rules.">
+  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/xray.html">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="view.js"></script>
@@ -44,23 +23,22 @@
   </div>
 </header>
 <main id="main" class="workspace">
-  <div class="profiles"><span class="field-label">Check against</span><div class="seg-group" role="group" aria-label="EDI Profile">
-        <button type="button" data-oem="FORD" class="oem-btn seg-btn active">Ford AIAG B-10</button>
-        <button type="button" data-oem="GM" class="oem-btn seg-btn">GM 1724</button>
-        <button type="button" data-oem="STELLANTIS" class="oem-btn seg-btn">Stellantis</button>
-        <button type="button" data-oem="RETAIL_3PL" class="oem-btn seg-btn">Retail / 3PL</button>
-      </div></div>
+  <div class="profiles"><span class="field-label">Review scope</span>
+    <strong>Ford sample · 004010</strong><span class="note">One original 856 per file · No OEM certification</span>
+    <a class="web-only-ui" href="review.html#example">Compare a cancellation</a>
+  </div>
   <section id="inputSection" class="intake">
     <div>
       <span class="eyebrow">ANSI X12 856 / X-Ray</span>
       <h1 tabindex="-1">Check an 856</h1>
-      <p class="lead">Check the shipment tree, inspect individual segments and compare repairs in your browser.</p>
+      <p class="lead">Review label serials, shipment counts and dates in your browser. Compare any findings with the source records.</p>
 
-      <details><summary>How files are handled</summary>
-        <p>Checks run in the browser or on the licensed workstation. The Studio trial requests an allowance online. <a href="security.html" target="_blank" rel="noopener">See data handling ↗</a></p>
+      <details><summary>Coverage and file handling</summary>
+        <p>This sample assumes a palletized S/O/T/P/I shipment with BP part numbers, integer quantities and a bill of lading. Other partner guides, GM, Stellantis, retail profiles and batches are outside coverage. The file stays on this device. <a href="security.html" target="_blank" rel="noopener">See data handling ↗</a></p>
       </details>
     </div>
     <div class="intake-form">
+      <p id="inputProblem" class="warning" role="alert" hidden></p>
       <div id="xrayDropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose an EDI file">
         <input id="xrayFileInput" type="file" accept=".edi,.x12,.txt" class="hidden">
         <svg viewBox="0 0 36 40" width="36" height="40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 2H22L31 11V38H5Z M22 2V11H31 M11 18H25M11 24H25M11 30H18"/></svg>
@@ -73,7 +51,7 @@
         <textarea rows="7" class="textarea" id="xrayTextarea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ISA*00*…"></textarea>
         <div class="row-between"><button class="link" type="button" id="clearPaste">Clear text</button><button id="runXrayBtn" class="btn btn-primary" type="button">Run check</button></div>
       </div>
-      <div class="samples"><span class="note">Try a sample</span><div class="row"><button type="button" id="sampleFordBtn">Ford · pallet count</button><button type="button" id="sample3plBtn">Retail / 3PL · quantity</button></div></div>
+      <div class="samples"><span class="note">Try a sample</span><div class="row"><button type="button" id="sampleFordBtn">Ford · pallet count</button><button type="button" id="sampleCountBtn">Segment count</button></div></div>
     </div>
   </section>
   <section id="resultsSection" class="hidden results">
@@ -88,7 +66,7 @@
       <div id="xrayActions" class="result-actions"></div>
     </div>
     <div class="facts">
-      <span>BOL / reference<strong id="metaBol"></strong></span><span>PO<strong id="metaPo"></strong></span>
+      <span>Bill of lading<strong id="metaBol"></strong></span><span>PO<strong id="metaPo"></strong></span>
       <span>SCAC<strong id="metaScac"></strong></span><span>Trailer<strong id="metaTrailer"></strong></span><span>Weight<strong id="metaWeight"></strong></span>
     </div>
     <div class="bench">
@@ -100,20 +78,20 @@
           <div class="row"><label><input type="checkbox" id="wrapSource"> Wrap</label>
           <button type="button" class="link" id="findToggle" aria-expanded="false" aria-controls="searchBar">Find</button></div>
         </div>
-        <div hidden id="searchBar"><input class="input" id="seek" aria-label="Find segment text" type="search" placeholder="Find in either column">
+        <div hidden id="searchBar"><input class="input" id="seek" aria-label="Find segment text" type="search" placeholder="Find a segment">
           <span role="status" id="matchCount"></span><button type="button" id="previous" aria-label="Previous match">↑</button><button type="button" id="next" aria-label="Next match">↓</button></div>
         <div class="code-pair">
           <div><h4>Original <span></span></h4><div tabindex="0" role="region" aria-label="Original segments" class="source" id="diffRaw"></div></div>
-          <div><h4>Proposed copy <span></span></h4><div tabindex="0" role="region" aria-label="Proposed segments" class="source" id="diffClean"></div></div>
+          <div><h4><b id="proposalTitle">Preview</b> <span></span></h4><div tabindex="0" role="region" aria-label="Proposed segments" class="source" id="diffClean"></div></div>
         </div>
-        <p class="note">Each column has its own segment numbers. Check proposed changes against the shipping records.</p>
+        <p class="note">Numbers refer to segments, including compact files. Only an isolated SE01 count can produce a proposed edit.</p>
       </div>
     </div>
     <section class="trace">
       <div><h3>Investigate a recurring mapping error</h3>
-      <p>Redaction copies the result to your clipboard. Check remaining IDs, part numbers and free text before sharing.</p></div>
-      <div class="row"><button id="scrubCopyBtn" type="button" class="btn btn-secondary">Redact and copy trace</button>
-      <a id="requestFixMail" href="mailto:ganesh@sarkaargroups.com">Draft email with issue summary</a></div>
+      <p>Copy the rule IDs only. Keep shipment values, files and identifiers out of email.</p></div>
+      <div class="row"><button id="scrubCopyBtn" type="button" class="btn btn-secondary">Copy rule summary</button>
+      <a class="web-only-ui" id="requestFixMail" href="mailto:ganesh@sarkaargroups.com">Ask Ganesh to review this issue</a></div>
       <div id="scrubNotice" role="status" class="hidden"></div>
     </section>
   </section>
@@ -129,278 +107,6 @@
 </footer>
 
 <script src="xray_engine.js"></script>
-
-<script>
-    const SAMPLE_FORD_TRAP = [
-      "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1400*U*00401*000000001*0*P*>~",
-      "GS*SH*SUPPLIER*FORDMOTOR*20261119*1400*1*X*004010~",
-      "ST*856*0001~",
-      "BSN*00*SHIP99999*20261119*1400~",
-      "DTM*011*20261119*1400~",
-      "HL*1**S~",
-      "MEA*PD*G*1500*LB~",
-      "TD1*PLT90*2~",
-      "TD5*B*02*FXFW*M~",
-      "N1*ST*FORD DEARBORN TRUCK*92*00123~",
-      "N1*SF*SUPPLIER DETROIT PLANT*92*99887~",
-      "HL*2*1*O~",
-      "PRF*PO-887766~",
-      "HL*3*2*T~",
-      "MAN*GM*1J000123456789012345~",
-      "HL*4*3*P~",
-      "MAN*GM*3S000123456789012345~",
-      "HL*5*4*I~",
-      "LIN**ZZ*W300-84920-AA~",
-      "SN1**100*EA~",
-      "SE*19*0001~",
-      "GE*1*1~",
-      "IEA*1*000000001~"
-    ].join("\n");
-
-    const SAMPLE_3PL_TRAP = [
-      "ISA*00*          *00*          *ZZ*ACME3PL        *01*WALMARTDC      *261128*0915*U*00401*000004412*0*P*>~",
-      "GS*SH*ACME3PL*WALMARTDC*20261128*0915*4412*X*004010~",
-      "ST*856*0001~",
-      "BSN*00*BOL-3PL-7712*20261128*0915~",
-      "DTM*011*20261128~",
-      "DTM*017*20261127~",
-      "HL*1**S*1~",
-      "TD1*BADBOX*12~",
-      "TD5*B*2*ODFL*M~",
-      "N1*ST*WALMART DC 6012*92*6012~",
-      "HL*2*1*O*1~",
-      "PRF*PO-5591022~",
-      "HL*3*9*P*0~",
-      "LIN**UP*012345678905~",
-      "SN1**0*CA~",
-      "CTT*2~",
-      "SE*14*0001~",
-      "GE*1*9999~",
-      "IEA*1*000004412~"
-    ].join("\n");
-
-    let activeOem = "FORD";
-    let currentEdi = "";
-    let currentName = "PASTED_856.edi";
-    let showRepaired = false;
-
-    function esc(s) {
-      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-
-    function openXray(text, name, oem) {
-      if (oem) {
-        activeOem = oem;
-        document.querySelectorAll(".oem-btn").forEach(b => b.classList.toggle("active", b.dataset.oem === activeOem));
-      }
-      currentEdi = text;
-      currentName = name || "ASN_856.edi";
-      showRepaired = false;
-      document.getElementById("inputSection").classList.add("hidden");
-      document.getElementById("resultsSection").classList.remove("hidden");
-      document.getElementById("scrubNotice").classList.add("hidden");
-      renderXray();
-    }
-
-    function renderXray() {
-      const targetText = showRepaired ? window._lastCleanEdi : currentEdi;
-      const res = AutoBridgeXRay.analyzeAndRepair(targetText, activeOem);
-      const origRes = showRepaired ? AutoBridgeXRay.analyzeAndRepair(currentEdi, activeOem) : res;
-      window._lastCleanEdi = res.repairedEdi;
-
-      document.getElementById("fileLabel").textContent = currentName;
-      document.getElementById("segStats").textContent = `${origRes.rawLines.length} segments (${res.ms}ms)`;
-      document.getElementById("delimStats").textContent = `Elem ${res.elemSep} / Term ${res.segTerm === "\n" ? "\\n" : res.segTerm}`;
-      document.getElementById("profileLabel").textContent = res.spec.label;
-
-      document.getElementById("metaBol").textContent = res.meta.bol;
-      document.getElementById("metaPo").textContent = res.meta.po;
-      document.getElementById("metaScac").textContent = res.meta.scac;
-      document.getElementById("metaTrailer").textContent = res.meta.trailer;
-      document.getElementById("metaWeight").textContent = res.meta.weight;
-
-      const card = document.getElementById("xrayStatusCard");
-      const badge = document.getElementById("xrayBadge");
-      const headline = document.getElementById("xrayHeadline");
-      const subtext = document.getElementById("xraySubtext");
-      const actions = document.getElementById("xrayActions");
-
-      if (res.violations.length === 0) {
-        card.style.borderColor = "var(--sage-border)";
-        badge.className = "badge badge-sage";
-        badge.innerHTML = `<span class="dot"></span><span>0 STRUCTURAL VIOLATIONS</span>`;
-        headline.textContent = showRepaired ? "Repaired & Verified Clean" : "Passed Local X-Ray Checks";
-        subtext.textContent = `All ${res.cleanLines.length} segments conform to ${res.spec.label} structural rules.`;
-        actions.innerHTML = `
-          <div class="row" style="justify-content: flex-end;">
-            <button id="downloadCleanBtn" type="button" class="btn btn-primary">Download Clean .EDI</button>
-          </div>
-          <span class="mono text-sage" style="font-size: 11px;">Processed 100% locally in browser</span>
-        `;
-        document.getElementById("downloadCleanBtn").addEventListener("click", () => {
-          const blob = new Blob([res.repairedEdi], { type: "text/plain" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = `CLEAN_${currentName}`;
-          a.click();
-          URL.revokeObjectURL(url);
-        });
-      } else {
-        card.style.borderColor = "var(--crimson-border)";
-        badge.className = "badge badge-crimson";
-        badge.innerHTML = `<span class="dot"></span><span>REJECTION RISK DETECTED</span>`;
-        headline.textContent = `${res.violations.length} Issue${res.violations.length === 1 ? "" : "s"} Found`;
-        subtext.textContent = res.changes.length > 0
-          ? `${res.changes.length} deterministic AST repair${res.changes.length === 1 ? "" : "s"} ready to preview cleanly.`
-          : "Review the highlighted segment issues below before AS2 dispatch.";
-        actions.innerHTML = res.changes.length > 0
-          ? `<button id="applyFixBtn" type="button" class="btn btn-primary">Preview Deterministic Repair (${res.changes.length}) &rarr;</button>
-             <span class="mono subtle" style="font-size: 11px;">100% browser memory &bull; zero data saved</span>`
-          : `<span class="mono muted" style="font-size: 11px;">Manual quantity / ISA fix required</span>`;
-        const fixBtn = document.getElementById("applyFixBtn");
-        if (fixBtn) {
-          fixBtn.addEventListener("click", () => {
-            showRepaired = true;
-            renderXray();
-          });
-        }
-      }
-
-      // HL Tree View
-      const treeEl = document.getElementById("hlTreeView");
-      document.getElementById("hlCountTag").textContent = `${res.hlTree.length} HL nodes`;
-      const depthMap = { S: 0, O: 1, T: 2, P: 2, I: 3 };
-      if (res.hlTree.length === 0) {
-        treeEl.innerHTML = `<div class="muted mono" style="font-size: 12px;">No HL hierarchy loops detected.</div>`;
-      } else {
-        treeEl.innerHTML = res.hlTree.map(n => {
-          const indent = (depthMap[n.level] || 1) * 16;
-          const broken = n.isOrphan || n.isDuplicate;
-          const tagCls = broken ? "badge badge-crimson" : "badge badge-sage";
-          const detailStr = n.details.map(d => esc(d.preview)).join(" · ");
-          return `
-            <div class="card-inset" style="padding: 8px 10px; margin-left: ${indent}px; border-color: ${broken ? "var(--crimson-border)" : "var(--border)"};">
-              <div class="row-between mono" style="font-size: 12px;">
-                <div>
-                  <span class="${tagCls}">HL*${esc(n.id)} (${esc(n.levelName)})</span>
-                  ${n.parentId ? `<span class="subtle" style="margin-left: 6px;">parent #${esc(n.parentId)}</span>` : `<span class="subtle" style="margin-left: 6px;">root</span>`}
-                </div>
-                <span class="subtle" style="font-size: 11px;">line ${n.line}</span>
-              </div>
-              ${detailStr ? `<div class="mono muted" style="font-size: 11px; margin-top: 4px;">${detailStr}</div>` : ""}
-              ${broken ? `<div class="mono text-crimson" style="font-size: 11px; margin-top: 4px;">${n.isOrphan ? "Broken parent pointer" : "Duplicate HL ID"}</div>` : ""}
-            </div>`;
-        }).join("");
-      }
-
-      // Violations / Changes View
-      const vEl = document.getElementById("violationsView");
-      if (res.violations.length === 0) {
-        const applied = showRepaired ? origRes.changes : [];
-        if (applied.length > 0) {
-          vEl.innerHTML = applied.map(c => `
-            <div class="divider-b row-between" style="padding: 12px 14px;">
-              <div class="stack-xs">
-                <span class="badge badge-sage">Line ${c.line} [${esc(c.tag)}]</span>
-                <div class="text-white" style="font-size: 13px; font-weight: 600;">${esc(c.action)}</div>
-                <div class="muted" style="font-size: 12px;">${esc(c.rule)}</div>
-              </div>
-            </div>`).join("");
-        } else {
-          vEl.innerHTML = `<div style="padding: 16px;" class="mono text-sage">All checked X12 envelope, HL hierarchy, packaging, date, and trailer rules passed.</div>`;
-        }
-      } else {
-        vEl.innerHTML = res.violations.map(v => `
-          <div class="divider-b" style="padding: 12px 14px;">
-            <div class="row-between">
-              <span class="badge badge-crimson">Line ${v.line} [${esc(v.tag)}]</span>
-              <span class="badge badge-sage">${esc(v.fix)}</span>
-            </div>
-            <div class="text-white" style="font-size: 13px; font-weight: 600; margin-top: 6px;">${esc(v.title)}</div>
-            <div class="muted" style="font-size: 12px; margin-top: 2px;">${esc(v.desc)}</div>
-          </div>`).join("");
-      }
-
-      // Side-by-side Diff
-      const changedSet = new Set(origRes.changedLines.map(n => n - 1));
-      document.getElementById("diffRaw").innerHTML = origRes.rawLines.map((l, idx) => `
-        <div class="code-line ${changedSet.has(idx) ? "code-line-err" : "muted"}">
-          <span class="line-no">${idx + 1}</span><span>${esc(l)}</span>
-        </div>`).join("");
-      document.getElementById("diffClean").innerHTML = origRes.cleanLines.map((l, idx) => `
-        <div class="code-line ${changedSet.has(idx) ? "code-line-ok" : ""}">
-          <span class="line-no">${idx + 1}</span><span>${esc(l)}</span>
-        </div>`).join("");
-
-      const subject = encodeURIComponent(`Zero-Access 856 Mapping Autopsy (${res.violations.length} issues detected)`);
-      const bodySummary = encodeURIComponent(
-        `Hi Ganesh,\n\nI ran our 856 file locally through AutoBridge X-Ray (${res.spec.label}) and would like a root-cause ERP/mapping fix.\n\nDetected issues:\n` +
-        res.violations.map(v => `- Line ${v.line} [${v.tag}]: ${v.title}`).join("\n") +
-        `\n\n[Paste PII-scrubbed .edi text below]\n`
-      );
-      document.getElementById("requestFixMail").href = `mailto:ganesh@sarkaargroups.com?subject=${subject}&body=${bodySummary}`;
-    }
-
-    document.querySelectorAll(".oem-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".oem-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeOem = btn.dataset.oem;
-        if (currentEdi) {
-          showRepaired = false;
-          renderXray();
-        }
-      });
-    });
-
-    const dz = document.getElementById("xrayDropzone");
-    const fi = document.getElementById("xrayFileInput");
-    dz.addEventListener("click", () => fi.click());
-    dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("drag"); });
-    dz.addEventListener("dragleave", () => dz.classList.remove("drag"));
-    dz.addEventListener("drop", e => {
-      e.preventDefault();
-      dz.classList.remove("drag");
-      if (e.dataTransfer.files[0]) readLocal(e.dataTransfer.files[0]);
-    });
-    fi.addEventListener("change", e => {
-      if (e.target.files[0]) readLocal(e.target.files[0]);
-      fi.value = "";
-    });
-    function readLocal(file) {
-      const r = new FileReader();
-      r.onload = ev => openXray(ev.target.result, file.name);
-      r.readAsText(file);
-    }
-
-    document.getElementById("sampleFordBtn").addEventListener("click", () => openXray(SAMPLE_FORD_TRAP, "FORD_856_TRAP.edi", "FORD"));
-    document.getElementById("sample3plBtn").addEventListener("click", () => openXray(SAMPLE_3PL_TRAP, "RETAIL_3PL_856_TRAP.edi", "RETAIL_3PL"));
-    document.getElementById("runXrayBtn").addEventListener("click", () => {
-      const txt = document.getElementById("xrayTextarea").value.trim();
-      if (txt) openXray(txt, "PASTED_856.edi");
-    });
-
-    function resetToInput() {
-      currentEdi = "";
-      document.getElementById("resultsSection").classList.add("hidden");
-      document.getElementById("inputSection").classList.remove("hidden");
-    }
-    document.getElementById("backToInputBtn").addEventListener("click", resetToInput);
-    document.getElementById("topResetBtn").addEventListener("click", resetToInput);
-
-    document.getElementById("scrubCopyBtn").addEventListener("click", async () => {
-      if (!currentEdi) return;
-      const scrubbed = AutoBridgeXRay.redactEdiForAudit(currentEdi);
-      const notice = document.getElementById("scrubNotice");
-      try {
-        await navigator.clipboard.writeText(scrubbed);
-        notice.textContent = "PII scrubbed (ISA06/08, GS02/03, N1/N3/N4, PRF PO masked) & copied cleanly to clipboard.";
-      } catch (_) {
-        notice.textContent = "PII scrubbed locally — download or inspect before sending.";
-      }
-      notice.classList.remove("hidden");
-    });
-  </script>
+<script src="check.js"></script>
 </body>
 </html>

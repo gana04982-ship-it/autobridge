@@ -4,36 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="vxr7m9md6Uky5eaieKxbHYh9_GlDv6Vu8dXcAeUOZs8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoBridge Labs — Offline ANSI X12 856 ASN Pre-Flight Firewall</title>
-  <meta name="description" content="Air-gapped, deterministic ANSI X12 856 Advance Ship Notice (ASN) validator and auto-repair firewall. Reduce manual receiving holds, compliance chargebacks, and delayed trucks with deterministic AST validation for Ford AIAG B-10 and GM 1724 rules." />
-  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/index.html" />
-  <meta property="og:title" content="AutoBridge Labs — Offline EDI 856 Pre-Flight Firewall" />
-  <meta property="og:description" content="Download AutoBridgeLabs.exe for unlimited offline plant processing or try 3 files and 3 certificates online." />
-  <meta property="og:url" content="https://autobridge.sarkaargroups.com/ui/index.html" />
-  <meta property="og:type" content="website" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "AutoBridge Labs",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Windows, WebBrowser",
-    "url": "https://autobridge.sarkaargroups.com",
-    "description": "Air-gapped ANSI X12 856 ASN validation and deterministic auto-repair software for Ford AIAG B-10, GM 1724, and Stellantis suppliers.",
-    "offers": {
-      "@type": "AggregateOffer",
-      "lowPrice": "189",
-      "highPrice": "1499",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AutoBridge Labs (Sarkaar Groups)",
-      "url": "https://autobridge.sarkaargroups.com",
-      "email": "ganesh@sarkaargroups.com"
-    }
-  }
-  </script>
+  <title>AutoBridge Labs · X12 856 checks and ASN exception reviews</title>
+  <meta name="description" content="Inspect an 856 in your browser or work with Ganesh on a recurring shipment exception. Get a field comparison and a repeatable test for your EDI team.">
+  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/index.html">
+  <meta property="og:title" content="AutoBridge Labs · Investigate a recurring ASN issue">
+  <meta property="og:description" content="Compare shipment records and turn one exception into a repeatable EDI test.">
+  <meta property="og:url" content="https://autobridge.sarkaargroups.com/ui/index.html">
+  <meta property="og:type" content="website">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="view.js"></script>
@@ -44,7 +21,7 @@
   <div class="wrap topbar-inner">
     <a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
-    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="review.html">856 review</a><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
   </div>
 </header>
 
@@ -54,9 +31,9 @@
       <p class="eyebrow">ANSI X12 856 / Advance Ship Notice</p>
       <h1>One ASN.<br>Two pallet counts.</h1>
       <p class="lead">This file declares two pallets. Its shipment tree lists one. AutoBridge shows you where the counts disagree before you send the ASN.</p>
-      <div class="cta row"><a class="btn btn-primary btn-lg" href="xray.html">Check my 856 <span aria-hidden="true">→</span></a>
-      <a class="link" href="xray.html#ford-count">Open this example</a></div>
-      <p class="muted note">X-Ray runs in your browser. No sign-in required.</p>
+      <div class="cta row"><a class="btn btn-primary btn-lg" href="review.html">Review an incident with Ganesh →</a>
+        <a class="link" href="xray.html#ford-count">Open this example</a></div>
+      <p class="muted note">You can also <a href="xray.html">check one 856 for free</a> in your browser.</p>
     </div>
     <fieldset class="proof">
       <legend class="sr">Compare the two counts in the Ford sample</legend>
@@ -111,15 +88,15 @@
   <div class="decision"><strong>Which count matches the load?</strong><span>Check the packing list before changing either value.</span></div>
   <section class="options">
     <div class="section-head"><h2>Choose how to check a file</h2><p>Start with X-Ray if you only need to inspect an 856.</p></div>
-    <div class="route"><h3>X-Ray</h3><p>Inspect your 856, follow the shipment tree and compare proposed repairs.</p><a href="xray.html">Open X-Ray</a></div>
-    <div class="route"><h3>Studio trial</h3><p>Check an automotive ASN and prepare a driver record. The trial counts files and certificates separately.</p><a href="inspector.html?mode=online">Try Studio</a></div>
-    <div class="route"><h3>Windows workstation</h3><p>Run licensed checks on the plant PC. Review installation requirements and the release checksum.</p><a href="download.html">See Windows setup</a></div>
+    <div class="route"><h3>X-Ray</h3><p>Inspect your 856, follow the shipment tree and review a proposed SE01 count.</p><a href="xray.html">Open X-Ray</a></div>
+    <div class="route"><h3>Studio trial</h3><p>Check an automotive ASN and prepare an internal review record. The trial counts files and certificates separately.</p><a href="inspector.html?mode=online">Try Studio</a></div>
+    <div class="route"><h3>Windows workstation</h3><p>Check release limitations and installation requirements before evaluating the legacy desktop build.</p><a href="download.html">See Windows setup</a></div>
   </section>
-  <section class="support"><div><h2>Does the same error keep coming back?</h2><p>Trace it to the field your ERP exports. Review a redacted example before asking for help.</p></div>
-    <details><summary>How to prepare a trace</summary>
-      <p>Open a file in <a href="xray.html">X-Ray</a>. Choose the redaction tool. Check the text for remaining identifiers before you share it.</p>
-      <a href="mailto:ganesh@sarkaargroups.com?subject=Mapping%20help">ganesh@sarkaargroups.com</a>
-    </details>
+  <section class="support">
+    <div><h2>Why did this 856 fail again?</h2><p>Bring a masked example and the response you received. We’ll trace the mismatch together and write a test your team can use after the next mapping change.</p></div>
+    <div class="stack-sm"><h3>One partner · One recurring issue</h3><p>US $750 for a five-business-day review and one retest.</p>
+    <div class="row"><a class="btn btn-primary" href="review.html">See the review scope</a><a href="review.html#example">See a sample investigation</a></div>
+    <a href="mailto:ganesh@sarkaargroups.com?subject=856%20incident%20review&amp;body=Hi%20Ganesh%2C%0A%0AI%27d%20like%20to%20discuss%20an%20856%20incident.%0APartner%20or%20system%20%28optional%29%3A%0AWhat%20happened%3A%0AUpcoming%20deadline%3A%0ATimes%20I%20can%20meet%20and%20time%20zone%3A%0A%0AI%27ll%20keep%20shipment%20files%20and%20identifiers%20out%20of%20this%20email.">ganesh@sarkaargroups.com</a></div>
   </section>
 </main>
 

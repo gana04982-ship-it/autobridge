@@ -1,6 +1,6 @@
 """
 AutoBridge - Command-Line Interface (CLI)
-Instant terminal pre-flight scanner, deterministic auto-repair engine,
+Instant terminal pre-flight scanner, SE01 preview,
 folder-watcher sidecar daemon, and offline historical forensic auditor
 for automotive EDI 856 Advance Ship Notices (AIAG B-10 & GM 1724).
 """
@@ -58,11 +58,11 @@ def render_terminal_report(report: AuditReport, filename: str):
     print("-" * 78)
 
     if report.is_compliant:
-        print(f"\n{BOLD}{GREEN}  ✅ STATUS: 100% COMPLIANT — CERTIFIED SAFE TO SHIP{RESET}")
-        print(f"  {GREEN}No OEM chargeback violations detected. Ready for dock receiving.{RESET}\n")
+        print(f"\n{BOLD}{GREEN}  ✅ STATUS: SELECTED CHECKS PASSED{RESET}")
+        print(f"  {GREEN}Verify the physical load and current partner requirements separately.{RESET}\n")
     else:
-        print(f"\n{BOLD}{RED}  🛑 STATUS: DOCK REJECTION RISK — {report.critical_errors} CRITICAL VIOLATION(S){RESET}")
-        print(f"  {RED}Transmitting this file will trigger an automated OEM chargeback fine.{RESET}\n")
+        print(f"\n{BOLD}{RED}  🛑 STATUS: {report.status.upper()} — {report.critical_errors} CRITICAL VIOLATION(S){RESET}")
+        print(f"  {RED}Review the findings with your EDI owner before making any changes.{RESET}\n")
 
         print(f"{BOLD}DETAILED VIOLATION AUDIT:{RESET}")
         print("-" * 78)
@@ -83,7 +83,7 @@ def run_audit(file_path: str, oem: str, json_output: bool):
         print(f"{RED}Error: File not found at '{file_path}'{RESET}", file=sys.stderr)
         sys.exit(1)
 
-    with open(file_path, "r", encoding="utf-8", errors="replace") as f:
+    with open(file_path, "r", encoding="utf-8", newline="") as f:
         content = f.read()
 
     engine = AutoBridgeEngine(oem_profile=oem)
@@ -104,35 +104,28 @@ def run_repair(file_path: str, oem: str, output_path: str = None):
         print(f"{RED}Error: File not found at '{file_path}'{RESET}", file=sys.stderr)
         sys.exit(1)
 
-    with open(file_path, "r", encoding="utf-8", errors="replace") as f:
+    with open(file_path, "r", encoding="utf-8", newline="") as f:
         content = f.read()
 
     repairer = AutoRepairEngine(oem_profile=oem)
     res = repairer.repair(content)
 
-    print("\n" + "=" * 78)
-    print(f"{BOLD}{CYAN}    🛠️ AUTOBRIDGE DETERMINISTIC AUTO-REPAIR ENGINE{RESET}")
-    print("=" * 78)
-    print(f"  {BOLD}Source File:{RESET}      {file_path}")
-    print(f"  {BOLD}OEM Profile:{RESET}      {oem}")
-    print(f"  {BOLD}Output Target:{RESET}    {output_path or 'STDOUT'}")
-    print(f"  {BOLD}Total Repairs:{RESET}    {res['total_fixes']} applied")
-    print("-" * 78)
-
-    for idx, c in enumerate(res["changes"], 1):
-        print(f"  {idx}. [{c['tag']}] {c['action']}")
-
-    print("-" * 78)
-    sha_hash = hashlib.sha256(res["repaired_edi"].encode("utf-8")).hexdigest().upper()
-    print(f"  {BOLD}{GREEN}✅ SHA-256 Digest:{RESET} {sha_hash}")
-
+    print(f"Original result: {res['status']}. Preview only. No dispatch.")
+    for issue in res["violations"]:
+        print(f"{issue['rule_id']} · {issue['message']}")
+    if not res["total_fixes"]:
+        print("No safe arithmetic correction available.")
+        return 2 if res["requires_review"] else 0
+    print(res["changes"][0]["action"])
     if output_path:
-        with open(output_path, "w", encoding="utf-8") as out:
-            out.write(res["repaired_edi"])
-        print(f"  {BOLD}{GREEN}✅ Clean EDI saved to:{RESET} {output_path}")
-
-    print("=" * 78 + "\n")
-    return 0
+        try:
+            with open(output_path, "x", encoding="utf-8", newline="") as out:
+                out.write(res["repaired_edi"])
+        except OSError as exc:
+            print(f"Cannot create a new preview file: {exc}", file=sys.stderr)
+            return 1
+        print(f"Review the proposed copy at {output_path}.")
+    return 2  # the original still requires review
 
 
 def run_forensic_audit(target_dir: str, oem: str, report_out: str = None, company: str = "Prospective Supplier"):
@@ -151,7 +144,7 @@ def run_forensic_audit(target_dir: str, oem: str, report_out: str = None, compan
         print(f"{YELLOW}Warning: No EDI files (.856, .edi, .txt) found in '{target_dir}'.{RESET}")
         return 1
 
-    print(f"\n{BOLD}{CYAN}🚀 Running AutoBridge Forensic Chargeback Audit on {len(file_paths)} files...{RESET}\n")
+    print(f"\n{BOLD}{CYAN}🚀 Running AutoBridge Historical 856 Review on {len(file_paths)} files...{RESET}\n")
     auditor = ForensicAuditor(oem_profile=oem)
     batch_result = auditor.audit_batch(file_paths)
     md_report = auditor.generate_executive_markdown_report(batch_result, company_name=company)
@@ -159,7 +152,7 @@ def run_forensic_audit(target_dir: str, oem: str, report_out: str = None, compan
     print(md_report)
 
     if report_out:
-        with open(report_out, "w", encoding="utf-8") as f:
+        with open(report_out, "x", encoding="utf-8") as f:
             f.write(md_report)
         print(f"{BOLD}{GREEN}✅ Executive Report Saved to:{RESET} {report_out}")
 
@@ -169,7 +162,7 @@ def run_forensic_audit(target_dir: str, oem: str, report_out: str = None, compan
 def run_watcher(in_dir: str, out_dir: str, archive_dir: str, quarantine_dir: str, oem: str):
     print(f"{BOLD}{CYAN}🚀 Initializing AutoBridge Sidecar Folder Watcher Daemon...{RESET}")
     print(f"  Input Directory:      {in_dir}")
-    print(f"  Ready/Out Directory:  {out_dir}")
+    print(f"  Unused legacy path:  {out_dir}")
     print(f"  Archive Directory:    {archive_dir}")
     print(f"  Quarantine Directory: {quarantine_dir}")
     print(f"  OEM Rulebook:         {oem}")
@@ -271,9 +264,9 @@ def run_license(args):
 
 def main():
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stdout.reconfigure(encoding="utf-8", newline="")
     if hasattr(sys.stderr, "reconfigure"):
-        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", newline="")
     args = sys.argv[1:]
     if not args or args[0] in ["-h", "--help"]:
         print(f"""{BOLD}AutoBridgeLabs CLI{RESET} — Air-Gapped Pre-Flight EDI 856 Firewall
@@ -289,8 +282,7 @@ def main():
 
 {BOLD}SUPPORTED OEM RULESETS:{RESET}
   FORD-AIAG-B10 (Default)
-  GM-1724
-  STELLANTIS-DESADV
+  Sample checks for a single original 004010 856 only. No outbound dispatch.
 """)
         sys.exit(0)
 

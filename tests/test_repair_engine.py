@@ -1,6 +1,6 @@
 """
 AutoBridge - Unit Tests for AutoRepairEngine
-Validates 100% deterministic auto-repair of broken ANSI X12 856 EDI payloads.
+Verifies read-only behavior on ambiguous shipment facts.
 """
 
 import unittest
@@ -49,25 +49,13 @@ class TestAutoRepairEngine(unittest.TestCase):
         self.assertFalse(pre_report.is_compliant)
         self.assertEqual(pre_report.total_violations, 3)
 
-    def test_deterministic_repair_eliminates_all_violations(self):
-        rep = self.repairer.repair(TRAP_EDI)
-        self.assertGreaterEqual(rep["total_fixes"], 3)
-        self.assertIn("repaired_edi", rep)
-        self.assertIn("repaired_segments", rep)
+    def test_repair_never_infers_freight_facts(self):
+        result = self.repairer.repair(TRAP_EDI)
+        self.assertEqual(result["repaired_edi"], TRAP_EDI)
+        self.assertEqual(result["status"], "needs_review")
+        self.assertEqual(result["total_fixes"], 0)
+        self.assertEqual(len(result["violations"]), 3)
 
-        # Post repair audit must pass with 0 errors
-        post_report = self.engine.audit(rep["repaired_edi"])
-        self.assertTrue(post_report.is_compliant)
-        self.assertEqual(post_report.total_violations, 0)
-        self.assertEqual(post_report.critical_errors, 0)
-
-    def test_recalculated_se01_matches_exact_segment_depth(self):
-        rep = self.repairer.repair(TRAP_EDI)
-        repaired = rep["repaired_edi"]
-        se_line = [line for line in repaired.split("~") if line.strip().startswith("SE*")][0]
-        # With inserted REF*BM segment, count increases from 19 to 20
-        self.assertIn("SE*20*", se_line)
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_trailer_cannot_be_fixed_while_facts_are_unknown(self):
+        raw = TRAP_EDI.replace("SE*19*", "SE*17*")
+        self.assertEqual(self.repairer.repair(raw)["repaired_edi"], raw)

@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoBridge Labs — Pre-Flight Studio</title>
+  <title>Shipment review · AutoBridge Studio</title>
+  <meta name="description" content="Review one original 004010 ASN in your browser. Inspect pallet counts, labels, quantities and envelope controls against sample rules.">
+  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/inspector.html">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="view.js"></script>
@@ -16,76 +18,83 @@
     <div class="row">
       <a class="web-only-ui" href="download.html">Windows</a>
       <a class="web-only-ui" href="pricing.html">Pricing</a>
-      <button id="topUploadTriggerBtn" type="button" class="btn btn-secondary btn-sm"><span id="topUploadBtnText">New file</span></button>
+      <button id="topResetBtn" type="button" class="btn btn-secondary btn-sm">New file</button>
     </div>
   </div>
 </header>
 <main id="main" class="workspace">
-  <div class="profiles"><span class="field-label">Check against</span><div class="seg-group" role="group" aria-label="OEM Ruleset">
-        <button type="button" data-oem="FORD" class="oem-btn seg-btn active">Ford AIAG B-10</button>
-        <button type="button" data-oem="GM" class="oem-btn seg-btn">GM 1724</button>
-        <button type="button" data-oem="STELLANTIS" class="oem-btn seg-btn">Stellantis</button>
-      </div></div>
-  <section id="uploadState" class="intake">
+  <div class="profiles"><span class="field-label">Review scope</span>
+    <strong>Ford sample · 004010</strong><span class="note">One original 856 per file · No OEM certification</span>
+    <a class="web-only-ui" href="review.html#example">Compare a cancellation</a>
+  </div>
+  <section id="inputSection" class="intake">
     <div>
       <span class="eyebrow">ANSI X12 856 / Studio</span>
       <h1 tabindex="-1">Check an 856</h1>
-      <p class="lead">Check an automotive ASN and prepare a driver record. You can compare the original with the proposed copy before downloading.</p>
-      <p class="web-only-ui warning">Each online file check, including a sample, uses a trial file allowance. Certificates are counted separately.</p>
-      <details><summary>How files are handled</summary>
-        <p>Checks run in the browser or on the licensed workstation. The Studio trial requests an allowance online. <a href="security.html" target="_blank" rel="noopener">See data handling ↗</a></p>
+      <p class="lead">Review label serials, shipment counts and dates in your browser. Compare any findings with the source records.</p>
+
+      <p class="web-only-ui warning">Each online check, including a sample, uses one file allowance. Opening an internal record uses one certificate allowance.</p>
+      <details><summary>Coverage and file handling</summary>
+        <p>This sample assumes a palletized S/O/T/P/I shipment with BP part numbers, integer quantities and a bill of lading. Other partner guides, GM, Stellantis, retail profiles and batches are outside coverage. Files stay on this device. The online trial contacts the allowance service. A licensed workstation also checks the file through its local server. <a href="security.html" target="_blank" rel="noopener">See data handling ↗</a></p>
       </details>
     </div>
     <div class="intake-form">
-      <div id="mainDropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose an EDI file">
-        <input id="mainFileInput" type="file" accept=".edi,.x12,.txt" class="hidden">
+      <p id="inputProblem" class="warning" role="alert" hidden></p>
+      <div id="xrayDropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose an EDI file">
+        <input id="xrayFileInput" type="file" accept=".edi,.x12,.txt" class="hidden">
         <svg viewBox="0 0 36 40" width="36" height="40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 2H22L31 11V38H5Z M22 2V11H31 M11 18H25M11 24H25M11 30H18"/></svg>
         <strong>Choose a file or drop it here</strong><span class="mono">.edi, .x12 or .txt · one file</span>
         <span class="note">Selecting a file starts the check.</span>
       </div>
-      <button class="disclose" id="togglePasteSectionBtn" type="button" aria-expanded="false" aria-controls="pasteContainer"><span id="pasteChevron" aria-hidden="true">▶</span> Paste raw X12</button>
+      <button class="disclose" id="showPaste" type="button" aria-expanded="false" aria-controls="pasteContainer"><span id="pasteChevron" aria-hidden="true">▶</span> Paste raw X12</button>
       <div class="hidden" id="pasteContainer">
-        <label class="field-label" for="rawPasteArea">Raw X12, including ISA and IEA</label>
-        <textarea rows="7" class="textarea" id="rawPasteArea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ISA*00*…"></textarea>
-        <div class="row-between"><button class="link" type="button" id="clearPaste">Clear text</button><button id="submitPasteBtn" class="btn btn-primary" type="button">Run check</button></div>
+        <label class="field-label" for="xrayTextarea">Raw X12, including ISA and IEA</label>
+        <textarea rows="7" class="textarea" id="xrayTextarea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="ISA*00*…"></textarea>
+        <div class="row-between"><button class="link" type="button" id="clearPaste">Clear text</button><button id="runXrayBtn" class="btn btn-primary" type="button">Run check</button></div>
       </div>
-      <div class="samples"><span class="note">Try a sample</span><div class="row"><button type="button" id="loadDemoBtn">Ford · parent and dates</button></div></div>
+      <div class="samples"><span class="note">Try a sample</span><div class="row"><button type="button" id="sampleFordBtn">Ford · pallet count</button><button type="button" id="sampleCountBtn">Segment count</button></div></div>
     </div>
   </section>
-  <section id="auditResultsState" class="hidden results">
+  <section id="resultsSection" class="hidden results">
     <div class="row-between file-header">
-      <div class="row mono"><strong id="activeFileName"></strong><span id="segmentSummary"></span><span id="rulesBadge"></span></div>
-      <div class="row"><button class="btn btn-ghost btn-sm" id="auditAnotherFileBtn" type="button">Inspect another</button><button id="resetDemoBtn" class="btn btn-ghost btn-sm" type="button">Reset sample</button></div>
+      <div class="row mono"><strong id="fileLabel"></strong><span id="segStats"></span><span id="delimStats"></span><span id="profileLabel"></span></div>
+      <div class="row"><button class="btn btn-ghost btn-sm" id="backToInputBtn" type="button">Inspect another</button></div>
     </div>
-    <div class="row-between verdict" id="statusCard">
-      <div><span id="statusPill" class="badge" role="status">Checking</span>
-        <h2 tabindex="-1" id="statusHeadline">Checking file…</h2><p id="statusSubtext"></p>
+    <div class="row-between verdict" id="xrayStatusCard">
+      <div><span id="xrayBadge" class="badge" role="status">Checking</span>
+        <h2 tabindex="-1" id="xrayHeadline">Checking file…</h2><p id="xraySubtext"></p>
       </div>
-      <div id="actionButtonGroup" class="result-actions"></div>
+      <div id="xrayActions" class="result-actions"></div>
     </div>
     <div class="facts">
-      <span>BOL / reference<strong id="metaBol"></strong></span><span>PO<strong id="metaPo"></strong></span>
-      <span>SCAC<strong id="metaScac"></strong></span><span>Trailer<strong id="metaTrailer"></strong></span><span>Shipper ID<strong id="metaDuns"></strong></span>
+      <span>Bill of lading<strong id="metaBol"></strong></span><span>PO<strong id="metaPo"></strong></span>
+      <span>SCAC<strong id="metaScac"></strong></span><span>Trailer<strong id="metaTrailer"></strong></span><span>Weight<strong id="metaWeight"></strong></span>
     </div>
     <div class="bench">
-      <div class="evidence"><div class="panel-title"><h3>Findings &amp; changes</h3><span class="note" id="engineSourceTag"></span></div>
-        <div id="issuesList" class="findings"></div>
+      <div class="evidence"><div class="panel-title"><h3>Findings &amp; changes</h3></div>
+        <div id="violationsView" class="findings"></div><details class="hierarchy" open><summary>Shipment tree <span id="hlCountTag"></span></summary><div id="hlTreeView"></div></details>
       </div>
       <div class="compare">
         <div class="panel-title"><h3>Segment comparison</h3>
           <div class="row"><label><input type="checkbox" id="wrapSource"> Wrap</label>
           <button type="button" class="link" id="findToggle" aria-expanded="false" aria-controls="searchBar">Find</button></div>
         </div>
-        <div hidden id="searchBar"><input class="input" id="seek" aria-label="Find segment text" type="search" placeholder="Find in either column">
+        <div hidden id="searchBar"><input class="input" id="seek" aria-label="Find segment text" type="search" placeholder="Find a segment">
           <span role="status" id="matchCount"></span><button type="button" id="previous" aria-label="Previous match">↑</button><button type="button" id="next" aria-label="Next match">↓</button></div>
         <div class="code-pair">
-          <div><h4>Original <span></span></h4><div tabindex="0" role="region" aria-label="Original segments" class="source" id="rawLinesView"></div></div>
-          <div><h4>Proposed copy <span></span></h4><div tabindex="0" role="region" aria-label="Proposed segments" class="source" id="cleanLinesView"></div></div>
+          <div><h4>Original <span></span></h4><div tabindex="0" role="region" aria-label="Original segments" class="source" id="diffRaw"></div></div>
+          <div><h4><b id="proposalTitle">Preview</b> <span></span></h4><div tabindex="0" role="region" aria-label="Proposed segments" class="source" id="diffClean"></div></div>
         </div>
-        <p class="note">Each column has its own segment numbers. Check proposed changes against the shipping records.</p>
+        <p class="note">Numbers refer to segments, including compact files. Only an isolated SE01 count can produce a proposed edit.</p>
       </div>
     </div>
-
+    <section class="trace">
+      <div><h3>Investigate a recurring mapping error</h3>
+      <p>Copy the rule IDs only. Keep shipment values, files and identifiers out of email.</p></div>
+      <div class="row"><button id="scrubCopyBtn" type="button" class="btn btn-secondary">Copy rule summary</button>
+      <a class="web-only-ui" id="requestFixMail" href="mailto:ganesh@sarkaargroups.com">Ask Ganesh to review this issue</a></div>
+      <div id="scrubNotice" role="status" class="hidden"></div>
+    </section>
   </section>
 </main>
 
@@ -97,512 +106,7 @@
 </footer>
 
 <script src="edge_trial.js"></script>
-
-<script>
-    const SAMPLE_EDI = [
-      "ISA*00*          *00*          *ZZ*SUPPLIER       *01*FORDMOTOR      *261119*1430*U*00401*000000948*0*P*>~",
-      "GS*SH*SUPPLIER*FORDMOTOR*20261119*1430*948*X*004010~",
-      "ST*856*0001~",
-      "BSN*00*BOL-948201-B*20261119*1430~",
-      "DTM*011*20261119~",
-      "DTM*017*20261118~",
-      "HL*1**S*1~",
-      "TD1*BOX90*40****G*18400*LB~",
-      "TD5*B*2*ODFL*M~",
-      "TD3*TL**TRLR-4491~",
-      "REF*BM*BOL-948201-B~",
-      "HL*2*1*O*1~",
-      "PRF*PO-8841209***20261101~",
-      "HL*3*9*P*0~",
-      "LIN**BP*FR3Z-16005-A*VP*STMP-9921~",
-      "SN1**1200*PC~",
-      "CTT*3~",
-      "SE*14*0001~",
-      "GE*1*948~",
-      "IEA*1*000000948~"
-    ].join("\n");
-
-    const OEM_SPECS = {
-      FORD: { label: "Ford AIAG B-10", profile: "FORD-AIAG-B10", pkg: "PLT90", receiver: "FORD" },
-      GM: { label: "GM 1724", profile: "GM-1724", pkg: "PLT71", receiver: "GM" },
-      STELLANTIS: { label: "Stellantis", profile: "STELLANTIS-DESADV", pkg: "CNT90", receiver: "STLA" }
-    };
-
-    const isLocalServer = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
-    let activeOem = "FORD";
-    let rawEdi = null;
-    let activeFileName = "";
-    let isFixed = false;
-    let repairedOverridePayload = null;
-    let appliedChangesCache = [];
-    let changedIdxCache = new Set();
-
-    function extractShipmentMeta(lines) {
-      let bol = "", po = "", trailer = "", scac = "", duns = "";
-      for (const line of lines) {
-        const clean = line.endsWith("~") ? line.slice(0, -1) : line;
-        const p = clean.split("*");
-        const seg = p[0];
-        if (seg === "ISA" && p[6]) duns = duns || p[6].trim();
-        if (seg === "GS" && p[2] && !duns) duns = p[2].trim();
-        if (seg === "N1" && p[1] === "SF" && p[4]) duns = p[4].trim();
-        if (seg === "BSN" && p[2] && !bol) bol = p[2].trim();
-        if (seg === "REF" && p[1] === "BM" && p[2]) bol = p[2].trim();
-        if (seg === "PRF" && p[1]) po = p[1].trim();
-        if (seg === "TD3" && p[3]) trailer = p[3].trim();
-        if (seg === "TD5" && p[3]) scac = p[3].trim();
-      }
-      return {
-        bol: bol || "UNSPECIFIED",
-        po: po || "—",
-        trailer: trailer || "—",
-        scac: scac || "—",
-        duns: duns || "—"
-      };
-    }
-
-    function splitEdiLines(text) {
-      return text.replace(/\r/g, "").split("~").map(s => s.trim()).filter(Boolean).map(s => s + "~");
-    }
-
-    function runClientAuditAndRepair(text, oemKey) {
-      const t0 = performance.now();
-      const spec = OEM_SPECS[oemKey];
-      const rawLines = splitEdiLines(text);
-      const cleanLines = [...rawLines];
-      const errors = [];
-      const changedIdx = new Set();
-      let shipDate = null, arrDate = null, arrIdx = -1, stIdx = -1, seIdx = -1;
-      const seenHl = new Set();
-
-      rawLines.forEach((line, i) => {
-        const parts = line.slice(0, -1).split("*");
-        const seg = parts[0];
-        if (seg === "ST") stIdx = i;
-        if (seg === "SE") seIdx = i;
-        if (seg === "DTM" && parts[1] === "011") shipDate = parts[2];
-        if (seg === "DTM" && parts[1] === "017") { arrDate = parts[2]; arrIdx = i; }
-
-        if (seg === "TD1" && parts[1] && !["PLT90", "PLT71", "CNT90", "CTN25"].includes(parts[1])) {
-          const p = [...parts];
-          p[1] = spec.pkg;
-          cleanLines[i] = p.join("*") + "~";
-          changedIdx.add(i);
-          errors.push({
-            line: i + 1,
-            title: `Invalid Packaging Code (${parts[1]})`,
-            desc: `${spec.label} expects standard container code (${spec.pkg}) instead of "${parts[1]}".`,
-            fix: `Normalized to ${spec.pkg}`
-          });
-        }
-
-        if (seg === "HL") {
-          const id = parts[1], parent = parts[2];
-          if (parent && !seenHl.has(parent)) {
-            const targetParent = seenHl.has("2") ? "2" : "1";
-            const p = [...parts];
-            p[2] = targetParent;
-            cleanLines[i] = p.join("*") + "~";
-            changedIdx.add(i);
-            errors.push({
-              line: i + 1,
-              title: `Broken Pallet Hierarchy (Parent #${parent} Missing)`,
-              desc: `HL*${id} references parent #${parent}, which does not exist earlier in the shipment.`,
-              fix: `Re-linked to #${targetParent}`
-            });
-          }
-          if (id) seenHl.add(id);
-        }
-      });
-
-      if (shipDate && arrDate && arrDate < shipDate && arrIdx !== -1) {
-        const parts = rawLines[arrIdx].slice(0, -1).split("*");
-        const nextDay = String(Number(shipDate) + 1);
-        parts[2] = nextDay;
-        cleanLines[arrIdx] = parts.join("*") + "~";
-        changedIdx.add(arrIdx);
-        errors.unshift({
-          line: arrIdx + 1,
-          title: "Arrival Date Earlier Than Ship Date",
-          desc: `DTM*017 (${arrDate}) occurs before DTM*011 (${shipDate}).`,
-          fix: `Adjusted arrival to ${nextDay}`
-        });
-      }
-
-      if (stIdx !== -1 && seIdx !== -1 && seIdx > stIdx) {
-        const expected = seIdx - stIdx + 1;
-        const parts = rawLines[seIdx].slice(0, -1).split("*");
-        if (Number(parts[1]) !== expected) {
-          const p = [...parts];
-          p[1] = String(expected);
-          cleanLines[seIdx] = p.join("*") + "~";
-          changedIdx.add(seIdx);
-          errors.push({
-            line: seIdx + 1,
-            title: "Wrong Segment Count in Trailer (SE01)",
-            desc: `SE01 declares ${parts[1]} segments while transaction contains ${expected}.`,
-            fix: `Updated SE01 to ${expected}`
-          });
-        }
-      }
-
-      errors.sort((a, b) => a.line - b.line);
-      return {
-        source: "Browser AST Engine",
-        rawLines,
-        cleanLines,
-        errors,
-        changedIdx,
-        changes: errors.map(e => ({ line: e.line, action: e.fix, rule: e.desc, tag: "AST" })),
-        ms: Math.max(0.3, performance.now() - t0).toFixed(1),
-        fineRisk: errors.length === 3 ? 12500 : errors.length * 4250,
-        cleanPayload: cleanLines.join("\n"),
-        meta: extractShipmentMeta(rawLines),
-      };
-    }
-
-    async function runAudit(text, oemKey) {
-      const spec = OEM_SPECS[oemKey];
-      const rawLines = splitEdiLines(text);
-      if (isLocalServer) {
-        try {
-          const resp = await fetch("/api/audit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ edi: text, oem: spec.profile })
-          });
-          if (resp.status === 403) {
-            window.location.replace("/locked.html");
-            return null;
-          }
-          if (resp.ok) {
-            const data = await resp.json();
-            const violations = (data.violations || []).map(v => ({
-              line: v.line_number,
-              title: v.message,
-              desc: `${v.rule} (${v.severity})`,
-              fix: v.fix || "Deterministic AST patch"
-            }));
-            const cleanLines = data.repaired_segments || rawLines;
-            return {
-              source: "Offline Python AST Engine",
-              rawLines,
-              cleanLines,
-              errors: violations,
-              changedIdx: new Set((data.changed_lines || []).map(n => n - 1)),
-              changes: data.changes || [],
-              ms: data.parse_time_ms || 0.4,
-              fineRisk: data.fine_risk || (violations.length * 4250),
-              cleanPayload: data.repaired_edi || cleanLines.join("\n"),
-              hash: data.sha256,
-              meta: extractShipmentMeta(cleanLines),
-            };
-          }
-        } catch (_) {}
-      }
-      return runClientAuditAndRepair(text, oemKey);
-    }
-
-    async function applyDeterministicRepair() {
-      const spec = OEM_SPECS[activeOem];
-      if (isLocalServer) {
-        try {
-          const resp = await fetch("/api/repair", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ edi: rawEdi, oem: spec.profile })
-          });
-          if (resp.status === 403) {
-            window.location.replace("/locked.html");
-            return;
-          }
-          if (resp.ok) {
-            const rep = await resp.json();
-            repairedOverridePayload = rep.repaired_edi || rep.repaired_segments.join("\n");
-            appliedChangesCache = rep.changes || [];
-            changedIdxCache = new Set((rep.changed_lines || []).map(n => n - 1));
-            isFixed = true;
-            persistSession();
-            render();
-            return;
-          }
-        } catch (_) {}
-      }
-      const clientRes = runClientAuditAndRepair(rawEdi, activeOem);
-      repairedOverridePayload = clientRes.cleanPayload;
-      appliedChangesCache = clientRes.changes;
-      changedIdxCache = clientRes.changedIdx;
-      isFixed = true;
-      persistSession();
-      render();
-    }
-
-    function persistSession() {
-      try {
-        sessionStorage.setItem("autobridge_studio_state", JSON.stringify({
-          rawEdi,
-          activeFileName,
-          activeOem,
-          isFixed,
-          repairedOverridePayload,
-          appliedChangesCache,
-          changedIdxArr: Array.from(changedIdxCache),
-        }));
-      } catch (_) {}
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-
-    async function sha256Hex(str) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
-    }
-
-    function showUploadState() {
-      rawEdi = null;
-      isFixed = false;
-      repairedOverridePayload = null;
-      appliedChangesCache = [];
-      changedIdxCache = new Set();
-      try { sessionStorage.removeItem("autobridge_studio_state"); } catch (_) {}
-      document.getElementById("uploadState").classList.remove("hidden");
-      document.getElementById("auditResultsState").classList.add("hidden");
-      document.getElementById("topUploadBtnText").textContent = "Open .EDI";
-    }
-
-    async function showResultsState(content, filename, skipQuota = false) {
-      if (!skipQuota && window.consumeOnlineQuota) {
-        const allowed = await window.consumeOnlineQuota("file");
-        if (!allowed) return;
-      }
-      rawEdi = content;
-      activeFileName = filename;
-      isFixed = false;
-      repairedOverridePayload = null;
-      appliedChangesCache = [];
-      changedIdxCache = new Set();
-      persistSession();
-      document.getElementById("activeFileName").textContent = filename;
-      document.getElementById("uploadState").classList.add("hidden");
-      document.getElementById("auditResultsState").classList.remove("hidden");
-      document.getElementById("topUploadBtnText").textContent = "New File";
-      render();
-    }
-
-    async function render() {
-      if (!rawEdi) return;
-      const evalTarget = isFixed && repairedOverridePayload ? repairedOverridePayload : rawEdi;
-      const res = await runAudit(evalTarget, activeOem);
-      if (!res) return;
-
-      const origLines = splitEdiLines(rawEdi);
-      const displayCleanLines = isFixed && repairedOverridePayload ? splitEdiLines(repairedOverridePayload) : res.cleanLines;
-      const displayCleanPayload = isFixed && repairedOverridePayload ? repairedOverridePayload : res.cleanPayload;
-      const highlightIdx = isFixed && changedIdxCache.size > 0 ? changedIdxCache : res.changedIdx;
-      const cleared = res.errors.length === 0;
-      const hash = res.hash || await sha256Hex(displayCleanPayload);
-
-      document.getElementById("segmentSummary").textContent = `${origLines.length} segments (${res.ms}ms)`;
-      document.getElementById("rulesBadge").textContent = `Ruleset: ${OEM_SPECS[activeOem].label}`;
-      document.getElementById("engineSourceTag").textContent = res.source;
-
-      document.getElementById("metaBol").textContent = res.meta.bol;
-      document.getElementById("metaPo").textContent = res.meta.po;
-      document.getElementById("metaScac").textContent = res.meta.scac;
-      document.getElementById("metaTrailer").textContent = res.meta.trailer;
-      document.getElementById("metaDuns").textContent = res.meta.duns;
-
-      const statusCard = document.getElementById("statusCard");
-      const statusPill = document.getElementById("statusPill");
-      const statusHeadline = document.getElementById("statusHeadline");
-      const statusSubtext = document.getElementById("statusSubtext");
-      const actionGroup = document.getElementById("actionButtonGroup");
-
-      if (cleared) {
-        statusCard.style.borderColor = "var(--sage-border)";
-        statusPill.className = "badge badge-sage";
-        statusPill.innerHTML = `<span class="dot"></span><span>DOCK CLEARED &bull; READY TO SHIP</span>`;
-        statusHeadline.textContent = "Dock Cleared \u2022 $0 Chargeback Risk";
-        statusSubtext.textContent = `All ${displayCleanLines.length} segments verified against ${OEM_SPECS[activeOem].label}.`;
-        actionGroup.innerHTML = `
-          <div class="row" style="justify-content: flex-end;">
-            <button id="downloadCleanBtn" type="button" class="btn btn-secondary">Download Clean .edi</button>
-            <button id="openCertBtn" type="button" class="btn btn-primary">Driver BOL Certificate &rarr;</button>
-          </div>
-          <span class="mono text-sage" style="font-size: 11px;">SHA-256 sealed</span>
-        `;
-
-        document.getElementById("downloadCleanBtn").addEventListener("click", () => {
-          const blob = new Blob([displayCleanPayload], { type: "application/edi-x12" });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = `CLEAN_${activeFileName || "856_payload.edi"}`;
-          a.click();
-          URL.revokeObjectURL(url);
-        });
-
-        document.getElementById("openCertBtn").addEventListener("click", () => {
-          try {
-            sessionStorage.setItem("autobridge_manifest", JSON.stringify({
-              bol: res.meta.bol,
-              po: res.meta.po,
-              trailer: res.meta.trailer,
-              scac: res.meta.scac,
-              duns: res.meta.duns,
-              oem: OEM_SPECS[activeOem].label,
-              receiver: OEM_SPECS[activeOem].receiver,
-              segmentCount: displayCleanLines.length,
-              sha256: hash,
-              timestamp: new Date().toISOString()
-            }));
-          } catch (_) {}
-          window.location.href = "certificate.html";
-        });
-      } else {
-        const fine = res.fineRisk || (res.errors.length * 4250);
-        statusCard.style.borderColor = "var(--crimson-border)";
-        statusPill.className = "badge badge-crimson";
-        statusPill.innerHTML = `<span class="dot"></span><span>DOCK REJECTION RISK</span>`;
-        statusHeadline.textContent = `${res.errors.length} Violation${res.errors.length === 1 ? "" : "s"} \u2022 $${fine.toLocaleString()} Exposure`;
-        statusSubtext.textContent = "Run deterministic AST auto-repair before transmitting to the OEM gateway.";
-        actionGroup.innerHTML = `
-          <button id="fixAllBtn" type="button" class="btn btn-primary">
-            Auto-Fix All ${res.errors.length} Violation${res.errors.length === 1 ? "" : "s"} &rarr;
-          </button>
-          <span class="mono subtle" style="font-size: 11px;">Real AST patch &bull; zero data retained</span>
-        `;
-        document.getElementById("fixAllBtn").addEventListener("click", applyDeterministicRepair);
-      }
-
-      const issuesList = document.getElementById("issuesList");
-      if (cleared) {
-        if (isFixed && appliedChangesCache.length > 0) {
-          issuesList.innerHTML = appliedChangesCache.map(f => `
-            <div class="divider-b row-between" style="padding: 14px 16px;">
-              <div class="stack-xs">
-                <div class="row">
-                  <span class="badge badge-sage">Line ${f.line} [${escapeHtml(f.tag || "AST")}]</span>
-                  <strong class="text-white" style="font-size: 13px;">${escapeHtml(f.action)}</strong>
-                </div>
-                <div class="muted" style="font-size: 12px;">${escapeHtml(f.rule)}</div>
-              </div>
-              <span class="badge badge-sage">RESOLVED</span>
-            </div>
-          `).join("");
-        } else {
-          issuesList.innerHTML = `
-            <div class="row-between" style="padding: 16px;">
-              <div>
-                <div class="text-white" style="font-weight: 600;">All syntax, packaging, and HL loop pointers verified</div>
-                <div class="muted" style="font-size: 12px;">Zero OEM chargeback violations detected.</div>
-              </div>
-              <span class="badge badge-sage">PASS</span>
-            </div>`;
-        }
-      } else {
-        issuesList.innerHTML = res.errors.map(err => `
-          <div class="divider-b row-between" style="padding: 14px 16px;">
-            <div class="stack-xs">
-              <div class="row">
-                <span class="badge badge-crimson">Line ${err.line}</span>
-                <strong class="text-white" style="font-size: 13px;">${escapeHtml(err.title)}</strong>
-              </div>
-              <div class="muted" style="font-size: 12px;">${escapeHtml(err.desc)}</div>
-            </div>
-            <span class="badge badge-sage">${escapeHtml(err.fix)}</span>
-          </div>
-        `).join("");
-      }
-
-      document.getElementById("rawLinesView").innerHTML = origLines.map((l, idx) => `
-        <div class="code-line ${highlightIdx.has(idx) ? "code-line-err" : "muted"}">
-          <span class="line-no">${idx + 1}</span><span>${escapeHtml(l)}</span>
-        </div>`).join("");
-
-      document.getElementById("cleanLinesView").innerHTML = displayCleanLines.map((l, idx) => `
-        <div class="code-line ${highlightIdx.has(idx) ? "code-line-ok" : ""}">
-          <span class="line-no">${idx + 1}</span><span>${escapeHtml(l)}</span>
-        </div>`).join("");
-    }
-
-    document.querySelectorAll(".oem-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".oem-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeOem = btn.dataset.oem;
-        if (rawEdi) {
-          isFixed = false;
-          repairedOverridePayload = null;
-          persistSession();
-          render();
-        }
-      });
-    });
-
-    const dropzone = document.getElementById("mainDropzone");
-    const fileInput = document.getElementById("mainFileInput");
-    dropzone.addEventListener("click", () => fileInput.click());
-    dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.classList.add("drag"); });
-    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag"));
-    dropzone.addEventListener("drop", e => {
-      e.preventDefault();
-      dropzone.classList.remove("drag");
-      if (e.dataTransfer.files[0]) readAndAuditFile(e.dataTransfer.files[0]);
-    });
-    fileInput.addEventListener("change", e => {
-      if (e.target.files[0]) readAndAuditFile(e.target.files[0]);
-      fileInput.value = "";
-    });
-    function readAndAuditFile(file) {
-      const reader = new FileReader();
-      reader.onload = ev => showResultsState(ev.target.result, file.name);
-      reader.readAsText(file);
-    }
-
-    document.getElementById("togglePasteSectionBtn").addEventListener("click", () => {
-      const c = document.getElementById("pasteContainer");
-      const hidden = c.classList.toggle("hidden");
-      document.getElementById("pasteChevron").innerHTML = hidden ? "&#9654;" : "&#9660;";
-    });
-    document.getElementById("submitPasteBtn").addEventListener("click", () => {
-      const v = document.getElementById("rawPasteArea").value.trim();
-      if (v) showResultsState(v, "PASTED_ASN_856.edi");
-    });
-    document.getElementById("loadDemoBtn").addEventListener("click", () => {
-      showResultsState(SAMPLE_EDI, "FORD_MAP_856_09482.edi");
-    });
-    document.getElementById("auditAnotherFileBtn").addEventListener("click", showUploadState);
-    document.getElementById("topUploadTriggerBtn").addEventListener("click", showUploadState);
-    document.getElementById("resetDemoBtn").addEventListener("click", () => {
-      showResultsState(SAMPLE_EDI, "FORD_MAP_856_09482.edi");
-    });
-
-    // Restore active audited shipment cleanly when returning from certificate.html (no double quota charge)
-    (function restoreSession() {
-      try {
-        const raw = sessionStorage.getItem("autobridge_studio_state");
-        if (!raw) return;
-        const st = JSON.parse(raw);
-        if (st && st.rawEdi) {
-          rawEdi = st.rawEdi;
-          activeFileName = st.activeFileName || "ASN_856.edi";
-          activeOem = st.activeOem || "FORD";
-          isFixed = Boolean(st.isFixed);
-          repairedOverridePayload = st.repairedOverridePayload || null;
-          appliedChangesCache = st.appliedChangesCache || [];
-          changedIdxCache = new Set(st.changedIdxArr || []);
-          document.querySelectorAll(".oem-btn").forEach(b => b.classList.toggle("active", b.dataset.oem === activeOem));
-          document.getElementById("activeFileName").textContent = activeFileName;
-          document.getElementById("uploadState").classList.add("hidden");
-          document.getElementById("auditResultsState").classList.remove("hidden");
-          document.getElementById("topUploadBtnText").textContent = "New File";
-          render();
-        }
-      } catch (_) {}
-    })();
-  </script>
+<script src="xray_engine.js"></script>
+<script src="check.js"></script>
 </body>
 </html>

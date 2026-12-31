@@ -8,7 +8,7 @@ version = "1.0.0"
 authors = [
   { name="Ganesh", email="ganesh@autobridge.systems" },
 ]
-description = "Zero-dependency ANSI X12 856 EDI pre-flight firewall & deterministic auto-repair engine for automotive Tier-1/Tier-2 supply chains."
+description = "Read-only sample checks for individual X12 004010 856 ship notices and review of isolated SE01 count errors."
 readme = "README.md"
 requires-python = ">=3.9"
 classifiers = [

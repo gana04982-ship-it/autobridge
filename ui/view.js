@@ -99,15 +99,6 @@
     });
     text.addEventListener('input',()=>text.setCustomValidity(''));
     const columns = all('.source');
-    let viewingPreview = false;
-    // A preview may still contain unresolved issues. Its tree refers to the
-    // proposed column, while the list of applied changes cites the original.
-    result.addEventListener('click',e=>{
-      if (e.target.closest('#applyFixBtn')) viewingPreview = true;
-    },true);
-    $('.profiles').addEventListener('click',e=>{
-      if (e.target.closest('.oem-btn')) viewingPreview = false;
-    },true);
     const find = $('#findToggle'), form = $('#searchBar'), field = $('#seek');
     let matches = [], cursor = -1;
     let activeLine = null;
@@ -178,23 +169,23 @@
         col.scrollTop=col.scrollLeft=0;
       });
       const header=$('.verdict h2');
-      const passed=!!$('#downloadCleanBtn');
+
       // Use the tag in the actual finding to disambiguate an inserted segment.
       const rows=all('.findings>div,#hlTreeView>.card-inset');
       rows.forEach(el=>{
         const label=$('.badge',el);
-        const ref=(el.closest('#hlTreeView') ? $('.row-between > .subtle',el) : label)?.textContent.match(/line\s+(\d+)(?: \[(\w+)\])?/i);
+        const ref=(el.closest('#hlTreeView') ? $('.row-between > .subtle',el) : label)?.textContent.match(/(?:line|segment)\s+(\d+)(?: \[(\w+)\])?/i);
         if (!ref) return;
         const number=Number(ref[1])-1;
         const tag=el.closest('#hlTreeView') ? 'HL' : ref[2];
-        const corrected=viewingPreview && (!passed || el.closest('#hlTreeView'));
+
         const target=(col)=>{
           const row=col.children[number];
           if (!row || !tag || tag==='AST') return row;
           const shown=row.lastElementChild.textContent;
           return shown.startsWith(tag) && !/[A-Z0-9]/i.test(shown.charAt(tag.length)) ? row : null;
         };
-        const line=corrected ? target(columns[1]) || target(columns[0]) : target(columns[0]) || target(columns[1]);
+        const line=target(columns[0]) || target(columns[1]);
         if (!line) return;
         el.setAttribute('role','button');
         el.tabIndex=0;
@@ -206,36 +197,18 @@
         });
         if (!activeLine) selectRow(el,line,false);
       });
-      const status=$('.verdict .badge');
-      status.textContent=passed ? 'File checks passed' : 'Review needed';
-      if (passed) {
-        header.textContent='No issues found by this check';
-        $('.verdict p').textContent='Verify the physical load separately. The receiving plant decides acceptance.';
-        $('#downloadCleanBtn').textContent='Download checked copy';
-        if ($('#openCertBtn')) $('#openCertBtn').textContent=window.AUTOBRIDGE_IS_OFFLINE ? 'Driver record' : 'Open record · uses 1 certificate';
-        const detail=$('#issuesList .muted');
-        if(detail?.textContent.includes('Zero OEM chargeback')) detail.textContent='Verify the shipping records before dispatch.';
-      } else {
-        header.textContent=header.textContent.split('•')[0].trim();
-        if ($('#applyFixBtn')) $('#applyFixBtn').textContent=$('#applyFixBtn').textContent.replace('Deterministic Repair','changes');
-        if ($('#fixAllBtn')) $('#fixAllBtn').textContent='Apply proposed repairs';
-        $('.verdict p').textContent='Compare both columns and verify any changes to the shipment details.';
-      }
-      const detail=$('.result-actions > .mono');
-      if(detail && (detail.textContent.includes('zero data') || detail.textContent.includes('locally'))) detail.textContent='Check the packing list before dispatch.';
       if (!document.activeElement?.matches('.oem-btn')) header.focus({preventScroll:true});
     }
-    observe(columns[1],{childList:true},()=>{if(columns[1].childElementCount)updateEvidence();});
+    observe(columns[0],{childList:true},()=>{if(columns[0].childElementCount)updateEvidence();});
     onClass(result,()=>{
       if(isHidden(result)){
-        viewingPreview=false;
         resetFind();
         expanded(find,false);
         form.hidden=true;
         if (document.activeElement?.closest('.results,.tool-bar')) $('.intake h1').focus();
       }
     });
-    if(location.hash==='#ford-count' && $('#sampleFordBtn') && isHidden(result)){
+    if($('.page-xray') && location.hash==='#ford-count' && $('#sampleFordBtn') && isHidden(result)){
       $('#sampleFordBtn').click();
     }
   }

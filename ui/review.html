@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="vxr7m9md6Uky5eaieKxbHYh9_GlDv6Vu8dXcAeUOZs8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investigate an 856 rejection · AutoBridge Labs</title>
+  <meta name="description" content="Review one recurring ASN exception with Ganesh Sarkaar. One partner, up to ten masked historical examples, a documented test and one retest.">
+  <link rel="canonical" href="https://autobridge.sarkaargroups.com/ui/review.html">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="view.js"></script>
+</head>
+<body class="page-review">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topbar no-print">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="AutoBridge Labs home">AutoBridge<span>Labs</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" hidden>Menu</button>
+    <nav class="nav-links" id="siteNav" aria-label="Main"><a href="review.html" aria-current="page">856 review</a><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="security.html">About &amp; security</a><a href="activate.html">Retrieve key</a></nav>
+  </div>
+</header>
+
+<main id="main" class="wrap public-page">
+  <section class="review-intro">
+    <div>
+      <p class="eyebrow">AutoBridge Labs / 856 exception review</p>
+      <h1>Why did this 856<br>fail again?</h1>
+      <p class="lead">Bring a rejected advance ship notice and the response you received. I’ll trace the mismatch with your EDI team and write a test you can run after the next mapping change.</p>
+      <div class="row cta"><a class="btn btn-primary btn-lg" href="mailto:ganesh@sarkaargroups.com?subject=856%20incident%20review&amp;body=Hi%20Ganesh%2C%0A%0AI%27d%20like%20to%20discuss%20an%20856%20incident.%0APartner%20or%20system%20%28optional%29%3A%0AWhat%20happened%3A%0AUpcoming%20deadline%3A%0ATimes%20I%20can%20meet%20and%20time%20zone%3A%0A%0AI%27ll%20keep%20shipment%20files%20and%20identifiers%20out%20of%20this%20email.">Discuss a case with Ganesh →</a><a href="#example">See the example</a></div>
+      <p class="note">Start with a short description. Keep files and identifiers out of email.</p>
+      <a href="mailto:ganesh@sarkaargroups.com?subject=856%20incident%20review&amp;body=Hi%20Ganesh%2C%0A%0AI%27d%20like%20to%20discuss%20an%20856%20incident.%0APartner%20or%20system%20%28optional%29%3A%0AWhat%20happened%3A%0AUpcoming%20deadline%3A%0ATimes%20I%20can%20meet%20and%20time%20zone%3A%0A%0AI%27ll%20keep%20shipment%20files%20and%20identifiers%20out%20of%20this%20email.">ganesh@sarkaargroups.com</a>
+    </div>
+    <aside class="scope-note">
+      <p class="mono">FIXED FEE &nbsp; / &nbsp; USD</p>
+      <h2>$750 <small>per review</small></h2>
+      <dl>
+        <div><dt>Scope</dt><dd>One partner, one recurring issue</dd></div>
+        <div><dt>Input</dt><dd>Up to 10 masked historical cases</dd></div>
+        <div><dt>Timing</dt><dd>5 business days after inputs</dd></div>
+        <div><dt>Output</dt><dd>Findings, test cases and one retest</dd></div>
+      </dl>
+      <p>Agree on the scope and data handling first. No installation or production access required.</p>
+    </aside>
+  </section>
+  <section id="example" class="incident stack-md">
+    <p class="eyebrow" id="exampleKind">Fictional example / FCA US CHASE / Error 224</p>
+    <h2 id="recordHeading">Which quantity belongs on the cancellation?</h2>
+    <p id="exampleCopy">In this example the accepted original listed 100 units. The warehouse later changed its packing count to 80. A cancellation built from that later count can fail to match the original.</p>
+    <div class="table-case">
+      <table><thead><tr><th>Field</th><th>Original · 00</th><th>Cancel · 01</th><th>Review</th></tr></thead>
+        <tbody id="recordRows">
+          <tr><td>Part</td><td>DEMO-47</td><td>DEMO-47</td><td>Match</td></tr>
+          <tr class="different"><td>Quantity</td><td>100 EA</td><td>80 EA</td><td>Different</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="review-result" id="caseResult" role="status">Check whether the cancellation drew its quantity from a revised pick list.</p>
+    <div class="row no-print">
+      <button class="btn btn-secondary" id="showCompare" type="button" aria-expanded="false" aria-controls="comparePanel">Compare two masked 856s</button>
+      <button class="link" type="button" id="printReview">Print review</button>
+      <button class="link" type="button" id="restoreDemo">Reset to example</button>
+    </div>
+    <form class="card card-pad stack-md no-print" id="comparePanel" hidden>
+      <h3>Compare two shipment records locally</h3>
+      <p>Paste two authorized, masked X12 interchange copies with one line item each. This checks selected literal fields only. It cannot establish cancellation eligibility or validate a complete partner map. No input is uploaded or saved by this page.</p>
+      <div class="grid-2">
+        <label>Original · BSN01 = 00<textarea required spellcheck="false" autocomplete="off" id="original" rows="6" class="textarea"></textarea></label>
+        <label>Cancellation · BSN01 = 01<textarea required spellcheck="false" autocomplete="off" id="cancel" rows="6" class="textarea"></textarea></label>
+      </div>
+      <div class="row"><button class="btn btn-primary" type="submit">Compare fields</button><button type="button" class="link" id="clearRecords">Clear both</button></div>
+      <p class="note">Missing or repeated fields remain unverified. Check any identifiers before sharing a printout.</p>
+    </form>
+    <p><strong>Test the mapping.</strong> In a test environment, change the current pick quantity after the original is accepted. Confirm that a cancellation still uses the original shipment values. Have the EDI owner check receiving status before taking action.</p>
+    <p class="note">FCA US lists six matching fields in the <a href="https://ps.nafta.extra.fcagroup.com/sites/itb-ebus/Shared%20Documents/EDI856TestProcedures.pdf#page=6">856 test procedure</a>. Its <a href="https://ps.nafta.extra.fcagroup.com/sites/itb-ebus/Shared%20Documents/COMMONEDI856ERRORSANDRESOULTION.PDF#page=3">error 224 guide</a> lists additional fields. Both include quantity. Check your current partner guide.</p>
+  </section>
+  <section class="support no-print"><div><h2>What we’ll do together</h2><p>We can work over screen share. Your team can keep the original files on its own systems.</p></div>
+    <div class="stack-md"><p><b>1. Set the scope.</b> Confirm the partner, guide version and evidence available. Agree on the expected result and handling time.</p>
+    <p><b>2. Trace the conflict.</b> Review the response and comparison records. Document the field, likely cause, missing evidence and next step.</p>
+    <p><b>3. Repeat the check.</b> Hand over expected outcomes and test one change with the EDI owner.</p>
+    <p class="note">The review excludes live changes, transmissions and guarantees of acceptance or savings. Payment terms are agreed before work starts.</p>
+    <a class="btn btn-primary" href="mailto:ganesh@sarkaargroups.com?subject=856%20incident%20review&amp;body=Hi%20Ganesh%2C%0A%0AI%27d%20like%20to%20discuss%20an%20856%20incident.%0APartner%20or%20system%20%28optional%29%3A%0AWhat%20happened%3A%0AUpcoming%20deadline%3A%0ATimes%20I%20can%20meet%20and%20time%20zone%3A%0A%0AI%27ll%20keep%20shipment%20files%20and%20identifiers%20out%20of%20this%20email.">Request a review</a></div>
+  </section>
+</main>
+<script src="xray_engine.js"></script>
+<script src="compare.js"></script>
+
+<footer class="footer no-print">
+  <div class="wrap">
+    <div class="footer-links"><a href="xray.html">X-Ray</a><a href="inspector.html?mode=online">Studio trial</a><a href="download.html">Windows</a><a href="pricing.html">Pricing</a><a href="activate.html">Retrieve key</a></div>
+    <div class="footer-links"><a href="errors/index.html">Error guides</a><a href="guides/green-997-red-824-automotive-856.html">997 &amp; 824</a><a href="guides/ford-aiag-b10-label-serials-1j-5j-6j.html">Label serials</a><a href="guides/autobridge-public-benchmark.html">Benchmark</a><a href="comparisons.html">Comparison</a></div>
+    <div class="footer-links"><a href="security.html">About &amp; security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+    <small>© 2026 AutoBridge Labs · Sarkaar Groups</small>
+  </div>
+</footer>
+</body>
+</html>

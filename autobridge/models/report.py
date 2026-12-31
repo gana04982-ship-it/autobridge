@@ -46,9 +46,13 @@ class AuditReport:
     violations: List[RuleViolation]
     shipment_summary: ShipmentSummary
 
+    status: str = "needs_review"
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             "is_compliant": self.is_compliant,
+            "status": self.status,
+            "scope": "Selected sample checks only. Confirm the guide and physical shipment separately.",
             "oem_profile": self.oem_profile,
             "total_violations": self.total_violations,
             "critical_errors": self.critical_errors,
