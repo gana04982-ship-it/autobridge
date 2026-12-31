@@ -46,38 +46,31 @@ class TestWatcherDaemon(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.test_dir, ignore_errors=True)
 
-    def test_process_valid_edi(self):
-        sample_path = os.path.join(self.in_dir, "shipment_01.856")
-        with open(sample_path, "w", encoding="utf-8") as f:
-            f.write(SAMPLE_DEFECTIVE)
+    def test_review_keeps_original_and_never_dispatches(self):
+        from pathlib import Path
+        import json
+        source = Path(self.in_dir, "shipment_01.856")
+        source.write_bytes(SAMPLE_DEFECTIVE.encode())
+        self.assertEqual(self.daemon.run_once(), 1)
+        self.assertEqual(self.daemon.run_once(), 0)
+        self.assertEqual(source.read_bytes(), SAMPLE_DEFECTIVE.encode())
+        self.assertFalse(Path(self.out_dir, source.name).exists())
+        records = list(Path(self.archive_dir, "reviews").glob("*.json"))
+        self.assertEqual(len(records), 1)
+        review = json.loads(records[0].read_text())
+        self.assertFalse(review["dispatched"])
+        self.assertNotEqual(review["status"], "checks_passed")
 
-        processed = self.daemon.run_once()
-        self.assertEqual(processed, 1)
+    def test_garbage_and_clean_files_stay_in_place(self):
+        from pathlib import Path
+        clean = Path(__file__).parents[1] / "samples" / "ford_clean_shipment.edi"
+        for data in [b"not a file", b"", b"\xff", clean.read_bytes()]:
+            file = Path(self.in_dir, "input.856")
+            file.write_bytes(data)
+            self.assertEqual(self.daemon.run_once(), 1)
+            self.assertEqual(data, file.read_bytes())
+            self.assertFalse(Path(self.out_dir, file.name).exists())
 
-        # In directory must be empty
-        self.assertFalse(os.path.exists(sample_path))
-        
-        # Out directory must have repaired file
-        out_file = os.path.join(self.out_dir, "shipment_01.856")
-        self.assertTrue(os.path.exists(out_file))
-
-        # Archive must have original copy
-        orig_archive_files = os.listdir(os.path.join(self.archive_dir, "original"))
-        self.assertEqual(len(orig_archive_files), 1)
-
-    def test_quarantine_garbage(self):
-        garbage_path = os.path.join(self.in_dir, "corrupt.txt")
-        with open(garbage_path, "w", encoding="utf-8") as f:
-            f.write("THIS IS NOT AN EDI FILE")
-
-        processed = self.daemon.run_once()
-        self.assertEqual(processed, 0)
-        self.assertFalse(os.path.exists(garbage_path))
-        
-        # Check quarantine
-        q_files = [f for f in os.listdir(self.quarantine_dir) if not f.endswith(".json")]
-        self.assertEqual(len(q_files), 1)
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_bad_destination_rejected(self):
+        with self.assertRaises(ValueError):
+            FolderWatcherDaemon(self.in_dir, self.out_dir, archive_dir=self.out_dir)

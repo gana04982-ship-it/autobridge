@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dock Clearance Certificate — AutoBridge Labs</title>
+  <title>Shipment review record — AutoBridge Labs</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script defer src="view.js"></script>
@@ -42,7 +42,7 @@
           </div>
         </div>
         <div>
-          <span class="badge badge-sage print-dark">Driver BOL Certificate</span>
+          <span class="badge badge-sage print-dark">Internal file review</span>
           <div id="certRefId" class="mono muted print-muted"></div>
         </div>
       </div>
@@ -69,7 +69,7 @@
             <span id="valDuns" class="text-white print-dark">&mdash;</span>
           </div>
           <div class="row-between">
-            <span class="muted print-muted">OEM Ruleset</span>
+            <span class="muted print-muted">Sample rules</span>
             <span id="valOem" class="text-white print-dark">&mdash;</span>
           </div>
           <div class="row-between">
@@ -77,7 +77,7 @@
             <span id="valScac" class="text-white print-dark">&mdash;</span>
           </div>
           <div class="row-between">
-            <span class="muted print-muted">Verified Segments</span>
+            <span class="muted print-muted">Segments reviewed</span>
             <span id="valSegments" class="text-white print-dark tabular">&mdash;</span>
           </div>
           <div class="row-between">
@@ -94,7 +94,7 @@
     <p class="stub">This records a file check. The receiving plant decides whether to accept the shipment.</p></article>
 
     <div id="printTip" class="hidden no-print mono muted">
-      Press Ctrl+P to print or save as PDF to attach with the driver&apos;s Bill of Lading.
+      Press Ctrl+P to print or save as PDF for your internal review.
     </div>
 
   </main>
@@ -115,7 +115,7 @@
       po: "PO-8841209",
       scac: "ODFL",
       duns: "SUPPLIER",
-      oem: "Ford AIAG B-10",
+      oem: "Ford sample · 004010",
       segmentCount: 20,
       sha256: "7D4A98F1C4E209B5AA81F3B791CC028E4F81A9D36B204A7C39F1082E5D4B91C2",
       timestamp: new Date().toISOString()
@@ -124,7 +124,7 @@
     let activeManifest = null;
     try {
       const saved = sessionStorage.getItem("autobridge_manifest");
-      if (saved) activeManifest = JSON.parse(saved);
+      if (saved && JSON.parse(saved).reviewVersion === 1) activeManifest = JSON.parse(saved);
     } catch (_) {}
 
     function renderCertificate(manifest) {
@@ -140,7 +140,7 @@
       document.getElementById("valTrailer").textContent = manifest.trailer || "—";
       document.getElementById("valPo").textContent = manifest.po || "—";
       document.getElementById("valDuns").textContent = manifest.duns || "—";
-      document.getElementById("valOem").textContent = manifest.oem || "Ford AIAG B-10";
+      document.getElementById("valOem").textContent = manifest.oem || "Ford sample · 004010";
       document.getElementById("valScac").textContent = manifest.scac || "—";
       document.getElementById("valSegments").textContent = `${manifest.segmentCount || 0} Segments`;
       document.getElementById("certShaHash").textContent = manifest.sha256 || "—";
@@ -182,8 +182,11 @@
 
     document.getElementById("downloadManifestBtn").addEventListener("click", async () => {
       if (!(await ensureCertQuota())) return;
-      const m = activeManifest || SAMPLE_CLEARED_MANIFEST;
+      if (!activeManifest || !certQuotaCharged) return;
+      const m = activeManifest;
       const payload = {
+        scope: "Internal file review only",
+        sample: m === SAMPLE_CLEARED_MANIFEST,
         certificate_id: document.getElementById("certRefId").textContent,
         status: "PRE-FLIGHT VERIFIED — APPROVED FOR RECEIVING",
         issued_utc: document.getElementById("certTimestamp").textContent,

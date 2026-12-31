@@ -1,165 +1,84 @@
-"""
-AutoBridge - Folder-Watcher Sidecar Daemon
-Runs as a lightweight background service on plant shipping PCs or on-prem servers.
-Continuously intercepts raw EDI 856 files, executes sub-millisecond AST repair,
-archives raw originals, stamps SHA-256 clearance seals, and feeds AS2 gateways.
-"""
-
-import os
-import sys
-import time
-import glob
+"""Read-only monitoring. The input and outbound folders never receive writes."""
+import hashlib
+import json
 import logging
-from typing import Optional, Callable
+from pathlib import Path
+import time
 
-from autobridge.repair import AutoRepairEngine
-from autobridge.core.safety import (
-    atomic_write_file, 
-    DualWriteArchiver, 
-    FailOpenWatchdog, 
-    QuarantineManager
-)
-from autobridge.core.licensing import OfflineLicenseGuard
-
+from autobridge.core.safety import atomic_write_file
+from autobridge.engine import AutoBridgeEngine, PROFILE
 
 logger = logging.getLogger("AutoBridgeWatcher")
 
 
 class FolderWatcherDaemon:
-    """
-    Zero-dependency polling sidecar daemon with industrial fail-open protection.
-    """
-    def __init__(self, in_dir: str, out_dir: str, 
-                 archive_dir: Optional[str] = None, 
-                 quarantine_dir: Optional[str] = None,
-                 oem_profile: str = "FORD-AIAG-B10",
-                 poll_interval_sec: float = 0.5):
-        self.in_dir = os.path.abspath(in_dir)
-        self.out_dir = os.path.abspath(out_dir)
-        self.archive_dir = os.path.abspath(archive_dir or os.path.join(self.in_dir, "../archive"))
-        self.quarantine_dir = os.path.abspath(quarantine_dir or os.path.join(self.in_dir, "../quarantine"))
-        self.log_dir = os.path.join(self.archive_dir, "logs")
+    """Review copies and write local JSON findings only. Never relay a shipment."""
 
-        os.makedirs(self.in_dir, exist_ok=True)
-        os.makedirs(self.out_dir, exist_ok=True)
-        os.makedirs(self.archive_dir, exist_ok=True)
-        os.makedirs(self.quarantine_dir, exist_ok=True)
-        os.makedirs(self.log_dir, exist_ok=True)
-
+    def __init__(self, in_dir, out_dir, archive_dir=None, quarantine_dir=None,
+                 oem_profile=PROFILE, poll_interval_sec=0.5):
+        self.in_dir = Path(in_dir).resolve()
+        self.out_dir = Path(out_dir).resolve()  # legacy parameter, never a destination
+        self.reviews = (Path(archive_dir or self.in_dir.parent / "archive") / "reviews").resolve()
+        for folder in [self.in_dir, self.out_dir]:
+            if folder == self.reviews or folder in self.reviews.parents:
+                raise ValueError("Keep the review archive outside input and outbound folders.")
+        self.in_dir.mkdir(parents=True, exist_ok=True)
+        self.reviews.mkdir(parents=True, exist_ok=True)
+        self.engine = AutoBridgeEngine(oem_profile)
         self.poll_interval = poll_interval_sec
-        self.oem_profile = oem_profile
-        self.repairer = AutoRepairEngine(oem_profile=self.oem_profile)
-        
-        self.archiver = DualWriteArchiver(self.archive_dir)
-        self.watchdog = FailOpenWatchdog(self.log_dir)
-        self.quarantine = QuarantineManager(self.quarantine_dir)
-        self.license_guard = OfflineLicenseGuard()
-
         self._running = False
+        self._seen = {}
 
-    def process_file(self, file_path: str) -> bool:
-        """
-        Processes a single EDI manifest with complete fail-open and dual-write guarantees.
-        """
-        filename = os.path.basename(file_path)
-        out_path = os.path.join(self.out_dir, filename)
-
-        # 1. Quick sanity check on file size
+    def process_file(self, file_path):
+        source = Path(file_path)
+        if source.is_symlink() or source.parent.resolve() != self.in_dir:
+            return False
         try:
-            size = os.path.getsize(file_path)
-            if size == 0:
-                self.quarantine.quarantine(file_path, "EMPTY_FILE_ZERO_BYTES")
-                os.remove(file_path)
+            info = source.stat()
+            token = info.st_size, info.st_mtime_ns, info.st_ino
+            if self._seen.get(source) == token:
                 return False
-        except Exception:
-            return False
-
-        # Read raw content
-        try:
-            with open(file_path, "r", encoding="utf-8", errors="replace") as f:
-                raw_content = f.read().strip()
-        except Exception as e:
-            self.quarantine.quarantine(file_path, f"UNREADABLE_FILE: {e}")
+            data = source.read_bytes()
+            if len(data) != info.st_size or source.stat().st_mtime_ns != info.st_mtime_ns:
+                return False
             try:
-                os.remove(file_path)
-            except Exception:
-                pass
-            return False
-
-        # Basic EDI envelope check
-        if "ST*" not in raw_content or "SE*" not in raw_content:
-            self.quarantine.quarantine(file_path, "NOT_AN_EDI_856_MANIFEST", {"preview": raw_content[:100]})
-            try:
-                os.remove(file_path)
-            except Exception:
-                pass
-            return False
-
-        # 2. Execute with FailOpenWatchdog
-        success, status, result = self.watchdog.execute_safe_dispatch(
-            file_path, 
-            out_path, 
-            self.repairer.repair
-        )
-
-        if success and result:
-            # 3. Dual-Write Immutable Archive
-            self.archiver.archive(
-                filename, 
-                raw_content, 
-                result["repaired_edi"], 
-                result.get("changes", [])
-            )
-            logger.info(f"✅ Cleared & Repaired: {filename} -> {out_path} ({result['total_fixes']} fixes)")
-        else:
-            logger.warning(f"⚠️ Fail-Open Dispatched: {filename} -> {out_path} ({status})")
-
-        # 4. Remove processed file from in_dir to prevent reprocessing
-        try:
-            os.remove(file_path)
+                result = self.engine.audit(data.decode("utf-8")).to_dict()
+                codes = [v["rule_id"] for v in result["violations"]]
+                status = result["status"]
+            except (ValueError, UnicodeError):
+                codes, status = ["UNREADABLE_INPUT"], "unable_to_verify"
+            digest = hashlib.sha256(data).hexdigest()
+            record = {"status": status, "rule_ids": codes, "source_sha256": digest,
+                      "profile": self.engine.oem_profile, "dispatched": False}
+            name = f"{source.name}.{digest[:16]}.json"
+            atomic_write_file(str(self.reviews / name), json.dumps(record, indent=2))
+            self._seen[source] = token
+            return True
         except Exception:
-            pass
+            logger.exception("Review failed. Source retained, nothing dispatched.")
+            return False
 
-        return True
+    def run_once(self):
+        sources = {p for p in self.in_dir.iterdir()
+                   if p.is_file() and p.suffix.lower() in {".856", ".edi", ".x12", ".txt"}}
+        self._seen = {p: v for p, v in self._seen.items() if p in sources}
+        return sum(self.process_file(p) for p in sorted(sources))
 
-    def run_once(self) -> int:
-        """
-        Scans in_dir for pending .856 / .edi / .txt files and processes them.
-        Returns count of processed files.
-        """
-        patterns = ["*.856", "*.edi", "*.txt", "*.x12"]
-        candidates = []
-        for p in patterns:
-            candidates.extend(glob.glob(os.path.join(self.in_dir, p)))
-
-        processed = 0
-        for cand in candidates:
-            if cand.endswith(".tmp") or cand.endswith(".bypass.warning"):
-                continue
-            if self.process_file(cand):
-                processed += 1
-        return processed
-
-    def start(self, max_iterations: Optional[int] = None) -> None:
-        """
-        Continuous daemon loop.
-        """
+    def start(self, max_iterations=None):
         self._running = True
-        logger.info(f"🚀 AutoBridge Daemon Active: Watching '{self.in_dir}' -> '{self.out_dir}'")
-        logger.info(f"OEM Profile: {self.oem_profile} | Polling interval: {self.poll_interval}s")
-        
-        iterations = 0
+        logger.info("Read-only review active. No outbound dispatch.")
         try:
+            iteration = 0
             while self._running:
                 self.run_once()
-                iterations += 1
-                if max_iterations and iterations >= max_iterations:
+                iteration += 1
+                if max_iterations and iteration >= max_iterations:
                     break
                 time.sleep(self.poll_interval)
         except KeyboardInterrupt:
-            logger.info("🛑 AutoBridge Daemon Stopped by User.")
+            pass
         finally:
-            self._running = False
+            self.stop()
 
-    def stop(self) -> None:
+    def stop(self):
         self._running = False

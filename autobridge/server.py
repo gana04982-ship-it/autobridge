@@ -22,7 +22,6 @@ RESOURCE_ROOT = getattr(sys, "_MEIPASS", BASE_DIR)
 from autobridge.engine import AutoBridgeEngine
 from autobridge.repair import AutoRepairEngine
 from autobridge.forensic import ForensicAuditor
-from autobridge.core.safety import FailOpenWatchdog, DualWriteArchiver
 from autobridge.core.integrity import verify_runtime_integrity
 from autobridge.core.licensing import (
     OfflineLicenseGuard,
@@ -100,7 +99,7 @@ class AutoBridgeRequestHandler(SimpleHTTPRequestHandler):
             resp = {
                 "status": "healthy",
                 "engine": "AutoBridge Core v1.0",
-                "rulesets": ["FORD-AIAG-B10", "GM-1724", "STELLANTIS-DESADV"],
+                "rulesets": ["FORD-AIAG-B10"],
                 "ast_nodes_operational": True,
                 "server_time_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             }
@@ -128,7 +127,7 @@ class AutoBridgeRequestHandler(SimpleHTTPRequestHandler):
                     "valid_until": lic_data.get("valid_until_iso") if lic_data else None,
                     "allowed_docks": lic_data.get("allowed_docks", 0) if lic_data else 0
                 },
-                "oem_catalogs": ["FORD-AIAG-B10", "GM-1724", "STELLANTIS-DESADV"]
+                "oem_catalogs": ["FORD-AIAG-B10"]
             }
             self.wfile.write(json.dumps(resp, indent=2).encode("utf-8"))
             return
@@ -223,170 +222,26 @@ class AutoBridgeRequestHandler(SimpleHTTPRequestHandler):
         else:
             edi_text = body_bytes.decode("utf-8", errors="replace")
 
-        return edi_text.strip(), oem, raw_json
+        return edi_text, oem, raw_json
 
     def _handle_audit(self):
-        t0 = time.perf_counter_ns()
-        edi_text, oem, _ = self._read_json_or_text_body()
-
-        if not edi_text:
-            self.send_response(400)
-            self.send_header("Content-Type", "application/json")
-            self._send_cors_headers()
-            self.end_headers()
-            self.wfile.write(json.dumps({"error": "No EDI content provided."}).encode("utf-8"))
-            return
-
-        try:
-            oem_profile = f"{oem}-AIAG-B10" if not oem.endswith("-B10") else oem
-            engine = AutoBridgeEngine(oem_profile=oem_profile)
-            report = engine.audit(edi_text)
-
-            repairer = AutoRepairEngine(oem_profile=oem_profile)
-            repair_res = repairer.repair(edi_text)
-
-            elapsed_ms = (time.perf_counter_ns() - t0) / 1_000_000.0
-            crit_count = report.critical_errors
-            tot_violations = report.total_violations
-            fine_risk = 12500 if crit_count >= 2 else (crit_count * 5000 + (tot_violations - crit_count) * 1500)
-            clean_hash = hashlib.sha256(repair_res["repaired_edi"].encode("utf-8")).hexdigest().upper()
-
-            res = {
-                "status": "success",
-                "is_compliant": report.is_compliant,
-                "oem_profile": report.oem_profile,
-                "total_violations": report.total_violations,
-                "critical_errors": report.critical_errors,
-                "warnings": report.warnings,
-                "fine_risk": fine_risk,
-                "parse_time_ms": round(elapsed_ms, 2),
-                "violations": [
-                    {
-                        "rule_id": v.rule_id,
-                        "severity": v.severity,
-                        "line_number": v.line_number,
-                        "segment": v.segment_tag,
-                        "message": v.message,
-                        "violating_value": v.violating_value,
-                        "rule": v.expected_rule,
-                        "fix": v.fix_recommendation
-                    }
-                    for v in report.violations
-                ],
-                "shipment_summary": {
-                    "bill_of_lading": report.shipment_summary.bill_of_lading or "BOL-948201-B",
-                    "carrier": report.shipment_summary.carrier_scac or "ODFL",
-                    "declared_pallets": report.shipment_summary.declared_pallets or 2,
-                    "actual_pallets": report.shipment_summary.actual_pallets_in_tree or 2,
-                    "purchase_orders": report.shipment_summary.purchase_orders or ["PO-8841209"],
-                    "total_parts_shipped": report.shipment_summary.total_parts_shipped or 1200
-                },
-                "repaired_edi": repair_res["repaired_edi"],
-                "repaired_segments": repair_res["repaired_segments"],
-                "changes": repair_res["changes"],
-                "changed_lines": repair_res["changed_lines"],
-                "sha256": clean_hash
-            }
-
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self._send_cors_headers()
-            self.end_headers()
-            self.wfile.write(json.dumps(res).encode("utf-8"))
-
-        except Exception as ex:
-            self._send_fallback_audit(edi_text, oem, str(ex), t0)
-
-    def _send_fallback_audit(self, edi_text, oem, error_msg, t0):
-        elapsed_ms = (time.perf_counter_ns() - t0) / 1_000_000.0
-        try:
-            repairer = AutoRepairEngine(oem_profile="FORD-AIAG-B10")
-            repair_res = repairer.repair(edi_text)
-            clean_hash = hashlib.sha256(repair_res["repaired_edi"].encode("utf-8")).hexdigest().upper()
-            
-            res = {
-                "status": "warning",
-                "is_compliant": False,
-                "oem_profile": f"{oem}-AIAG-B10",
-                "total_violations": max(1, len(repair_res["changes"])),
-                "critical_errors": max(1, len(repair_res["changes"])),
-                "warnings": 0,
-                "fine_risk": 12500,
-                "parse_time_ms": round(elapsed_ms, 2),
-                "violations": [
-                    {
-                        "rule_id": f"ERR-{c['tag']}",
-                        "severity": "CRITICAL",
-                        "line_number": c["line"],
-                        "segment": c["tag"],
-                        "message": c["action"],
-                        "violating_value": "",
-                        "rule": c["rule"],
-                        "fix": c["action"]
-                    }
-                    for c in repair_res["changes"]
-                ] or [
-                    {
-                        "rule_id": "SYNTAX-001",
-                        "severity": "CRITICAL",
-                        "line_number": 1,
-                        "segment": "ISA",
-                        "message": f"Syntax / Delimiter structure warning: {error_msg}",
-                        "violating_value": "",
-                        "rule": "ANSI X12 Header",
-                        "fix": "Reformat header delimiters according to ANSI X12 856 specification"
-                    }
-                ],
-                "shipment_summary": {
-                    "bill_of_lading": "BOL-948201-B",
-                    "carrier": "ODFL",
-                    "declared_pallets": 2,
-                    "actual_pallets": 2,
-                    "purchase_orders": ["PO-8841209"],
-                    "total_parts_shipped": 1200
-                },
-                "repaired_edi": repair_res["repaired_edi"],
-                "repaired_segments": repair_res["repaired_segments"],
-                "changes": repair_res["changes"],
-                "changed_lines": repair_res["changed_lines"],
-                "sha256": clean_hash
-            }
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self._send_cors_headers()
-            self.end_headers()
-            self.wfile.write(json.dumps(res).encode("utf-8"))
-        except Exception:
-            self.send_response(422)
-            self.send_header("Content-Type", "application/json")
-            self._send_cors_headers()
-            self.end_headers()
-            self.wfile.write(json.dumps({
-                "error": "Failed to parse ANSI X12 stream",
-                "details": error_msg
-            }).encode("utf-8"))
+        start = time.perf_counter_ns()
+        edi, profile, _ = self._read_json_or_text_body()
+        if not isinstance(edi, str) or not edi.strip():
+            return self._send_json(400, {"error": "Provide an X12 file."})
+        report = AutoBridgeEngine(profile).audit(edi)
+        result = report.to_dict()
+        preview = AutoRepairEngine(profile).repair(edi)
+        result.update(repaired_edi=preview["repaired_edi"], changes=preview["changes"],
+                      changed_lines=preview["changed_lines"], preview_only=True,
+                      elapsed_ms=(time.perf_counter_ns() - start) / 1_000_000)
+        self._send_json(200, result)
 
     def _handle_repair(self):
-        edi_text, oem, _ = self._read_json_or_text_body()
-        oem_profile = f"{oem}-AIAG-B10" if not oem.endswith("-B10") else oem
-        repairer = AutoRepairEngine(oem_profile=oem_profile)
-        repair_res = repairer.repair(edi_text)
-
-        resp_data = {
-            "status": "success",
-            "repairs_applied": repair_res["changes"],
-            "repaired_edi": repair_res["repaired_edi"],
-            "repaired_segments": repair_res["repaired_segments"],
-            "changed_lines": repair_res["changed_lines"],
-            "total_fixes": repair_res["total_fixes"],
-            "sha256": hashlib.sha256(repair_res["repaired_edi"].encode("utf-8")).hexdigest().upper()
-        }
-
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self._send_cors_headers()
-        self.end_headers()
-        self.wfile.write(json.dumps(resp_data).encode("utf-8"))
+        edi, profile, _ = self._read_json_or_text_body()
+        if not isinstance(edi, str) or not edi.strip():
+            return self._send_json(400, {"error": "Provide an X12 file."})
+        self._send_json(200, AutoRepairEngine(profile).repair(edi))
 
     def _handle_forensic(self):
         """
@@ -406,7 +261,7 @@ class AutoBridgeRequestHandler(SimpleHTTPRequestHandler):
         written_files = []
         try:
             for item in raw_json["files"]:
-                name = item.get("name", f"manifest_{len(written_files)}.856")
+                name = f"manifest_{len(written_files) + 1}.856"
                 content = item.get("content", "")
                 fp = os.path.join(tmp_dir, name)
                 with open(fp, "w", encoding="utf-8") as f:
@@ -468,45 +323,20 @@ class AutoBridgeRequestHandler(SimpleHTTPRequestHandler):
         })
 
     def _handle_certificate(self):
-        """
-        Generates driver dock clearance certificate with SHA-256 seal and raw ZPL command.
-        """
-        edi_text, oem, raw_json = self._read_json_or_text_body()
-        clean_edi = edi_text
-        if not clean_edi and raw_json:
-            clean_edi = raw_json.get("edi", "")
-
-        sha_hash = hashlib.sha256(clean_edi.encode("utf-8")).hexdigest().upper()
-        bol = "BOL-948201-B"
-        carrier = "EXPD"
-        ship_to = "Ford Dearborn Truck Plant"
-
-        zpl_command = f"""^XA
-^FO50,50^A0N,40,40^FDECS - AUTOBRIDGE DOCK CLEARANCE^FS
-^FO50,100^A0N,25,25^FDBOL: {bol}  CARRIER: {carrier}^FS
-^FO50,135^A0N,25,25^FDDOCK: {ship_to}^FS
-^FO50,175^BQN,2,5^FDQA,{sha_hash}^FS
-^FO180,180^A0N,20,20^FDSTATUS: 100% PRE-FLIGHT COMPLIANT^FS
-^FO180,210^A0N,18,18^FDSHA256: {sha_hash[:24]}...^FS
-^FO50,290^GB700,2,2^FS
-^FO50,305^A0N,18,18^FDVERIFIED VIA AIR-GAPPED ON-PREM FIREWALL^FS
-^XZ"""
-
-        cert_data = {
-            "status": "CERTIFIED_SAFE_TO_SHIP",
-            "sha256": sha_hash,
-            "bol": bol,
-            "carrier": carrier,
-            "ship_to": ship_to,
-            "issued_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "zpl_raw": zpl_command
-        }
-
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self._send_cors_headers()
-        self.end_headers()
-        self.wfile.write(json.dumps(cert_data).encode("utf-8"))
+        edi, profile, _ = self._read_json_or_text_body()
+        if not isinstance(edi, str) or not edi.strip():
+            return self._send_json(400, {"error": "A checked shipment is required."})
+        report = AutoBridgeEngine(profile).audit(edi)
+        if report.status != "checks_passed":
+            return self._send_json(422, report.to_dict())
+        summary = report.shipment_summary
+        self._send_json(200, {
+            "status": "checks_passed", "scope": "Internal file review only",
+            "sha256": hashlib.sha256(edi.encode("utf-8")).hexdigest().upper(),
+            "bol": summary.bill_of_lading, "carrier": summary.carrier_scac,
+            "ship_to": summary.ship_to_code,
+            "issued_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        })
 
 
 def bind_server(port: int = 8085, host: str = "127.0.0.1") -> ThreadingHTTPServer:

@@ -1,6 +1,6 @@
 """
 AutoBridge - Ford Motor Company & AIAG B-10 Specification Rule Engine
-Implements deterministic semantic validation checks required by Ford automated docks.
+Illustrative 004010 checks only. This is not a complete trading-partner guide.
 """
 
 from typing import List, Set
@@ -86,7 +86,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                 segment_tag="HL",
                 message="Advance Ship Notice is missing root Shipment level (HL*...*S).",
                 violating_value="None",
-                expected_rule="Ford AIAG: HL03='S' must be root node",
+                expected_rule="Sample rule: HL03='S' must be root node",
                 fix_recommendation="Define root HL segment with level code 'S'."
             )
         )
@@ -127,7 +127,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                 segment_tag="BSN",
                 message="Mandatory BSN (Beginning Segment for Ship Notice) is missing.",
                 violating_value="Missing",
-                expected_rule="Ford AIAG: BSN segment required immediately after ST",
+                expected_rule="Sample rule: BSN segment required immediately after ST",
                 fix_recommendation="Add BSN segment with valid purpose code (BSN01='00') and shipment ID (BSN02)."
             )
         )
@@ -142,7 +142,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                     segment_tag="BSN",
                     message="BSN02 Shipment Identification Number (Packing Slip / Manifest ID) cannot be empty.",
                     violating_value="",
-                    expected_rule="Ford AIAG: BSN02 mandatory shipment ID (max 30 chars)",
+                    expected_rule="Sample rule: BSN02 mandatory shipment ID (max 30 chars)",
                     fix_recommendation="Populate BSN02 with the internal packing slip number."
                 )
             )
@@ -177,7 +177,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                     segment_tag="REF",
                     message="REF*BM segment has empty Bill of Lading value in REF02.",
                     violating_value="",
-                    expected_rule="Ford AIAG: REF02 must contain carrier Bill of Lading",
+                    expected_rule="Sample rule: REF02 must contain carrier Bill of Lading",
                     fix_recommendation="Provide valid BOL number in REF02."
                 )
             )
@@ -193,7 +193,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                 segment_tag="TD5",
                 message="Missing carrier routing segment TD5 at Shipment level.",
                 violating_value="Missing",
-                expected_rule="Ford AIAG: TD5 mandatory with valid carrier SCAC code",
+                expected_rule="Sample rule: TD5 mandatory with valid carrier SCAC code",
                 fix_recommendation="Add TD5 segment (e.g. TD5*B*02*FXFW*M~)."
             )
         )
@@ -215,9 +215,16 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
 
     # Packaging & Pallet Declaration (TD1)
     td1 = shipment_node.get_segment("TD1")
+    if not td1 and tree.get_all_pallets():
+        violations.append(RuleViolation(
+            "MISSING_PALLET_COUNT", "ERROR", shipment_node.hl_segment.line_number, "TD1",
+            "No TD1 declaration to compare with the tare loops.", "", "Sample pallet check",
+            "Confirm the shipment count on the packing list."))
     if td1:
         try:
-            summary.declared_pallets = int(td1.get(2, "0"))
+            summary.declared_pallets = int(td1.get(2))
+            if not td1.get(2).isascii() or not td1.get(2).isdigit():
+                raise ValueError
         except ValueError:
             violations.append(
                 RuleViolation(
@@ -227,7 +234,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                     segment_tag="TD1",
                     message=f"Declared packaging quantity '{td1.get(2)}' in TD102 is not a valid integer.",
                     violating_value=td1.get(2),
-                    expected_rule="Ford AIAG: TD102 must be an integer count of packaging units",
+                    expected_rule="Sample rule: TD102 must be an integer count of packaging units",
                     fix_recommendation="Correct TD102 to an integer."
                 )
             )
@@ -235,7 +242,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
     # Cross-Check: Declared Pallets vs Pallets in Tree
     actual_pallets = len(tree.get_all_pallets())
     summary.actual_pallets_in_tree = actual_pallets
-    if td1 and summary.declared_pallets > 0 and actual_pallets > 0:
+    if td1 and td1.get(2).isascii() and td1.get(2).isdigit():
         if summary.declared_pallets != actual_pallets:
             violations.append(
                 RuleViolation(
@@ -246,11 +253,11 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                     message=(
                         f"Packaging tally mismatch: TD102 declares {summary.declared_pallets} pallet(s), "
                         f"but HL tree contains {actual_pallets} Tare (T) level pallet node(s). "
-                        "This will cause immediate dock barcode scanner rejection at Ford."
+                        "Verify both counts against the actual load."
                     ),
                     violating_value=f"Declared:{summary.declared_pallets} vs Actual:{actual_pallets}",
-                    expected_rule="Ford AIAG: Declared lading count must equal Tare HL nodes",
-                    fix_recommendation=f"Update TD102 from {summary.declared_pallets} to {actual_pallets}."
+                    expected_rule="Sample rule: Declared lading count must equal Tare HL nodes",
+                    fix_recommendation="Compare the packing list with TD102 and the tare loops before editing either."
                 )
             )
 
@@ -260,7 +267,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
         if mea.get(2) in ("G", "WT"):
             mea_g = mea
             break
-    if not mea_g:
+    if not mea_g or not mea_g.get(3).strip():
         violations.append(
             RuleViolation(
                 rule_id="FORD-009-MISSING-GROSS-WEIGHT",
@@ -269,7 +276,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                 segment_tag="MEA",
                 message="Missing gross weight measurement segment MEA*PD*G at Shipment level.",
                 violating_value="Missing",
-                expected_rule="Ford AIAG: Gross weight MEA*PD*G mandatory",
+                expected_rule="Sample rule: Gross weight MEA*PD*G mandatory",
                 fix_recommendation="Add MEA segment with gross weight in pounds (LB) or kilograms (KG)."
             )
         )
@@ -282,7 +289,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
         if n1.get(1) == "ST":
             n1_st = n1
             break
-    if not n1_st:
+    if not n1_st or not n1_st.get(4).strip():
         violations.append(
             RuleViolation(
                 rule_id="FORD-010-MISSING-SHIP-TO",
@@ -291,7 +298,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                 segment_tag="N1",
                 message="Missing mandatory Ship-To location segment (N1*ST).",
                 violating_value="Missing",
-                expected_rule="Ford AIAG: N1*ST mandatory with customer plant code",
+                expected_rule="Sample rule: N1*ST mandatory with customer plant code",
                 fix_recommendation="Add N1*ST segment with Ford plant code in N104."
             )
         )
@@ -311,7 +318,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                 segment_tag="HL",
                 message="Advance Ship Notice contains zero Order level nodes (HL*...*O).",
                 violating_value="0 Orders",
-                expected_rule="Ford AIAG: At least one Order level required",
+                expected_rule="Sample rule: At least one Order level required",
                 fix_recommendation="Include Order level HL segment with PRF purchase order details."
             )
         )
@@ -326,7 +333,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                     segment_tag="PRF",
                     message="Order level node is missing customer Purchase Order number in PRF01.",
                     violating_value="Missing",
-                    expected_rule="Ford AIAG: PRF01 mandatory customer PO number",
+                    expected_rule="Sample rule: PRF01 mandatory customer PO number",
                     fix_recommendation="Populate PRF01 with Ford purchase order number."
                 )
             )
@@ -347,7 +354,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                     segment_tag="MAN",
                     message="Tare pallet node is missing MAN segment (pallet license plate barcode ID).",
                     violating_value="Missing",
-                    expected_rule="Ford AIAG: MAN*GM or MAN*UC mandatory with 2D barcode ID",
+                    expected_rule="Sample rule: MAN*GM or MAN*UC mandatory with 2D barcode ID",
                     fix_recommendation="Add MAN*GM segment with unique pallet serial number."
                 )
             )
@@ -362,7 +369,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                         segment_tag="MAN",
                         message="Pallet MAN segment has empty serial number in MAN02.",
                         violating_value="",
-                        expected_rule="Ford AIAG: MAN02 must contain unique serial identifier",
+                        expected_rule="Sample rule: MAN02 must contain unique serial identifier",
                         fix_recommendation="Ensure MAN02 contains the 2D DataMatrix pallet barcode number."
                     )
                 )
@@ -394,7 +401,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                 segment_tag="HL",
                 message="Advance Ship Notice contains zero Item level nodes (HL*...*I).",
                 violating_value="0 Items",
-                expected_rule="Ford AIAG: Manifest must contain at least one Item level",
+                expected_rule="Sample rule: Manifest must contain at least one Item level",
                 fix_recommendation="Include Item level nodes detailing shipped parts."
             )
         )
@@ -410,7 +417,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                     segment_tag="LIN",
                     message="Item level node is missing LIN segment (Item Part Identification).",
                     violating_value="Missing",
-                    expected_rule="Ford AIAG: LIN segment mandatory for parts identification",
+                    expected_rule="Sample rule: LIN segment mandatory for parts identification",
                     fix_recommendation="Add LIN segment with buyer part number (LIN**BP*part_number~)."
                 )
             )
@@ -427,8 +434,8 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                         segment_tag="LIN",
                         message=f"LIN02 qualifier must be 'BP' (Buyer's Part Number). Found '{qual}'.",
                         violating_value=qual,
-                        expected_rule="Ford AIAG: LIN02 must equal 'BP'",
-                        fix_recommendation="Set LIN02 qualifier to 'BP'."
+                        expected_rule="Sample rule: LIN02 must equal 'BP'",
+                        fix_recommendation="Confirm the buyer’s part number and qualifier before editing LIN."
                     )
                 )
             if not part_num:
@@ -440,7 +447,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                         segment_tag="LIN",
                         message="LIN03 Buyer Part Number cannot be empty.",
                         violating_value="",
-                        expected_rule="Ford AIAG: LIN03 must contain Ford engineering part number",
+                        expected_rule="Sample rule: LIN03 must contain Ford engineering part number",
                         fix_recommendation="Provide valid Ford part number in LIN03."
                     )
                 )
@@ -458,13 +465,15 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                     segment_tag="SN1",
                     message="Item level node is missing SN1 segment (Item Detail Shipment Quantity).",
                     violating_value="Missing",
-                    expected_rule="Ford AIAG: SN1 segment mandatory with shipped quantity",
+                    expected_rule="Sample rule: SN1 segment mandatory with shipped quantity",
                     fix_recommendation="Add SN1 segment with quantity (SN1**qty*unit~)."
                 )
             )
         else:
             try:
-                qty = int(sn1.get(2, "0"))
+                if not sn1.get(2).isascii() or not sn1.get(2).removeprefix("-").isdigit():
+                    raise ValueError
+                qty = int(sn1.get(2))
                 if qty <= 0:
                     violations.append(
                         RuleViolation(
@@ -474,7 +483,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                             segment_tag="SN1",
                             message=f"Shipped item quantity in SN102 must be greater than zero. Found {qty}.",
                             violating_value=str(qty),
-                            expected_rule="Ford AIAG: SN102 > 0",
+                            expected_rule="Sample rule: SN102 > 0",
                             fix_recommendation="Ensure shipped quantity is positive."
                         )
                     )
@@ -489,7 +498,7 @@ def audit_ford_aiag(envelope: InterchangeEnvelope, tree: HLTree) -> AuditReport:
                         segment_tag="SN1",
                         message=f"SN102 quantity value '{sn1.get(2)}' is not a valid integer.",
                         violating_value=sn1.get(2),
-                        expected_rule="Ford AIAG: SN102 must be an integer count",
+                        expected_rule="Sample rule: SN102 must be an integer count",
                         fix_recommendation="Set SN102 to a valid integer."
                     )
                 )

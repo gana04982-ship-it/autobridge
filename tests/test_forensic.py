@@ -45,16 +45,22 @@ class TestForensicAuditor(unittest.TestCase):
         result = auditor.audit_batch([self.sample_file])
 
         self.assertEqual(result["total_files_audited"], 1)
-        self.assertEqual(result["defective_files"], 1)
-        self.assertGreater(result["total_estimated_fine_exposure_usd"], 0)
-        self.assertEqual(result["autobridge_resolution_rate_pct"], 100.0)
+        self.assertEqual(result["needs_review"], 1)
+        self.assertEqual(result["checks_passed"], 0)
+        self.assertNotIn("total_estimated_fine_exposure_usd", result)
+        md = auditor.generate_executive_markdown_report(result, company_name="Demo Plant")
+        self.assertIn("Demo Plant", md)
+        self.assertNotIn("$", md)
+        self.assertIn("HL_ORPHAN_PARENT", md)
+        from autobridge.forensic_report_builder import build_forensic_html_report
+        from pathlib import Path
+        path = Path(self.test_dir, "review.html")
+        build_forensic_html_report(result, "<example>", path)
+        html = path.read_text(encoding="utf-8")
+        self.assertNotIn("$", html)
+        self.assertIn("&lt;example&gt;", html)
 
-        # Test executive markdown report generation
-        md = auditor.generate_executive_markdown_report(result, company_name="Henniges Automotive")
-        self.assertIn("Henniges Automotive", md)
-        self.assertIn("avoidable chargeback", md.lower())
-        self.assertIn("FINANCIAL ROI COMPARISON", md)
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_unknown_file_is_never_a_pass(self):
+        result = ForensicAuditor().audit_batch(["missing.edi"])
+        self.assertEqual(result["unable_to_verify"], 1)
+        self.assertEqual(result["checks_passed"], 0)
